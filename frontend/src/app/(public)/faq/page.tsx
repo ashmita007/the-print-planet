@@ -135,7 +135,7 @@ const FAQ_GROUPS: QuestionGroup[] = [
       {
         question: "Where is The Print Planet located and can I visit the factory?",
         answer:
-          "Our central manufacturing and warehousing facility is located at No. 33, 34, Srigandhadakaval, Byraveshwaranagar, Near Hanumanthnagar, Sunkadakatte, Bangalore - 560091, Karnataka. Commercial buyers can visit in person Monday to Saturday (10 AM to 7 PM) or request a live video inspection.",
+          "Our central manufacturing and warehousing facility is located at No. 33, 34, Srigandhadakaval, Byraveshwaranagar, Near Hanumanthnagar, Sunkadakatte, Bangalore - 560091, Karnataka. Commercial buyers can visit in person Monday to Saturday (10 AM to 6 PM) or request a live video inspection.",
       },
       {
         question: "What is the minimum order quantity (MOQ) and pricing for wholesale orders?",

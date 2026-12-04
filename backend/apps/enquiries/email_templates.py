@@ -20,7 +20,7 @@ MUTED = '#6B7280'
 LINE = '#E7EBF0'
 BG = '#F1F3F6'
 SHOP_WHATSAPP = '919741808034'
-HOURS = 'Mon to Sat, 10 AM to 7 PM IST'
+HOURS = 'Mon to Sat, 10 AM to 6 PM IST'
 POPULAR = (
     ('PVC ID card sheets', '/categories/pvc-id-card-consumable'),
     ('ID card holders', '/categories/id-card-holder'),

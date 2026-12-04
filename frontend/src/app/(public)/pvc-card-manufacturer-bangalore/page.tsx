@@ -83,7 +83,7 @@ const LOCAL_FAQS: FaqItem[] = [
   {
     question: "Where is The Print Planet located in Bangalore and can I visit your facility?",
     answer:
-      "Our central manufacturing and warehousing facility is located at No. 33, 34, Srigandhadakaval, Byraveshwaranagar, Near Hanumanthnagar, Sunkadakatte, Bangalore - 560091. Commercial buyers, print studios, and institutions can visit in person Monday through Saturday (10:00 AM – 7:00 PM) or request a live WhatsApp video inspection (+91 97418 08034).",
+      "Our central manufacturing and warehousing facility is located at No. 33, 34, Srigandhadakaval, Byraveshwaranagar, Near Hanumanthnagar, Sunkadakatte, Bangalore - 560091. Commercial buyers, print studios, and institutions can visit in person Monday through Saturday (10:00 AM – 6:00 PM) or request a live WhatsApp video inspection (+91 97418 08034).",
   },
   {
     question: "What is the minimum order quantity (MOQ) for wholesale PVC cards?",
@@ -136,7 +136,7 @@ export default function PvcCardManufacturerBangalorePage() {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             opens: "10:00",
-            closes: "19:00",
+            closes: "18:00",
           },
         ],
         areaServed: [
