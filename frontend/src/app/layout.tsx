@@ -196,8 +196,8 @@ const jsonLdOrg = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 12.9863,
-        longitude: 77.5020,
+        latitude: 12.979458,
+        longitude: 77.49374,
       },
       openingHoursSpecification: [
         {

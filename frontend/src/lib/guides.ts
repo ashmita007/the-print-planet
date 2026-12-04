@@ -24,7 +24,7 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "what-is-dragon-sheet-pvc-id-card",
-    title: "What Is a Dragon Sheet? How PVC ID Cards Are Made",
+    title: "Dragon Sheet for PVC Cards: What It Is and How It Works",
     description:
       "Dragon sheets are A4 inkjet PVC sheets used to make PVC ID cards. See the layers, the fusing temperature and how one sheet becomes 10 cards.",
     h1: "What is a dragon sheet, and how are PVC ID cards made from it?",
@@ -233,9 +233,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "employee-id-card-design-size",
-    title: "Employee ID Card: Size, Design Details & Print Settings",
+    title: "Office and Employee ID Card Size: 85.6 × 54 mm (CR-80)",
     description:
-      "What to put on an employee ID card, the exact CR-80 size in mm and pixels, bleed, print settings, and which card and holder to choose.",
+      "Standard office ID card size is CR-80: 85.6 × 54 mm (3.370 × 2.125 in). What to print on it, pixel size, bleed and which card holder fits.",
     h1: "Employee ID card guide: size, what to include, and how to print it",
     lead: "Whether you print cards for your own company or for clients, these are the dimensions, design details and materials that make an employee ID card look professional and last.",
     updated: "2026-11-13",
@@ -244,7 +244,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "The standard size",
         paragraphs: [
-          "Employee ID cards use the CR-80 size: 85.60 × 53.98 mm (3.375 × 2.125 inches), 0.76 mm thick, with 3.18 mm rounded corners. It is the same as a bank card, so it fits standard holders, wallets and card readers.",
+          "Employee ID cards use the CR-80 size: 85.60 × 53.98 mm (3.370 × 2.125 inches), 0.76 mm thick, with 3.18 mm rounded corners. It is the same as a bank card, so it fits standard holders, wallets and card readers.",
         ],
       },
       {
@@ -391,9 +391,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "pvc-card-and-lanyard-artwork-templates-dimensions",
-    title: "PVC Card & Lanyard Dimensions: Prepress Artwork Guidelines",
+    title: "PVC Card Size: 85.6 × 54 mm, Inches and Pixels (Template)",
     description:
-      "Exact CR-80 card dimensions in mm, inches, and 300 DPI pixels (1012x638). Lanyard templates for 12mm, 16mm, 20mm, and 25mm spools with stitching bleed.",
+      "Standard PVC card size is 85.6 × 54 mm (3.370 × 2.125 in), 1012 × 638 px at 300 DPI. Bleed, safe margins and lanyard artwork sizes for 12 to 25 mm.",
     h1: "PVC card and lanyard artwork sizes: a prepress template guide",
     lead: "Avoid rejected prints and cut-off text. Here are the exact pixel dimensions, bleeds, safe margins, and resolution formulas for standard CR-80 ID cards and satin lanyards.",
     updated: "2026-11-14",
@@ -457,7 +457,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-print-pvc-id-cards-epson-printer-settings",
-    title: "How to Print PVC ID Cards on Epson Printers: Settings Guide",
+    title: "Epson PVC Card Printing: L8050, L18050 and L805 Settings",
     description:
       "Complete guide to printing PVC ID cards and dragon sheets on Epson L8050, L18050, and L805. Paper type, driver settings, tray vs fusing, and resolution.",
     h1: "How to print PVC ID cards on Epson printers: driver settings and paper",
