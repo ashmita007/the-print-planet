@@ -16,6 +16,15 @@ import PageHero from "@/components/storefront/PageHero";
 import { submitEnquiry } from "@/lib/api";
 import { trackLead } from "@/components/LeadTracker";
 import { useCart } from "@/lib/cart";
+import { DESIGN_PROOF_KEY } from "@/components/home/makerUi";
+
+/** Turns the card maker's stored data URL back into a file the form can attach. */
+function proofFile(dataUrl: string | null): File | null {
+  const match = dataUrl?.match(/^data:(image\/(?:jpeg|png));base64,(.+)$/);
+  if (!match) return null;
+  const bytes = Uint8Array.from(atob(match[2]), (c) => c.charCodeAt(0));
+  return new File([bytes], match[1] === "image/png" ? "id-card-design.png" : "id-card-design.jpg", { type: match[1] });
+}
 
 function QuoteFormContent() {
   const searchParams = useSearchParams();
@@ -25,6 +34,8 @@ function QuoteFormContent() {
   const prefilledService = searchParams.get("service") || "";
   const prefilledTier = searchParams.get("tier") || "";
   const prefilledIndustry = searchParams.get("industry") || "";
+  const prefilledQty = searchParams.get("qty") || "";
+  const fromDesigner = searchParams.get("design") === "1";
 
   const [fullName, setFullName] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -38,6 +49,34 @@ function QuoteFormContent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [attachmentPreview, setAttachmentPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (/^\d{1,6}$/.test(prefilledQty) && Number(prefilledQty) > 0) setQuantity(prefilledQty);
+  }, [prefilledQty]);
+
+  // The ID card maker leaves its proof image in sessionStorage; attach it so the owner sees the design.
+  useEffect(() => {
+    if (!fromDesigner) return;
+    try {
+      const file = proofFile(sessionStorage.getItem(DESIGN_PROOF_KEY));
+      // The proof may hold the visitor's photo; once it is in the form it need not stay in storage.
+      sessionStorage.removeItem(DESIGN_PROOF_KEY);
+      if (file) setAttachment(file);
+    } catch {
+      // Storage blocked or data damaged: the written-out design is still in the notes.
+    }
+  }, [fromDesigner]);
+
+  useEffect(() => {
+    if (!attachment || !attachment.type.startsWith("image/")) {
+      setAttachmentPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(attachment);
+    setAttachmentPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [attachment]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -336,6 +375,10 @@ function QuoteFormContent() {
                     />
                   </label>
                 ) : (
+                  <div className="space-y-2">
+                  {attachmentPreview && (
+                    <img src={attachmentPreview} alt="Preview of the attached image" className="w-full max-h-72 object-contain rounded-md border border-line bg-raise" />
+                  )}
                   <div className="flex items-center justify-between bg-ok/10 border border-ok/30 rounded-md py-2 px-4 text-xs text-ok">
                     <div className="flex items-center gap-2 truncate">
                       <FileText className="w-4 h-4 shrink-0 text-ok" />
@@ -349,6 +392,7 @@ function QuoteFormContent() {
                     >
                       ✕ Remove
                     </button>
+                  </div>
                   </div>
                 )}
               </div>

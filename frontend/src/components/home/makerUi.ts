@@ -29,3 +29,6 @@ export const MAKER_STAGE =
 export function quoteLink(parts: (string | false | null | undefined)[]): string {
   return `/quote?product=${encodeURIComponent(parts.filter(Boolean).join(". "))}`;
 }
+
+/** sessionStorage key for the design proof image the quote form attaches. */
+export const DESIGN_PROOF_KEY = "pp-design-proof";
