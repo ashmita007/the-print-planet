@@ -69,7 +69,7 @@ export default function OwnerLayout({
   // If on login page, render form immediately
   if (isLoginPage) {
     return (
-      <div className="min-h-screen bg-[#F3F6F9] flex items-center justify-center p-4">
+      <div className="theme-light min-h-screen bg-[#F3F6F9] flex items-center justify-center p-4">
         {children}
       </div>
     );
@@ -78,7 +78,7 @@ export default function OwnerLayout({
   // If on a protected route and still verifying or unauthenticated
   if (hasAuthToken !== true) {
     return (
-      <div className="min-h-screen bg-[#F3F6F9] flex flex-col items-center justify-center p-4">
+      <div className="theme-light min-h-screen bg-[#F3F6F9] flex flex-col items-center justify-center p-4">
         <div className="bg-[#FFFFFF] p-8 rounded-lg border border-[#DFE6EE] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_50px_-30px_rgba(16,39,66,0.3)] flex flex-col items-center gap-4 max-w-sm w-full text-center anim-scale-in">
           <div className="bg-[#121418] p-3.5 rounded-md">
             <Image
@@ -105,7 +105,7 @@ export default function OwnerLayout({
 
   // Authenticated owner layout
   return (
-    <div className="min-h-screen bg-[#F3F6F9] flex flex-col lg:flex-row">
+    <div className="theme-light min-h-screen bg-[#F3F6F9] flex flex-col lg:flex-row">
       <OwnerSidebar />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <main key={pathname} className="flex-1 p-4 sm:p-6 lg:p-8 pb-16 max-w-7xl w-full mx-auto space-y-6 anim-fade-up">

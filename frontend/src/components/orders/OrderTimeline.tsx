@@ -33,10 +33,10 @@ function CopyAwb({ awb }: { awb: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1 rounded-md border border-[#DFE6EE] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#121418] hover:bg-slate-50 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-[#121418]"
+      className="inline-flex items-center gap-1 rounded-md border border-line bg-card px-2 py-0.5 text-[11px] font-semibold text-fg hover:bg-raise active:scale-95 transition focus-visible:outline-2 focus-visible:outline-fg"
       aria-label={`Copy tracking number ${awb}`}
     >
-      {copied ? <Check className="h-3 w-3 text-emerald-600" aria-hidden /> : <Copy className="h-3 w-3" aria-hidden />}
+      {copied ? <Check className="h-3 w-3 text-ok" aria-hidden /> : <Copy className="h-3 w-3" aria-hidden />}
       {copied ? "Copied" : "Copy"}
     </button>
   );
@@ -58,7 +58,7 @@ export default function OrderTimeline({ status, events }: { status: OrderStatus;
         return (
           <li key={step.status} className="relative flex gap-3 pb-5 last:pb-0" aria-current={state === "current" ? "step" : undefined}>
             {index < steps.length - 1 && (
-              <span aria-hidden className={`absolute left-[11px] top-6 bottom-0 w-0.5 ${state === "done" ? "bg-emerald-500" : "bg-[#DFE6EE]"}`} />
+              <span aria-hidden className={`absolute left-[11px] top-6 bottom-0 w-0.5 ${state === "done" ? "bg-emerald-500" : "bg-line"}`} />
             )}
             <span
               aria-hidden
@@ -67,24 +67,24 @@ export default function OrderTimeline({ status, events }: { status: OrderStatus;
                   ? "border-emerald-500 bg-emerald-500 text-white"
                   : state === "current"
                     ? ended && status !== "returned"
-                      ? "border-rose-500 bg-white"
-                      : "border-[#F26B1D] bg-white"
-                    : "border-[#DFE6EE] bg-white"
+                      ? "border-rose-500 bg-card"
+                      : "border-brand bg-card"
+                    : "border-line bg-card"
               }`}
             >
-              {state === "done" ? <Check className="h-3.5 w-3.5" /> : state === "current" ? <span className={`h-2 w-2 rounded-full ${ended ? "bg-rose-500" : "bg-[#F26B1D]"}`} /> : null}
+              {state === "done" ? <Check className="h-3.5 w-3.5" /> : state === "current" ? <span className={`h-2 w-2 rounded-full ${ended ? "bg-rose-500" : "bg-brand"}`} /> : null}
             </span>
             <div className="min-w-0 flex-1">
-              <p className={`text-sm font-bold ${state === "upcoming" ? "text-slate-400" : "text-[#121418]"}`}>
+              <p className={`text-sm font-bold ${state === "upcoming" ? "text-fg-3" : "text-fg"}`}>
                 {step.label}
                 <span className="sr-only"> ({state === "done" ? "done" : state === "current" ? "current step" : "upcoming"})</span>
               </p>
               {stepEvents.map((event) => (
                 <div key={event.id} className="mt-1 space-y-1 text-xs">
-                  <p className="text-slate-400">{formatDateTime(event.created_at)}</p>
-                  {event.note && <p className="text-slate-600 leading-relaxed">{event.note}</p>}
+                  <p className="text-fg-3">{formatDateTime(event.created_at)}</p>
+                  {event.note && <p className="text-fg-2 leading-relaxed">{event.note}</p>}
                   {(event.courier || event.awb) && (
-                    <p className="flex flex-wrap items-center gap-2 rounded-md bg-[#E8F8F5] border border-[#A3E4D7] px-2.5 py-1.5 text-emerald-800">
+                    <p className="flex flex-wrap items-center gap-2 rounded-md bg-ok/10 border border-ok/30 px-2.5 py-1.5 text-ok">
                       <Truck className="h-3.5 w-3.5" aria-hidden />
                       <span className="font-bold">{event.courier || "Courier"}</span>
                       {event.awb && (

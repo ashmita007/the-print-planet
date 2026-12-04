@@ -143,3 +143,58 @@ class KeepOnlyNamedSheetItemsMigrationTests(TestCase):
         self.assertFalse(Category.objects.filter(slug__in=['machines', 'id-card-manufacturing-machines']).exists())
         self.assertTrue(Product.objects.filter(pk=named_sheet.pk).exists())
         self.assertEqual(Category.objects.filter(slug__in=['pvc-id-card-consumable', core.slug]).count(), 2)
+
+
+group_accessories = import_module('apps.catalog.migrations.0012_group_id_card_accessories_like_sheet')
+
+
+class GroupIdCardAccessoriesMigrationTests(TestCase):
+    def setUp(self):
+        # Migrations 0005 and 0012 already built this layout in the test database; start flat.
+        Product.objects.filter(slug__in=group_accessories.ACCESSORY_PRODUCT_SLUGS).delete()
+        Category.objects.filter(slug='accessories').delete()
+
+    def test_nests_holders_and_accessories_under_id_card_accessories(self):
+        parent, _ = Category.objects.update_or_create(
+            slug='id-card-accessories', defaults={'name': 'ID Card Accessories', 'parent': None},
+        )
+        holders, _ = Category.objects.update_or_create(
+            slug='id-card-holder', defaults={'name': 'ID Card Holder', 'parent': None},
+        )
+        lanyards, _ = Category.objects.update_or_create(
+            slug='lanyards', defaults={'name': 'Lanyards', 'parent': parent},
+        )
+        clip = Product.objects.create(name='Badge Clips', slug='badge-clips', sku='A-1', category=parent)
+        lanyard = Product.objects.create(name='Nylon', slug='nylon-lanyards', sku='A-2', category=lanyards)
+        holder = Product.objects.create(name='Vertical', slug='vertical-card-holders', sku='A-3', category=holders)
+
+        group_accessories.forwards(apps, None)
+        group_accessories.forwards(apps, None)
+
+        holders.refresh_from_db()
+        accessories = Category.objects.get(slug='accessories')
+        self.assertEqual(holders.parent_id, parent.pk)
+        self.assertEqual(accessories.parent_id, parent.pk)
+        self.assertEqual(Product.objects.get(pk=clip.pk).category_id, accessories.pk)
+        self.assertEqual(Product.objects.get(pk=lanyard.pk).category_id, lanyards.pk)
+        self.assertEqual(Product.objects.get(pk=holder.pk).category_id, holders.pk)
+        self.assertEqual(
+            set(parent.subcategories.values_list('slug', flat=True)), {'lanyards', 'id-card-holder', 'accessories'},
+        )
+
+    def test_backwards_restores_flat_layout(self):
+        parent, _ = Category.objects.update_or_create(
+            slug='id-card-accessories', defaults={'name': 'ID Card Accessories', 'parent': None},
+        )
+        holders, _ = Category.objects.update_or_create(
+            slug='id-card-holder', defaults={'name': 'ID Card Holder', 'parent': None},
+        )
+        clip = Product.objects.create(name='Badge Clips', slug='badge-clips', sku='A-1', category=parent)
+
+        group_accessories.forwards(apps, None)
+        group_accessories.backwards(apps, None)
+
+        holders.refresh_from_db()
+        self.assertIsNone(holders.parent_id)
+        self.assertFalse(Category.objects.filter(slug='accessories').exists())
+        self.assertEqual(Product.objects.get(pk=clip.pk).category_id, parent.pk)

@@ -36,13 +36,13 @@ export default function MobileFilterSortBar({
     <button
       type="button"
       onClick={() => setFilterModalOpen(true)}
-      className="inline-flex items-center gap-1.5 bg-[#F26B1D] hover:bg-[#FF8A3D] active:bg-[#0c1f35] text-[#121418] px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-2xs shrink-0"
+      className="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-hover active:bg-solid text-on-brand px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-2xs shrink-0"
       aria-label="Open filter and sort modal"
     >
-      <Filter className="w-3.5 h-3.5 text-[#353C45]" />
+      <Filter className="w-3.5 h-3.5 text-fg-2" />
       <span>Filter & Sort</span>
       {activeFiltersCount > 0 && (
-        <span className="w-4 h-4 rounded-full bg-[#121418] text-white text-[10px] font-extrabold flex items-center justify-center ml-0.5">
+        <span className="w-4 h-4 rounded-full bg-solid text-white text-[10px] font-extrabold flex items-center justify-center ml-0.5">
           {activeFiltersCount}
         </span>
       )}
@@ -54,9 +54,9 @@ export default function MobileFilterSortBar({
       {buttonOnly ? (
         triggerButton
       ) : (
-        <div className="lg:hidden bg-[#FFFFFF] p-3 rounded-md border border-[#DFE6EE] flex items-center justify-between gap-2 shadow-2xs">
-          <span className="text-xs text-[#353C45] font-medium">
-            Showing <strong className="text-[#121418] font-bold">{totalCount}</strong> products
+        <div className="lg:hidden bg-card p-3 rounded-md border border-line flex items-center justify-between gap-2 shadow-2xs">
+          <span className="text-xs text-fg-2 font-medium">
+            Showing <strong className="text-fg font-bold">{totalCount}</strong> products
           </span>
           {triggerButton}
         </div>

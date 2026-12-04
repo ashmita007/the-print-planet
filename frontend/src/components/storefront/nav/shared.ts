@@ -4,9 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getApiUrl } from "@/lib/api";
 import type { Category, ClientProfile } from "@/lib/types";
 
-export const CDN_LOGO_URL =
-  process.env.NEXT_PUBLIC_LOGO_URL ||
-  "https://res.cloudinary.com/pmq4rert/image/upload/v1793343181/the_print_planet/brand/logo_webp.webp";
+// Light-ink version of the logo for the black storefront header and footer.
+export const CDN_LOGO_URL = process.env.NEXT_PUBLIC_LOGO_DARK_URL || "/logo-dark.webp";
 
 export const ANNOUNCEMENT = "Factory-direct PAN-India dispatch. Free digital proofs.";
 
@@ -124,7 +123,7 @@ export const displayName = (user: ClientProfile | null): string =>
 /** Link look shared with the category button: an orange underline that draws in on hover, focus and when active. */
 export const LINK_UNDERLINE =
   "relative px-2.5 py-2 text-sm font-semibold whitespace-nowrap cursor-pointer " +
-  "after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F26B1D] " +
+  "after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand " +
   "after:origin-left after:scale-x-0 hover:after:scale-x-100 focus-visible:after:scale-x-100 " +
   "after:transition-transform after:duration-200 motion-reduce:after:transition-none " +
   "rounded-sm";

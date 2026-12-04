@@ -179,11 +179,11 @@ export default function PvcCardManufacturerBangalorePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-radial from-[#1A2634] to-[#121418] text-white py-14 sm:py-20 border-b border-white/10">
+      <section className="bg-radial from-solid to-solid text-white py-14 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-200">
-              <MapPin className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-fg/10 border border-white/15 text-xs font-semibold text-slate-200">
+              <MapPin className="w-3.5 h-3.5 text-brand" />
               <span>Bangalore Factory Hub • Sunkadakatte Facility</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
@@ -195,16 +195,16 @@ export default function PvcCardManufacturerBangalorePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-on-brand font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
               >
-                <FileText className="w-4 h-4 text-[#121418]" />
+                <FileText className="w-4 h-4 text-fg" />
                 <span>Request Wholesale Price List</span>
               </Link>
               <a
                 href="https://wa.me/919741808034?text=Hi%2C%20I%20am%20looking%20for%20wholesale%20PVC%20cards%20and%20raw%20materials%20in%20Bangalore."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
+                className="inline-flex items-center gap-2 bg-fg/10 hover:bg-fg/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>WhatsApp Live Desk</span>
@@ -215,28 +215,28 @@ export default function PvcCardManufacturerBangalorePage() {
       </section>
 
       {/* 4 Trust Pillars */}
-      <section className="bg-white border-b border-[#DFE6EE] py-6 sm:py-8">
+      <section className="bg-card border-b border-line py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-xs sm:text-sm">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#121418] shrink-0" />
+              <ShieldCheck className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">Factory-Direct Rates</strong>
-                <span className="text-slate-500">Zero middleman markup</span>
+                <strong className="block text-fg font-bold">Factory-Direct Rates</strong>
+                <span className="text-fg-3">Zero middleman markup</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Truck className="w-6 h-6 text-[#121418] shrink-0" />
+              <Truck className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">24-Hour Dispatch</strong>
-                <span className="text-slate-500">Across Bengaluru &amp; South India</span>
+                <strong className="block text-fg font-bold">24-Hour Dispatch</strong>
+                <span className="text-fg-3">Across Bengaluru &amp; South India</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Building2 className="w-6 h-6 text-[#121418] shrink-0" />
+              <Building2 className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">100% GST Compliant</strong>
-                <span className="text-slate-500">Claim 18% ITC on GSTIN 29</span>
+                <strong className="block text-fg font-bold">100% GST Compliant</strong>
+                <span className="text-fg-3">Claim 18% ITC on GSTIN 29</span>
               </div>
             </div>
           </div>
@@ -247,46 +247,46 @@ export default function PvcCardManufacturerBangalorePage() {
         {/* Core Product Families */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Wholesale PVC Card Materials Manufactured &amp; Supplied
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Everything required by commercial digital printing studios, access control installers, and corporate ID badge bureaus.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg p-6 shadow-xs hover:border-[#121418] transition-all flex flex-col justify-between">
+            <div className="bg-card border border-line rounded-lg p-6 shadow-xs hover:border-fg transition-all flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#EDF1F6] flex items-center justify-between p-2.5">
-                  <Layers className="w-5 h-5 text-[#121418]" />
+                <div className="w-10 h-10 rounded-lg bg-raise flex items-center justify-between p-2.5">
+                  <Layers className="w-5 h-5 text-fg" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121418]">Printable PVC Core &amp; Dragon Sheets</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-bold text-fg">Printable PVC Core &amp; Dragon Sheets</h3>
+                <p className="text-xs text-fg-2 leading-relaxed">
                   A4 inkjet printable PVC sheets (Dragon Sheets) with micro-porous silica coatings. Each sheet yields 10 standard CR-80 cards with vivid resolution and zero ink bleeding.
                 </p>
               </div>
               <Link
                 href="/categories/pvc-id-card-consumable"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#121418] hover:text-[#FF8A3D] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fg hover:text-brand transition-colors"
               >
                 <span>View PVC Sheets &rarr;</span>
               </Link>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg p-6 shadow-xs hover:border-[#121418] transition-all flex flex-col justify-between">
+            <div className="bg-card border border-line rounded-lg p-6 shadow-xs hover:border-fg transition-all flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#EDF1F6] flex items-center justify-between p-2.5">
-                  <Cpu className="w-5 h-5 text-[#121418]" />
+                <div className="w-10 h-10 rounded-lg bg-raise flex items-center justify-between p-2.5">
+                  <Cpu className="w-5 h-5 text-fg" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121418]">RFID &amp; Contactless Smart Cards</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-bold text-fg">RFID &amp; Contactless Smart Cards</h3>
+                <p className="text-xs text-fg-2 leading-relaxed">
                   13.56 MHz Mifare 1K Classic (ISO 14443A) cards and 125 kHz EM-Marin proximity cards with embedded copper antenna coils for corporate attendance and college gates.
                 </p>
               </div>
               <Link
                 href="/categories/pvc-and-smart-cards"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#121418] hover:text-[#FF8A3D] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fg hover:text-brand transition-colors"
               >
                 <span>View Smart Cards &rarr;</span>
               </Link>
@@ -297,27 +297,27 @@ export default function PvcCardManufacturerBangalorePage() {
         {/* Technical Specification Matrix */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               ISO/IEC 7810 Standard Technical Specifications
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Every PVC core sheet and pre-cut card supplied conforms strictly to commercial banking and identity card tolerances.
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-[#DFE6EE] rounded-lg shadow-2xs">
+          <div className="overflow-x-auto border border-line rounded-lg shadow-2xs">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#EDF1F6] border-b border-[#DFE6EE] text-[#121418] font-bold">
+              <thead className="bg-raise border-b border-line text-fg font-bold">
                 <tr>
                   <th className="py-3 px-4">Parameter</th>
                   <th className="py-3 px-4">Standard Factory Specification</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-[#FFFFFF]">
+              <tbody className="divide-y divide-line bg-card">
                 {CARD_SPECS.map((spec, i) => (
-                  <tr key={i} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-3 px-4 font-semibold text-[#121418]">{spec.parameter}</td>
-                    <td className="py-3 px-4 text-slate-600">{spec.specification}</td>
+                  <tr key={i} className="hover:bg-raise transition-colors">
+                    <td className="py-3 px-4 font-semibold text-fg">{spec.parameter}</td>
+                    <td className="py-3 px-4 text-fg-2">{spec.specification}</td>
                   </tr>
                 ))}
               </tbody>
@@ -326,18 +326,18 @@ export default function PvcCardManufacturerBangalorePage() {
         </section>
 
         {/* Industrial Service Areas in Bangalore */}
-        <section className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#121418]">
+        <section className="bg-raise border border-line rounded-lg p-6 sm:p-8 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-fg">
             Direct Supply Across Bangalore Industrial Corridors
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-fg-2 leading-relaxed">
             From our central facility in Sunkadakatte, we fulfill daily wholesale orders for print studios, IT corporate parks, universities, and government bureaus located across all major commercial zones:
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {BANGALORE_AREAS.map((area, i) => (
               <span
                 key={i}
-                className="bg-white border border-slate-200 text-slate-800 text-xs font-medium px-3 py-1.5 rounded-md shadow-2xs"
+                className="bg-card border border-line text-fg text-xs font-medium px-3 py-1.5 rounded-md shadow-2xs"
               >
                 {area}
               </span>
@@ -351,10 +351,10 @@ export default function PvcCardManufacturerBangalorePage() {
         {/* Frequently Asked Questions */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Frequently Asked Questions (Bangalore B2B Buyers)
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Common procurement questions regarding minimum orders and GST compliance.
             </p>
           </div>
@@ -362,7 +362,7 @@ export default function PvcCardManufacturerBangalorePage() {
         </section>
 
         {/* Call to Action Banner */}
-        <section className="bg-[#121418] text-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="bg-solid text-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Need a Custom Bulk Quotation?
@@ -374,13 +374,13 @@ export default function PvcCardManufacturerBangalorePage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/quote"
-              className="bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold px-6 py-3 rounded-md text-sm transition-all"
+              className="bg-brand hover:bg-brand-hover text-on-brand font-bold px-6 py-3 rounded-md text-sm transition-all"
             >
               Get Custom Quote
             </Link>
             <a
               href="tel:+919741808034"
-              className="bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all flex items-center gap-2"
+              className="bg-fg/10 hover:bg-fg/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
               <span>Call +91 97418 08034</span>

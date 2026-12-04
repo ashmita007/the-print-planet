@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid lg:grid-cols-[1fr_300px] gap-10">
         <article className="max-w-3xl">
-          <p className="flex items-center gap-2 text-xs text-[#353C45]">
+          <p className="flex items-center gap-2 text-xs text-fg-2">
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
             {guide.readMinutes} min read · Updated{" "}
             <time dateTime={guide.updated}>
@@ -93,14 +93,14 @@ export default async function GuidePage({ params }: Props) {
 
           {guide.sections.map((section) => (
             <section key={section.heading} className="mt-9">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[#121418]">{section.heading}</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight text-fg">{section.heading}</h2>
               {section.paragraphs.map((p) => (
-                <p key={p.slice(0, 40)} className="mt-3 text-[16px] leading-relaxed text-[#2B323B]">
+                <p key={p.slice(0, 40)} className="mt-3 text-[16px] leading-relaxed text-fg-2">
                   {p}
                 </p>
               ))}
               {section.bullets && (
-                <ul className="mt-3 space-y-2 list-disc pl-5 text-[16px] leading-relaxed text-[#2B323B] marker:text-[#F26B1D]">
+                <ul className="mt-3 space-y-2 list-disc pl-5 text-[16px] leading-relaxed text-fg-2 marker:text-brand">
                   {section.bullets.map((b) => (
                     <li key={b.slice(0, 40)}>{b}</li>
                   ))}
@@ -111,14 +111,14 @@ export default async function GuidePage({ params }: Props) {
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-24 self-start">
-          <div className="bg-white border border-[#DFE6EE] rounded-2xl p-5">
-            <h2 className="text-sm font-bold text-[#121418]">Shop for this</h2>
+          <div className="bg-card border border-line rounded-2xl p-5">
+            <h2 className="text-sm font-bold text-fg">Shop for this</h2>
             <ul className="mt-3 space-y-2">
               {guide.related.map((r) => (
                 <li key={r.href}>
                   <Link
                     href={r.href}
-                    className="group flex items-start gap-2 text-sm font-semibold text-[#121418] hover:text-[#F26B1D]"
+                    className="group flex items-start gap-2 text-sm font-semibold text-fg hover:text-brand"
                   >
                     <ArrowRight className="w-4 h-4 mt-0.5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     {r.label}
@@ -127,12 +127,12 @@ export default async function GuidePage({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div className="bg-[#EDF1F6] border border-[#DFE6EE] rounded-2xl p-5">
-            <h2 className="text-sm font-bold text-[#121418]">More guides</h2>
+          <div className="bg-raise border border-line rounded-2xl p-5">
+            <h2 className="text-sm font-bold text-fg">More guides</h2>
             <ul className="mt-3 space-y-2">
               {others.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`} className="text-sm text-[#2B323B] hover:text-[#121418] hover:underline underline-offset-2">
+                  <Link href={`/guides/${g.slug}`} className="text-sm text-fg-2 hover:text-fg hover:underline underline-offset-2">
                     {g.h1}
                   </Link>
                 </li>

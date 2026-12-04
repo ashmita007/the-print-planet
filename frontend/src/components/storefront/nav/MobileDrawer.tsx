@@ -22,8 +22,8 @@ interface MobileDrawerProps {
 }
 
 const ROW =
-  "flex items-center justify-between gap-3 min-h-12 px-4 text-[15px] font-medium text-slate-800 hover:bg-slate-50 active:bg-slate-100 outline-none focus-visible:bg-[#EDF1F6] transition-colors motion-reduce:transition-none";
-const LABEL = "px-4 pt-4 pb-1.5 text-xs font-bold uppercase tracking-wide text-slate-500";
+  "flex items-center justify-between gap-3 min-h-12 px-4 text-[15px] font-medium text-fg hover:bg-raise active:bg-raise outline-none focus-visible:bg-raise transition-colors motion-reduce:transition-none";
+const LABEL = "px-4 pt-4 pb-1.5 text-xs font-bold uppercase tracking-wide text-fg-3";
 
 // Portalled: the sticky header would otherwise become the containing block of this fixed layer.
 export default function MobileDrawer({ open, onClose, groups, loggedIn, user, phone }: MobileDrawerProps) {
@@ -62,7 +62,7 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
 
   const digits = phone.replace(/[^0-9]/g, "");
   const group = sub === null ? null : groups.find((g) => g.main.id === sub) ?? null;
-  const rowClass = (href: string) => `${ROW} ${isActivePath(pathname, href) ? "bg-[#EDF1F6] text-[#121418] font-bold" : ""}`;
+  const rowClass = (href: string) => `${ROW} ${isActivePath(pathname, href) ? "bg-raise text-fg font-bold" : ""}`;
   const aria = (href: string) => (isActivePath(pathname, href) ? ("page" as const) : undefined);
 
   const drill = (id: number) => {
@@ -79,7 +79,7 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
 
   return createPortal(
     <div ref={ref} className="fixed inset-0 z-[60] lg:hidden flex">
-      <div data-backdrop onClick={onClose} className="fixed inset-0 bg-[#121418]/60 backdrop-blur-xs" />
+      <div data-backdrop onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-xs" />
 
       <div
         data-panel
@@ -87,16 +87,16 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
         aria-modal="true"
         aria-label="Navigation menu"
         tabIndex={-1}
-        className="relative w-[88%] max-w-sm bg-white h-[100dvh] shadow-2xl flex flex-col z-10 outline-none"
+        className="relative w-[88%] max-w-sm bg-card h-[100dvh] shadow-2xl flex flex-col z-10 outline-none"
       >
-        <div className="px-4 h-14 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div className="px-4 h-14 border-b border-line flex items-center justify-between shrink-0">
           <Link href="/" onClick={onClose} className="flex items-center">
             <Image src={CDN_LOGO_URL} alt="The Print Planet" width={180} height={50} className="h-8 w-auto object-contain" unoptimized />
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="-mr-2.5 w-11 h-11 rounded-md flex items-center justify-center text-slate-600 hover:text-[#121418] hover:bg-slate-100 transition-colors"
+            className="-mr-2.5 w-11 h-11 rounded-md flex items-center justify-center text-fg-2 hover:text-fg hover:bg-raise transition-colors"
             aria-label="Close navigation menu"
           >
             <X className="w-5 h-5" aria-hidden />
@@ -111,46 +111,46 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
                   type="button"
                   data-back
                   onClick={back}
-                  className="w-full flex items-center gap-1.5 min-h-12 px-3 text-sm font-bold text-[#121418] border-b border-slate-100 hover:bg-slate-50 outline-none focus-visible:bg-[#EDF1F6]"
+                  className="w-full flex items-center gap-1.5 min-h-12 px-3 text-sm font-bold text-fg border-b border-line hover:bg-raise outline-none focus-visible:bg-raise"
                 >
                   <ChevronLeft className="w-5 h-5" aria-hidden />
                   <span>Shop by Category</span>
                 </button>
-                <p className="px-4 pt-4 pb-1 text-lg font-bold text-[#121418]">{formatCategoryLabel(group.main.name)}</p>
-                <Link href={`/categories/${group.main.slug}`} onClick={onClose} className={`${ROW} font-bold text-[#121418]`}>
+                <p className="px-4 pt-4 pb-1 text-lg font-bold text-fg">{formatCategoryLabel(group.main.name)}</p>
+                <Link href={`/categories/${group.main.slug}`} onClick={onClose} className={`${ROW} font-bold text-fg`}>
                   <span>All {formatCategoryLabel(group.main.name)}</span>
-                  <span className="text-xs text-slate-500 tabular-nums">{group.main.products_count}</span>
+                  <span className="text-xs text-fg-3 tabular-nums">{group.main.products_count}</span>
                 </Link>
                 {group.subs.map((s) => (
                   <Link key={s.id} href={`/categories/${s.slug}`} onClick={onClose} className={ROW}>
                     <span>{formatCategoryLabel(s.name)}</span>
-                    <span className="text-xs text-slate-500 tabular-nums">{s.products_count}</span>
+                    <span className="text-xs text-fg-3 tabular-nums">{s.products_count}</span>
                   </Link>
                 ))}
               </>
             ) : (
               <>
                 {loggedIn ? (
-                  <div className="px-4 py-3.5 bg-[#EDF1F6] border-b border-slate-200">
+                  <div className="px-4 py-3.5 bg-raise border-b border-line">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[#121418] text-white flex items-center justify-center font-bold text-sm shrink-0" aria-hidden>
+                      <div className="w-10 h-10 rounded-full bg-solid text-white flex items-center justify-center font-bold text-sm shrink-0" aria-hidden>
                         {(user?.first_name?.[0] || user?.username?.[0] || "U").toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#121418] truncate">{displayName(user)}</p>
-                        <p className="text-xs text-[#353C45] truncate">{user?.email || ""}</p>
+                        <p className="text-sm font-bold text-fg truncate">{displayName(user)}</p>
+                        <p className="text-xs text-fg-2 truncate">{user?.email || ""}</p>
                       </div>
                     </div>
                     <div className="mt-2.5 flex flex-wrap gap-x-1 -mx-2">
-                      <Link href="/orders" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-[#121418]">
+                      <Link href="/orders" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-fg">
                         <Package className="w-4 h-4" aria-hidden />
                         My orders
                       </Link>
-                      <Link href="/account/addresses" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-[#121418]">
+                      <Link href="/account/addresses" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-fg">
                         <MapPin className="w-4 h-4" aria-hidden />
                         Addresses
                       </Link>
-                      <Link href="/account" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-[#121418]">
+                      <Link href="/account" onClick={onClose} className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-fg">
                         <User className="w-4 h-4" aria-hidden />
                         Profile
                       </Link>
@@ -161,7 +161,7 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
                           await clientLogout();
                           router.push("/account/login");
                         }}
-                        className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-red-600"
+                        className="flex items-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-bad"
                       >
                         <LogOut className="w-4 h-4" aria-hidden />
                         Sign out
@@ -169,15 +169,15 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
                     </div>
                   </div>
                 ) : (
-                  <Link href="/account/login" onClick={onClose} className="flex items-center gap-3 px-4 min-h-16 bg-[#EDF1F6] border-b border-slate-200 text-[#121418]">
-                    <span className="w-10 h-10 rounded-full bg-white border border-[#DFE6EE] flex items-center justify-center shrink-0">
+                  <Link href="/account/login" onClick={onClose} className="flex items-center gap-3 px-4 min-h-16 bg-raise border-b border-line text-fg">
+                    <span className="w-10 h-10 rounded-full bg-card border border-line flex items-center justify-center shrink-0">
                       <User className="w-5 h-5" aria-hidden />
                     </span>
                     <span className="flex-1 min-w-0">
                       <span className="block text-[15px] font-bold">Sign in or register</span>
-                      <span className="block text-xs text-[#353C45]">Track orders and quotes</span>
+                      <span className="block text-xs text-fg-2">Track orders and quotes</span>
                     </span>
-                    <ChevronRight className="w-4 h-4 text-slate-500" aria-hidden />
+                    <ChevronRight className="w-4 h-4 text-fg-3" aria-hidden />
                   </Link>
                 )}
 
@@ -189,12 +189,12 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
                   subs.length > 0 ? (
                     <button key={main.id} type="button" data-cat={main.id} onClick={() => drill(main.id)} className={`${ROW} w-full text-left`}>
                       <span>{formatCategoryLabel(main.name)}</span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden />
+                      <ChevronRight className="w-4 h-4 text-fg-3 shrink-0" aria-hidden />
                     </button>
                   ) : (
                     <Link key={main.id} href={`/categories/${main.slug}`} onClick={onClose} className={ROW}>
                       <span>{formatCategoryLabel(main.name)}</span>
-                      <span className="text-xs text-slate-500 tabular-nums">{main.products_count}</span>
+                      <span className="text-xs text-fg-3 tabular-nums">{main.products_count}</span>
                     </Link>
                   )
                 )}
@@ -218,17 +218,17 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
           </div>
         </div>
 
-        <div className="p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-slate-200 bg-white space-y-2 shrink-0">
+        <div className="p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-line bg-card space-y-2 shrink-0">
           <Link
             href="/quote"
             onClick={onClose}
-            className="w-full flex items-center justify-center gap-2 min-h-11 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold text-sm transition-colors motion-reduce:transition-none"
+            className="w-full flex items-center justify-center gap-2 min-h-11 rounded-md bg-brand hover:bg-brand-hover text-on-brand font-bold text-sm transition-colors motion-reduce:transition-none"
           >
             <FileText className="w-4 h-4" aria-hidden />
             <span>Request Quote</span>
           </Link>
           <div className="grid grid-cols-2 gap-2">
-            <a href={`tel:+${digits}`} className="flex items-center justify-center gap-1.5 min-h-11 rounded-md bg-white border border-slate-300 text-[#121418] text-sm font-semibold hover:bg-slate-50">
+            <a href={`tel:+${digits}`} className="flex items-center justify-center gap-1.5 min-h-11 rounded-md bg-card border border-line-2 text-fg text-sm font-semibold hover:bg-raise">
               <Phone className="w-4 h-4" aria-hidden />
               <span>Call</span>
             </a>
@@ -236,7 +236,7 @@ export default function MobileDrawer({ open, onClose, groups, loggedIn, user, ph
               href={`https://wa.me/${digits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 min-h-11 rounded-md bg-white border border-slate-300 text-[#121418] text-sm font-semibold hover:bg-slate-50"
+              className="flex items-center justify-center gap-1.5 min-h-11 rounded-md bg-card border border-line-2 text-fg text-sm font-semibold hover:bg-raise"
             >
               <MessageCircle className="w-4 h-4" aria-hidden />
               <span>WhatsApp</span>

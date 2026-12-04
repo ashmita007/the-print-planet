@@ -73,7 +73,7 @@ export default function ImageLightboxModal({
           <h3 className="text-sm sm:text-base font-bold truncate text-slate-100">
             {productName}
           </h3>
-          <p className="text-[11px] text-slate-400 font-mono">
+          <p className="text-[11px] text-fg-3 font-mono">
             Image {currentIndex + 1} of {images.length}
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function ImageLightboxModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white flex items-center justify-center transition-colors shrink-0"
+          className="w-10 h-10 rounded-full bg-fg/10 hover:bg-fg/20 active:bg-fg/30 text-white flex items-center justify-center transition-colors shrink-0"
           aria-label="Close full-screen image viewer"
         >
           <X className="w-5 h-5" />
@@ -137,9 +137,9 @@ export default function ImageLightboxModal({
               key={idx}
               type="button"
               onClick={() => setCurrentIndex(idx)}
-              className={`w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 bg-[#FFFFFF] p-0.5 ${
+              className={`w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 bg-card p-0.5 ${
                 idx === currentIndex
-                  ? "border-[#B9C3CF] scale-105 shadow-md"
+                  ? "border-line-2 scale-105 shadow-md"
                   : "border-white/20 opacity-60 hover:opacity-100"
               }`}
             >

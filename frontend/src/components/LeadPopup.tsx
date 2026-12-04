@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Phone, CheckCircle } from "lucide-react";
 import { submitEnquiry } from "@/lib/api";
 import { trackLead } from "@/components/LeadTracker";
+import { indianMobileError, normalizeIndianMobile } from "@/lib/phone";
 
 /**
  * Quick callback form: after a visitor has spent DELAY_MS on a page it asks for
@@ -16,8 +17,6 @@ const DELAY_MS = 12_000;
 const DONE_KEY = "tpp_callback_done";
 // Pages that already are a contact form, or where a popup would get in the way.
 const SKIP = [/^\/quote/, /^\/contact/, /^\/enquiry/, /^\/login/, /^\/register/, /^\/account/, /^\/cart/, /^\/checkout/, /^\/privacy-policy/, /^\/terms/];
-
-const MOBILE_RE = /^[6-9]\d{9}$/;
 
 function storage(kind: "local" | "session"): Storage | null {
   try {
@@ -66,9 +65,10 @@ export default function LeadPopup() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const digits = mobile.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    const digits = normalizeIndianMobile(mobile);
     if (name.trim().length < 2) return setError("Please enter your name.");
-    if (!MOBILE_RE.test(digits)) return setError("Please enter a valid 10-digit mobile number.");
+    const mobileError = indianMobileError(digits);
+    if (mobileError) return setError(mobileError);
     setSending(true);
     setError("");
     const page = document.title.split("|")[0].trim();
@@ -89,31 +89,31 @@ export default function LeadPopup() {
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-[#0E2238]/50 backdrop-blur-sm p-0 sm:p-4">
+    <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="callback-title"
-        className="relative w-full sm:max-w-sm bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-[#DFE6EE] p-5 pb-6"
+        className="relative w-full sm:max-w-sm bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl border border-line p-5 pb-6"
       >
         {sent ? (
           <div className="text-center py-6 space-y-2" role="status">
-            <CheckCircle className="w-10 h-10 mx-auto text-[#217A4B]" />
-            <p className="font-bold text-[#121418]">Thank you, {name.trim().split(" ")[0]}!</p>
-            <p className="text-sm text-[#353C45]">Our team will call or WhatsApp you shortly with prices.</p>
+            <CheckCircle className="w-10 h-10 mx-auto text-ok" />
+            <p className="font-bold text-fg">Thank you, {name.trim().split(" ")[0]}!</p>
+            <p className="text-sm text-fg-2">Our team will call or WhatsApp you shortly with prices.</p>
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate className="space-y-3">
             <div>
-              <h2 id="callback-title" className="text-lg font-extrabold text-[#121418] leading-snug">
+              <h2 id="callback-title" className="text-lg font-extrabold text-fg leading-snug">
                 Get wholesale prices on WhatsApp
               </h2>
-              <p className="text-sm text-[#353C45] mt-1">
+              <p className="text-sm text-fg-2 mt-1">
                 Leave your name and mobile number. We will send current rates and stock for what you are viewing.
               </p>
             </div>
             <div>
-              <label htmlFor="cb-name" className="block text-xs font-semibold text-[#121418] mb-1">Name</label>
+              <label htmlFor="cb-name" className="block text-xs font-semibold text-fg mb-1">Name</label>
               <input
                 id="cb-name"
                 ref={nameRef}
@@ -122,13 +122,13 @@ export default function LeadPopup() {
                 autoComplete="name"
                 maxLength={80}
                 required
-                className="w-full rounded-lg border border-[#DFE6EE] px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#F26B1D]"
+                className="w-full rounded-lg border border-line px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
               />
             </div>
             <div>
-              <label htmlFor="cb-mobile" className="block text-xs font-semibold text-[#121418] mb-1">Mobile number</label>
-              <div className="flex rounded-lg border border-[#DFE6EE] focus-within:ring-2 focus-within:ring-[#F26B1D]">
-                <span className="px-3 py-2.5 text-sm text-[#353C45] border-r border-[#DFE6EE]">+91</span>
+              <label htmlFor="cb-mobile" className="block text-xs font-semibold text-fg mb-1">Mobile number</label>
+              <div className="flex rounded-lg border border-line focus-within:ring-2 focus-within:ring-brand">
+                <span className="px-3 py-2.5 text-sm text-fg-2 border-r border-line">+91</span>
                 <input
                   id="cb-mobile"
                   value={mobile}
@@ -142,16 +142,16 @@ export default function LeadPopup() {
                 />
               </div>
             </div>
-            {error && <p className="text-xs font-medium text-red-600" role="alert">{error}</p>}
+            {error && <p className="text-xs font-medium text-bad" role="alert">{error}</p>}
             <button
               type="submit"
               disabled={sending}
-              className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#F26B1D] hover:bg-[#d95c14] disabled:opacity-60 text-white font-bold text-sm py-3"
+              className="w-full flex items-center justify-center gap-2 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-60 text-on-brand font-bold text-sm py-3"
             >
               <Phone className="w-4 h-4" />
               {sending ? "Sending..." : "Get prices"}
             </button>
-            <p className="text-[11px] text-[#5B6470] leading-snug">
+            <p className="text-[11px] text-fg-3 leading-snug">
               We use your number only to reply about this enquiry. See our{" "}
               <Link href="/privacy-policy" className="underline">privacy policy</Link>.
             </p>

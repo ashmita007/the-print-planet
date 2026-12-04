@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Outfit delivers a next-level modern geometric voice with flawless kerning and punchy display presence;
-// Plus Jakarta Sans keeps body copy and forms exceptionally crisp; JetBrains Mono sets numbers and SKUs.
-const heroFont = Outfit({
+// Bricolage Grotesque gives headings a loud, inky poster voice (variable width and optical size);
+// Plus Jakarta Sans keeps body copy and forms crisp; JetBrains Mono sets numbers and SKUs.
+const heroFont = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-hero",
   display: "swap",
-  weight: ["600", "700", "800", "900"],
+  axes: ["opsz", "wdth"],
 });
 
-const heading = Outfit({
+const heading = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
-  weight: ["600", "700", "800", "900"],
+  axes: ["opsz", "wdth"],
 });
 
 const body = Plus_Jakarta_Sans({
@@ -41,7 +41,7 @@ import LeadTracker from "@/components/LeadTracker";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
 export const viewport: Viewport = {
-  themeColor: "#0E2238",
+  themeColor: "#0A0A09",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "apple-mobile-web-app-title": "Print Planet",
-    "msapplication-TileColor": "#0E2238",
+    "msapplication-TileColor": "#0A0A09",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "OnOlyPW4sLJfwVBxaGRnqOJE3vM8eLf5Gw58d-_nWmg",
@@ -281,7 +281,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${body.variable} ${heading.variable} ${heroFont.variable} ${mono.variable} font-sans min-h-screen bg-[#FAFBFD] text-[#121418] antialiased selection:bg-[#F26B1D] selection:text-[#121418]`}
+        className={`${body.variable} ${heading.variable} ${heroFont.variable} ${mono.variable} font-sans min-h-screen bg-canvas text-fg antialiased selection:bg-brand selection:text-on-brand`}
       >
         <CartProvider>
           {children}

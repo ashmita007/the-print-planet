@@ -52,7 +52,7 @@ export default function CorporatePage() {
         <Breadcrumbs items={[{ label: "Corporate & Bulk Orders" }]} />
         <Link
           href="/orders"
-          className="shrink-0 text-[13px] font-semibold text-[#121418] underline decoration-[#B9C3CF] underline-offset-4 hover:decoration-[#F26B1D] transition-colors"
+          className="shrink-0 text-[13px] font-semibold text-fg underline decoration-line-2 underline-offset-4 hover:decoration-brand transition-colors"
         >
           Track my orders
         </Link>
@@ -60,10 +60,10 @@ export default function CorporatePage() {
 
       <BulkOrderDesk />
 
-      <section className="bg-[#EDF1F6]">
+      <section className="bg-raise">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#121418] tracking-tight leading-[1.08]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight leading-[1.08]">
               Good to know
             </h2>
           </div>

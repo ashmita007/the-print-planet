@@ -12,10 +12,10 @@ interface BreadcrumbsProps {
 
 export default function Breadcrumbs({ items, tone = "light" }: BreadcrumbsProps) {
   const dark = tone === "dark";
-  const link = `m-link ${dark ? "hover:text-white" : "hover:text-[#121418]"}`;
+  const link = `m-link ${dark ? "hover:text-white" : "hover:text-fg"}`;
 
   return (
-    <nav aria-label="Breadcrumb" className={`py-3 text-xs ${dark ? "text-slate-400" : "text-[#353C45]"}`}>
+    <nav aria-label="Breadcrumb" className={`py-3 text-xs ${dark ? "text-fg-3" : "text-fg-2"}`}>
       <ol className="flex items-center flex-wrap gap-1.5">
         <li className="flex items-center">
           <Link href="/" className={`${link} flex items-center gap-1`}>
@@ -25,13 +25,13 @@ export default function Breadcrumbs({ items, tone = "light" }: BreadcrumbsProps)
         </li>
         {items.map((item, index) => (
           <li key={index} className="flex items-center gap-1.5">
-            <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
+            <ChevronRight className="w-3 h-3 text-fg-3 shrink-0" />
             {item.href && index < items.length - 1 ? (
               <Link href={item.href} className={`${link} truncate max-w-[200px]`}>
                 {item.label}
               </Link>
             ) : (
-              <span className={`font-semibold truncate max-w-[250px] ${dark ? "text-slate-200" : "text-[#121418]"}`}>
+              <span className={`font-semibold truncate max-w-[250px] ${dark ? "text-slate-200" : "text-fg"}`}>
                 {item.label}
               </span>
             )}

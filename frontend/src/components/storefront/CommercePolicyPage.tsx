@@ -12,7 +12,7 @@ export default async function CommercePolicyPage({ title, field }: { title: stri
   return (
     <div>
       <PageHero title={title} lead="" crumbs={[{ label: title }]} />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 text-sm text-[#121418] leading-relaxed">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 text-sm text-fg leading-relaxed">
         {text ? (
           <div className="space-y-3 whitespace-pre-line">{text}</div>
         ) : (

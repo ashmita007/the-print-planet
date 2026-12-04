@@ -36,7 +36,7 @@ export default function QuantityStepper({ value, onChange, min, max, step, label
 
   return (
     <div>
-      <div className="inline-flex items-center border border-slate-200 rounded-md overflow-hidden bg-slate-50">
+      <div className="inline-flex items-center border border-line rounded-md overflow-hidden bg-raise">
         <button
           type="button"
           onClick={() => {
@@ -45,7 +45,7 @@ export default function QuantityStepper({ value, onChange, min, max, step, label
           }}
           disabled={atMin}
           aria-label={`Decrease ${label.toLowerCase()}`}
-          className={`${btn} flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
+          className={`${btn} flex items-center justify-center text-fg-2 hover:bg-line transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
         >
           <Minus className={icon} />
         </button>
@@ -66,7 +66,7 @@ export default function QuantityStepper({ value, onChange, min, max, step, label
               commit();
             }
           }}
-          className={`${compact ? "w-12" : "w-16"} text-center text-xs font-bold text-slate-900 bg-transparent outline-none tabular-nums`}
+          className={`${compact ? "w-12" : "w-16"} text-center text-xs font-bold text-fg bg-transparent outline-none tabular-nums`}
         />
         <button
           type="button"
@@ -76,13 +76,13 @@ export default function QuantityStepper({ value, onChange, min, max, step, label
           }}
           disabled={atMax}
           aria-label={`Increase ${label.toLowerCase()}`}
-          className={`${btn} flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
+          className={`${btn} flex items-center justify-center text-fg-2 hover:bg-line transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
         >
           <Plus className={icon} />
         </button>
       </div>
       {invalid && (
-        <span role="status" className="block text-[10px] text-red-600 mt-1">
+        <span role="status" className="block text-[10px] text-bad mt-1">
           Enter a whole number, at least {min}.
         </span>
       )}

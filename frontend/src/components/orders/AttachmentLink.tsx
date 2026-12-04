@@ -46,7 +46,7 @@ export default function AttachmentLink({ url, as = "client", className, children
         {children}
       </button>
       {error && (
-        <span role="alert" className="block text-[11px] font-semibold text-[#C0392B] mt-1">
+        <span role="alert" className="block text-[11px] font-semibold text-bad mt-1">
           {error}
         </span>
       )}

@@ -12,41 +12,60 @@
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
 
-  --color-brand-navy: #16324F;
-  --color-brand-deepNavy: #0E2238;
-  --color-brand-orange: #F26B1D;
-  --color-brand-orangeHover: #FF8A3D;
-  --color-brand-bgMain: #FAFBFD;
-  --color-brand-bgAlt: #EDF1F6;
-  --color-brand-textMain: #16324F;
-  --color-brand-textSecondary: #353C45;
-  --color-brand-border: #DFE6EE;
-  --color-brand-success: #217A4B;
-  --color-brand-error: #C0392B;
-
-  /* Previous signature deep navy blue palette (#0E2238) with bright action accents */
-  --color-page: #FAFBFD;
-  --color-surface: #FFFFFF;
-  --color-ink: #0E2238;
-  --color-accent: #F26B1D;
-  --color-accent-hover: #FF8A3D;
-  --color-accent-text: #353C45;
-  --color-accent-soft: #B9C3CF;
+  /* Black + yellow storefront. Every public colour is one of these tokens. */
+  --color-canvas: #0A0A09;
+  --color-deep: #050505;
+  --color-card: #131312;
+  --color-raise: #1A1A18;
+  /* Studio-paper tile behind product photos; photos sit on it with mix-blend-multiply. */
+  --color-photo: #ECEBE6;
+  --color-solid: #222220;
+  --color-solid-hover: #2C2C29;
+  --color-line: #2A2A26;
+  --color-line-2: #45443E;
+  --color-fg: #F5F3EA;
+  --color-fg-2: #BDBAAE;
+  --color-fg-3: #8E8B80;
+  --color-brand: #FFD31A;
+  --color-brand-hover: #FFE066;
+  --color-on-brand: #0A0A09;
+  --color-ok: #5BD68A;
+  --color-ok-strong: #17803F;
+  --color-ok-hover: #1F9D55;
+  --color-bad: #FF7A6B;
   --ease-print: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 :root {
-  --color-brand-navy: #16324F;
-  --color-brand-deepNavy: #0E2238;
-  --color-brand-orange: #F26B1D;
-  --color-brand-orangeHover: #FF8A3D;
-  --color-brand-bgMain: #FAFBFD;
-  --color-brand-bgAlt: #EDF1F6;
-  --color-brand-textMain: #16324F;
-  --color-brand-textSecondary: #353C45;
-  --color-brand-border: #DFE6EE;
-  --color-brand-success: #217A4B;
-  --color-brand-error: #C0392B;
+  color-scheme: dark;
+}
+
+/* Owner admin keeps the original light palette: same token names, light values,
+   so components shared with the storefront (order timeline, quote totals) read on white. */
+@layer base {
+  .theme-light {
+    color-scheme: light;
+    --color-canvas: #FAFBFD;
+    --color-deep: #0E2238;
+    --color-card: #FFFFFF;
+    --color-raise: #EDF1F6;
+    --color-photo: #FFFFFF;
+    --color-solid: #121418;
+    --color-solid-hover: #2A2F37;
+    --color-line: #DFE6EE;
+    --color-line-2: #B9C3CF;
+    --color-fg: #121418;
+    --color-fg-2: #353C45;
+    --color-fg-3: #6C7A89;
+    --color-brand: #F26B1D;
+    --color-brand-hover: #FF8A3D;
+    --color-on-brand: #121418;
+    --color-ok: #217A4B;
+    --color-ok-strong: #217A4B;
+    --color-ok-hover: #1B633D;
+    --color-bad: #C0392B;
+    color: var(--color-fg);
+  }
 }
 
 /* Element defaults live in the base layer: unlayered rules beat every Tailwind
@@ -58,8 +77,8 @@ html {
 }
 
 body {
-  background-color: #FAFBFD;
-  color: #121418;
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   /* clip, not hidden: hidden makes body a scroll container and breaks the sticky header on iOS. */
   overflow-x: hidden;
@@ -72,8 +91,8 @@ body {
 }
 
 ::selection {
-  background-color: #F26B1D;
-  color: #121418;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
 }
 
 h1,
@@ -149,14 +168,14 @@ button:disabled,
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EDF1F6;
+  background: var(--color-raise);
 }
 ::-webkit-scrollbar-thumb {
-  background: #B9C3CF;
+  background: var(--color-line-2);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6C7A89;
+  background: var(--color-fg-3);
 }
 
 .scrollbar-none {
@@ -177,7 +196,7 @@ button:disabled,
 
 /* Brand focus rings */
 *:focus-visible {
-  outline: 2px solid #B9C3CF;
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -196,7 +215,7 @@ button:disabled,
 .skeleton {
   position: relative;
   overflow: hidden;
-  background-color: #E2E8F0;
+  background-color: var(--color-raise);
   border-radius: 6px;
   isolation: isolate;
 }
@@ -209,9 +228,9 @@ button:disabled,
   background-image: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.55) 25%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0.55) 75%,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%,
     rgba(255, 255, 255, 0) 100%
   );
   animation: shimmerSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -245,8 +264,8 @@ button:disabled,
 /* Reusable physical surfaces. In the components layer so utilities can override them. */
 @layer components {
   .surface-card {
-    background-color: #FFFFFF;
-    border: 1px solid #DFE6EE;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-line);
     border-radius: 0.5rem;
   }
 
@@ -255,7 +274,7 @@ button:disabled,
   }
 
   .surface-hover:hover {
-    border-color: #121418;
+    border-color: var(--color-brand);
   }
 }
 
@@ -331,14 +350,39 @@ button:disabled,
     transform-origin: 0 50%;
     animation: mEnterRule 700ms var(--m-ease-enter) backwards;
   }
+  /* Hero print pass: the head sweeps top to bottom while the photo is revealed behind it. */
+  [data-enter] [data-print-scan] {
+    animation: mPrintScan 1100ms cubic-bezier(0.65, 0, 0.35, 1) 200ms backwards;
+  }
+  [data-enter] [data-print-head] {
+    animation: mPrintHead 1100ms cubic-bezier(0.65, 0, 0.35, 1) 200ms;
+  }
+  [data-enter] [data-scribble] path {
+    stroke-dasharray: 1;
+    animation: mScribble 650ms cubic-bezier(0.65, 0, 0.35, 1) 900ms backwards;
+  }
+}
+
+@keyframes mPrintScan {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes mPrintHead {
+  0% { opacity: 1; transform: translateY(-100%); }
+  85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes mScribble {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Hover and press layer. Fine pointers only; keyboard focus shows the same states. */
 .m-card,
 .m-btn,
-:is(a, button)[class~="bg-[#F26B1D]"],
-:is(a, button)[class~="bg-[#121418]"],
-:is(a, button)[class~="border-[#121418]"],
+:is(a, button)[class~="bg-brand"],
+:is(a, button)[class~="bg-solid"],
+:is(a, button)[class~="border-fg"],
 .btn-stamp {
   transition:
     transform var(--m-out) var(--m-ease),
@@ -357,9 +401,10 @@ button:disabled,
 @media (hover: hover) and (pointer: fine) {
   .m-card:hover,
   .m-card:focus-within {
-    transform: translateY(-2px);
-    border-color: #B9C3CF;
-    box-shadow: 0 12px 24px -14px rgba(14, 34, 56, 0.22);
+    /* Neo-brutal lift: the card steps up-left onto a hard yellow shadow. */
+    transform: translate(-3px, -3px);
+    border-color: var(--color-brand);
+    box-shadow: 6px 6px 0 0 var(--color-brand);
     transition-duration: var(--m-card);
   }
   .m-card:hover .m-zoom-img,
@@ -370,22 +415,31 @@ button:disabled,
   }
 
   .m-btn:hover:not(:disabled),
-  :is(a, button)[class~="bg-[#F26B1D]"]:hover:not(:disabled),
-  :is(a, button)[class~="bg-[#121418]"]:hover:not(:disabled),
-  :is(a, button)[class~="border-[#121418]"]:hover:not(:disabled),
+  :is(a, button)[class~="bg-brand"]:hover:not(:disabled),
+  :is(a, button)[class~="bg-solid"]:hover:not(:disabled),
+  :is(a, button)[class~="border-fg"]:hover:not(:disabled),
   .btn-stamp:hover {
-    transform: translateY(-1px);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--color-fg);
     transition-duration: var(--m-in);
+  }
+  :is(a, button)[class~="bg-solid"]:hover:not(:disabled),
+  :is(a, button)[class~="border-fg"]:hover:not(:disabled) {
+    box-shadow: 4px 4px 0 0 var(--color-brand);
+  }
+  .ink-section .btn-stamp:hover {
+    box-shadow: 4px 4px 0 0 var(--color-on-brand);
   }
 }
 
 /* Press: sinks to rest and scales .98, on every pointer. */
 .m-btn:active:not(:disabled),
-:is(a, button)[class~="bg-[#F26B1D]"]:active:not(:disabled),
-:is(a, button)[class~="bg-[#121418]"]:active:not(:disabled),
-:is(a, button)[class~="border-[#121418]"]:active:not(:disabled),
+:is(a, button)[class~="bg-brand"]:active:not(:disabled),
+:is(a, button)[class~="bg-solid"]:active:not(:disabled),
+:is(a, button)[class~="border-fg"]:active:not(:disabled),
 .btn-stamp:active {
-  transform: scale(0.98);
+  transform: translate(0, 0) scale(0.98);
+  box-shadow: 0 0 0 0 transparent;
   transition-duration: var(--m-press);
 }
 
@@ -394,7 +448,7 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -419,9 +473,9 @@ summary:focus-visible,
   .m-card:focus-within,
   .m-btn:hover,
   .m-btn:active,
-  :is(a, button)[class~="bg-[#F26B1D]"]:is(:hover, :active),
-  :is(a, button)[class~="bg-[#121418]"]:is(:hover, :active),
-  :is(a, button)[class~="border-[#121418]"]:is(:hover, :active),
+  :is(a, button)[class~="bg-brand"]:is(:hover, :active),
+  :is(a, button)[class~="bg-solid"]:is(:hover, :active),
+  :is(a, button)[class~="border-fg"]:is(:hover, :active),
   .btn-stamp:is(:hover, :active),
   button:not(:disabled):active,
   a[class*="rounded-"][class*="bg-"]:active,
@@ -439,20 +493,20 @@ summary:focus-visible,
   transition: color 160ms ease;
 }
 .mo-wh.is-armed .mo-w {
-  color: color-mix(in oklab, var(--color-ink) 50%, var(--color-page));
+  color: color-mix(in oklab, var(--color-fg) 50%, var(--color-canvas));
 }
 .mo-wh.is-armed .mo-w.is-on {
-  color: var(--color-ink);
+  color: var(--color-fg);
 }
 .mo-wh.is-armed .mo-w--accent.is-on {
-  color: #C2410C;
+  color: var(--color-brand);
 }
 .mo-wh .mo-w--accent {
-  color: #C2410C;
+  color: var(--color-brand);
 }
 @media (prefers-reduced-motion: reduce) {
-  .mo-wh.is-armed .mo-w { color: var(--color-ink); }
-  .mo-wh.is-armed .mo-w--accent { color: #C2410C; }
+  .mo-wh.is-armed .mo-w { color: var(--color-fg); }
+  .mo-wh.is-armed .mo-w--accent { color: var(--color-brand); }
 }
 
 /* Halftone precision print matrix on dark/blue theme containers - subtle texture, non-interfering */
@@ -461,7 +515,7 @@ summary:focus-visible,
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.15px),
-                    radial-gradient(circle, rgba(242, 107, 29, 0.12) 1px, transparent 1.15px);
+                    radial-gradient(circle, rgba(255, 211, 26, 0.14) 1px, transparent 1.15px);
   background-size: 24px 24px, 48px 48px;
   background-position: 0 0, 12px 12px;
   mask-image: radial-gradient(ellipse 90% 90% at 75% 30%, #000 20%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
@@ -478,7 +532,7 @@ summary:focus-visible,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #121418;
+  background: var(--color-brand);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -489,10 +543,10 @@ summary:focus-visible,
   }
   .ink-row:hover .ink-row-title,
   .ink-row:hover .ink-row-note {
-    color: #fff;
+    color: var(--color-on-brand);
   }
   .ink-row:hover .ink-row-arrow {
-    color: #B9C3CF;
+    color: var(--color-on-brand);
     transform: translateX(4px);
   }
 }
@@ -569,8 +623,8 @@ html.lenis body {
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    background: var(--color-accent);
-    color: var(--color-ink);
+    background: var(--color-brand);
+    color: var(--color-on-brand);
     transition: background-color 0.3s var(--ease-print), color 0.3s var(--ease-print), transform 0.3s var(--ease-print);
   }
   .btn-stamp::before {
@@ -587,14 +641,14 @@ html.lenis body {
     inset: 6px;
   }
   .btn-stamp:hover {
-    background: var(--color-accent-hover);
+    background: var(--color-brand-hover);
   }
   .btn-stamp-ink {
-    background: var(--color-ink);
-    color: var(--color-page);
+    background: var(--color-fg);
+    color: var(--color-canvas);
   }
   .btn-stamp-ink:hover {
-    background: #2A2F37;
+    background: var(--color-solid-hover);
   }
   .btn-stamp-outline {
     background: transparent;
@@ -602,8 +656,8 @@ html.lenis body {
     box-shadow: inset 0 0 0 1px currentColor;
   }
   .btn-stamp-outline:hover {
-    background: var(--color-ink);
-    color: var(--color-page);
+    background: var(--color-fg);
+    color: var(--color-canvas);
   }
 
   /* Double dashed rule used between sections. */
@@ -637,12 +691,20 @@ html.lenis body {
     text-transform: uppercase;
   }
 
+  /* Section label as a yellow sticker, stuck on slightly crooked. */
   .eyebrow {
+    display: inline-block;
+    padding: 0.35em 0.7em 0.3em;
+    border-radius: 0.3rem;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
     font-family: var(--font-heading), sans-serif;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 0 var(--color-fg);
   }
 
   /* Line masks for the rise-and-unskew reveal. */
@@ -659,8 +721,8 @@ html.lenis body {
 
   /* Ink section revealed with an expanding circle. */
   .ink-section {
-    background: var(--color-ink);
-    color: var(--color-page);
+    background: var(--color-brand);
+    color: var(--color-on-brand);
   }
 
   /* Running strip of words: two identical tracks, each shifted by its own width. */
@@ -678,6 +740,14 @@ html.lenis body {
     padding-right: 2rem;
     white-space: nowrap;
     animation: marquee-run var(--marquee-duration, 28s) linear infinite;
+  }
+  /* Caution-tape strip: tilted, edge to edge, no fade mask. */
+  .marquee-tape {
+    width: 104%;
+    margin-left: -2%;
+    transform: rotate(-1.5deg);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .marquee[data-marquee="reverse"] .marquee-track {
     animation-direction: reverse;
@@ -747,3 +817,53 @@ html.lenis body {
 }
 @keyframes pane-in-right { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes pane-in-left { from { transform: translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ------------------------------------------------------------------
+   Storefront motion extras (spotlight driven by MotionScope.tsx)
+   ------------------------------------------------------------------ */
+
+/* Soft yellow light that follows the pointer across the hero. */
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(480px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 211, 26, 0.11), transparent 62%);
+}
+
+/* Yellow buttons catch a light sweep on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button)[class~="bg-brand"],
+  .btn-stamp:not(.btn-stamp-ink):not(.btn-stamp-outline) {
+    background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 135% 0;
+    background-repeat: no-repeat;
+    transition:
+      transform var(--m-out) var(--m-ease),
+      box-shadow var(--m-out) var(--m-ease),
+      background-color var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      color var(--m-out) var(--m-ease),
+      background-position 700ms var(--m-ease);
+  }
+  /* One duration per property, so the 700ms sweep survives the hover rule's shorter duration. */
+  :is(a, button)[class~="bg-brand"]:hover:not(:disabled),
+  .btn-stamp:not(.btn-stamp-ink):not(.btn-stamp-outline):hover {
+    background-position: -35% 0;
+    transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-in), 700ms;
+  }
+}
+
+/* ID card maker: a light sheen crosses the plastic holder every few seconds. */
+.holder-sheen {
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holder-sheen { animation: holderSheen 4s cubic-bezier(0.65, 0, 0.35, 1) 1s infinite; }
+}
+@keyframes holderSheen {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}

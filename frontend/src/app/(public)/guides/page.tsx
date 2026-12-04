@@ -37,15 +37,15 @@ export default function GuidesIndex() {
           <Link
             key={g.slug}
             href={`/guides/${g.slug}`}
-            className="m-card group bg-white border border-[#DFE6EE] rounded-2xl p-6 flex flex-col"
+            className="m-card group bg-card border border-line rounded-2xl p-6 flex flex-col"
           >
-            <h2 className="text-xl font-extrabold tracking-tight text-[#121418] group-hover:text-[#F26B1D]">{g.h1}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#2B323B] flex-1">{g.lead}</p>
-            <p className="mt-5 flex items-center justify-between text-xs text-[#353C45]">
+            <h2 className="text-xl font-extrabold tracking-tight text-fg group-hover:text-brand">{g.h1}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-fg-2 flex-1">{g.lead}</p>
+            <p className="mt-5 flex items-center justify-between text-xs text-fg-2">
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {g.readMinutes} min read
               </span>
-              <span className="flex items-center gap-1 font-bold text-[#121418]">
+              <span className="flex items-center gap-1 font-bold text-fg">
                 Read <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
             </p>

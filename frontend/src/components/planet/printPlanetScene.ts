@@ -54,14 +54,15 @@ const DEG = Math.PI / 180;
 
 /** Cover values are how much of each ink a dot lays down, as on a real separation. */
 const INKS = [
-  { color: "#00A0DC", screen: 15, ocean: 0.96, land: 0.04, offset: [-1.5, 0.8, -0.3] },
-  { color: "#D6127E", screen: 75, ocean: 0.62, land: 0.5, offset: [1.55, 0.85, -0.5] },
-  { color: "#F7D117", screen: 0, ocean: 0.02, land: 0.96, offset: [-1.45, -0.85, -0.5] },
-  { color: "#0B0F14", screen: 45, ocean: 0.3, land: 0.02, offset: [1.5, -0.8, -0.3] },
+  // Covers tuned so the landed globe reads yellow land on a charcoal sea, matching the black and yellow page.
+  { color: "#00A0DC", screen: 15, ocean: 0.3, land: 0.02, offset: [-1.5, 0.8, -0.3] },
+  { color: "#D6127E", screen: 75, ocean: 0.08, land: 0.1, offset: [1.55, 0.85, -0.5] },
+  { color: "#F7D117", screen: 0, ocean: 0.04, land: 0.98, offset: [-1.45, -0.85, -0.5] },
+  { color: "#0B0F14", screen: 45, ocean: 0.6, land: 0.02, offset: [1.5, -0.8, -0.3] },
 ] as const;
 
 const KEY_INDEX = 3;
-/** Black ink vanishes on the navy page, so the key plate reads as grey until it lands. */
+/** Black ink vanishes on the black page, so the key plate reads as grey until it lands. */
 const KEY_SEPARATED = new Color("#B9C3CF");
 
 const dotVertex = /* glsl */ `

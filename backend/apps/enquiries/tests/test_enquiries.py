@@ -27,7 +27,7 @@ class EnquiryApiTests(TestCase):
             'full_name': 'Ramesh Kumar',
             'company_name': 'Tech Solutions Pvt Ltd',
             'email': 'ramesh@techsolutions.com',
-            'phone': '+91 98765 43210',
+            'phone': '+91 97418 26530',
             'product': self.product.id,
             'requested_quantity': 500,
             'message': 'Need quotation for 500 pcs urgent delivery to Mumbai.'
@@ -48,6 +48,14 @@ class EnquiryApiTests(TestCase):
         }
         response = self.client.post('/api/v1/enquiries/', payload)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_enquiry_rejects_fake_mobile_numbers(self):
+        for fake in ['9999999999', '+91 98765 43210', '9898989898', '9000000001', '9123456789', 'abcdefgh']:
+            payload = {'full_name': 'Test User', 'phone': fake, 'message': 'Callback request from website popup'}
+            response = self.client.post('/api/v1/enquiries/', payload)
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST, fake)
+            self.assertIn('phone', response.json(), fake)
+        self.assertEqual(Enquiry.objects.count(), 0)
 
     def test_callback_enquiry_without_email(self):
         payload = {

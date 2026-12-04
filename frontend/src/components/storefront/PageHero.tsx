@@ -16,7 +16,7 @@ interface PageHeroProps {
 /** The ink band every inner page opens with. Words strike in, then the marks register. */
 export default function PageHero({ title, lead, crumbs, children }: PageHeroProps) {
   return (
-    <header data-enter className="relative overflow-hidden bg-[#0E2238] text-white">
+    <header data-enter className="relative overflow-hidden bg-deep text-white">
       <div data-hero-dots aria-hidden="true" className="page-hero-dots absolute inset-0 -top-[20%]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-9 sm:pb-14">
@@ -43,7 +43,7 @@ export default function PageHero({ title, lead, crumbs, children }: PageHeroProp
         </div>
       </div>
 
-      <div data-enter-rule aria-hidden="true" className="h-[3px] bg-[#F26B1D]" />
+      <div data-enter-rule aria-hidden="true" className="h-[3px] bg-brand" />
     </header>
   );
 }

@@ -31,11 +31,11 @@ export default function MobileBottomBar() {
   return (
     <nav
       aria-label="Quick links"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-[#121418] border-t border-white/10 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-solid border-t border-white/10 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]"
     >
       <div className="grid grid-cols-5 items-stretch gap-1 max-w-xl mx-auto">
         {items.map(({ label, href, icon: Icon, active }) => (
-          <Link key={label} href={href} aria-current={active ? "page" : undefined} className={`${base} ${active ? "text-white font-bold bg-white/10" : "text-slate-300"}`}>
+          <Link key={label} href={href} aria-current={active ? "page" : undefined} className={`${base} ${active ? "text-white font-bold bg-fg/10" : "text-slate-300"}`}>
             <Icon className="w-5 h-5" aria-hidden />
             <span className="truncate max-w-full">{label}</span>
           </Link>
@@ -45,7 +45,7 @@ export default function MobileBottomBar() {
           <span className="relative">
             <ShoppingCart className="w-5 h-5" aria-hidden />
             {mounted && totalItems > 0 && (
-              <span className="absolute -top-2 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-white text-[#121418] text-[10px] font-extrabold flex items-center justify-center">
+              <span className="absolute -top-2 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-card text-fg text-[10px] font-extrabold flex items-center justify-center">
                 {totalItems > 99 ? "99+" : totalItems}
               </span>
             )}
@@ -53,7 +53,7 @@ export default function MobileBottomBar() {
           <span>Cart</span>
         </button>
 
-        <Link href="/quote" className={`${base} bg-[#F26B1D] text-[#121418] font-bold`}>
+        <Link href="/quote" className={`${base} bg-brand text-on-brand font-bold`}>
           <FileText className="w-5 h-5" aria-hidden />
           <span>Quote</span>
         </Link>

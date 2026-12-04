@@ -9,9 +9,11 @@ import FaqAccordion, { FaqItem } from "@/components/FaqAccordion";
 import BulkInkBand from "@/components/home/BulkInkBand";
 import Marquee from "@/components/home/Marquee";
 import CategoryShowcase from "@/components/home/CategoryShowcase";
+import ProductMaker from "@/components/home/ProductMaker";
 import HowItWorks from "@/components/home/HowItWorks";
 import WordHighlight from "@/components/animations/WordHighlight";
 import StatsStrip from "@/components/home/StatsStrip";
+import MotionScope from "@/components/animations/MotionScope";
 
 const PRODUCT_WORDS = ["PVC cards", "Satin lanyards", "ID card holders", "RFID cards", "Badge reels"];
 import {
@@ -141,82 +143,87 @@ export default async function HomePage() {
   const safeFeatured = diverseFlagships.length > 0 ? diverseFlagships : productsList.slice(0, 18);
 
   return (
-    <div className="pb-16">
-      {/* 1. Hero Section */}
-      <ProductHeroShowcase
-        flagshipProducts={safeFeatured}
-        allProducts={productsList}
-        totalProductsCount={productsData?.count || productsList.length}
-        settings={settings}
-      />
-
-      {/* Live numbers and service badges, overlapping the hero edge */}
-      <StatsStrip productCount={productsData?.count || productsList.length} />
-
-      {/* Product words */}
-      <Marquee items={PRODUCT_WORDS} label="What we make" className="text-[#121418] mt-6" />
-
-      {/* Product families */}
-      <CategoryShowcase />
-
-      {/* 2. Direct Catalogue & Best Sellers with Category Tabs */}
-      <DirectProductShowcase
-        initialProducts={productsList.slice(0, 16)}
-        initialTotalCount={productsData?.count || productsList.length}
-        categories={categories || []}
-      />
-
-      {/* Three.js: the four ink plates, shown in register */}
-      <PrintRegisterSection />
-
-      {/* Quote, proof, print, dispatch */}
-      <HowItWorks />
-
-      {/* The page's one scroll moment: this statement lights up word by word as it crosses the screen */}
-      <section data-moment="word-highlight" aria-labelledby="statement-heading" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <h2 id="statement-heading" className="eyebrow text-[#C2410C] mb-5">What you get</h2>
-        <WordHighlight
-          text="We make and supply PVC cards, satin lanyards and ID card holders from our own unit in Bengaluru. Every order ships with a GST invoice, custom work gets a free digital proof first, and dispatch leaves within 24 to 48 hours."
-          accent={["Bengaluru", "GST", "free"]}
-        />
-      </section>
-
-      {/* Bulk orders: ink band that opens with a circle wipe */}
-      <BulkInkBand whatsapp={settings?.whatsapp} />
-
-      {/* Why buy here, in four facts */}
-      <BuyingFacts />
-
-      {/* 6.5. Real Google reviews (hidden until connected in Settings → Reviews) */}
-      <GoogleReviews />
-
-      {/* 7. Frequently Asked Questions (FAQ) Section - High Search Intent & Buyer Assurance */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-12">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": FAQS.map((faq) => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
-              })),
-            }),
-          }}
+    <MotionScope>
+      <div className="pb-16">
+        {/* 1. Hero Section */}
+        <ProductHeroShowcase
+          flagshipProducts={safeFeatured}
+          allProducts={productsList}
+          totalProductsCount={productsData?.count || productsList.length}
+          settings={settings}
         />
 
-        <div className="space-y-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#121418]">
-              Common questions
-            </h2>
+        {/* Live numbers and service badges, overlapping the hero edge */}
+        <StatsStrip productCount={productsData?.count || productsList.length} />
+
+        {/* Product words */}
+        <Marquee items={PRODUCT_WORDS} label="What we make" tone="tape" className="mt-10 sm:mt-14" />
+
+        {/* Product families */}
+        <CategoryShowcase />
+
+        {/* Live designers: ID card on a lanyard, and lens boxes / envelopes; each sends its design to the quote form */}
+        <ProductMaker />
+
+        {/* 2. Direct Catalogue & Best Sellers with Category Tabs */}
+        <DirectProductShowcase
+          initialProducts={productsList.slice(0, 16)}
+          initialTotalCount={productsData?.count || productsList.length}
+          categories={categories || []}
+        />
+
+        {/* Three.js: the four ink plates, shown in register */}
+        <PrintRegisterSection />
+
+        {/* Quote, proof, print, dispatch */}
+        <HowItWorks />
+
+        {/* The page's one scroll moment: this statement lights up word by word as it crosses the screen */}
+        <section data-moment="word-highlight" aria-labelledby="statement-heading" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          <h2 id="statement-heading" className="eyebrow mb-6">What you get</h2>
+          <WordHighlight
+            text="We make and supply PVC cards, satin lanyards and ID card holders from our own unit in Bengaluru. Every order ships with a GST invoice, custom work gets a free digital proof first, and dispatch leaves within 24 to 48 hours."
+            accent={["Bengaluru", "GST", "free"]}
+          />
+        </section>
+
+        {/* Bulk orders: ink band that opens with a circle wipe */}
+        <BulkInkBand whatsapp={settings?.whatsapp} />
+
+        {/* Why buy here, in four facts */}
+        <BuyingFacts />
+
+        {/* 6.5. Real Google reviews (hidden until connected in Settings → Reviews) */}
+        <GoogleReviews />
+
+        {/* 7. Frequently Asked Questions (FAQ) Section - High Search Intent & Buyer Assurance */}
+        <section className="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-12">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": FAQS.map((faq) => ({
+                  "@type": "Question",
+                  "name": faq.question,
+                  "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
+                })),
+              }),
+            }}
+          />
+
+          <div className="space-y-8">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-fg">
+                Common questions
+              </h2>
+            </div>
+
+            <FaqAccordion items={FAQS} />
           </div>
-
-          <FaqAccordion items={FAQS} />
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </MotionScope>
   );
 }

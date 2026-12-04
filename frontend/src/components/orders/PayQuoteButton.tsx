@@ -62,7 +62,7 @@ export default function PayQuoteButton({ orderNumber, amount, onPaid }: {
       name: checkout.name,
       description: checkout.description,
       prefill: checkout.prefill,
-      theme: { color: "#121418" },
+      theme: { color: "#0A0A09" },
       handler: async (result: RazorpayResult) => {
         const verified = await clientVerifyQuotePayment(orderNumber, result);
         if (!verified.paid) setError(verified.error || "Payment could not be verified.");
@@ -81,12 +81,12 @@ export default function PayQuoteButton({ orderNumber, amount, onPaid }: {
         type="button"
         onClick={pay}
         disabled={busy}
-        className="inline-flex items-center gap-1.5 rounded-md bg-[#121418] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#2b3038] disabled:opacity-60"
+        className="inline-flex items-center gap-1.5 rounded-md bg-solid px-3.5 py-2 text-xs font-bold text-white hover:bg-solid-hover disabled:opacity-60"
       >
         {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <CreditCard className="h-3.5 w-3.5" aria-hidden />}
         Pay {formatInr(amount)} online
       </button>
-      {error && <p role="alert" className="mt-1 max-w-xs text-[11px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="mt-1 max-w-xs text-[11px] text-bad">{error}</p>}
     </div>
   );
 }

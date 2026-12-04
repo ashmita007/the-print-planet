@@ -3,6 +3,7 @@ import os
 import re
 from rest_framework import serializers
 from .models import Enquiry
+from .validators import looks_fake_mobile, normalize_indian_mobile
 from apps.catalog.serializers import ProductListSerializer
 
 logger = logging.getLogger(__name__)
@@ -51,8 +52,12 @@ class EnquiryCreateSerializer(serializers.ModelSerializer):
 
     def validate_phone(self, value):
         cleaned = value.strip()
-        if len(cleaned) < 6:
+        digits = normalize_indian_mobile(cleaned)
+        # 7 to 15 digits covers Indian mobiles, landlines with STD code and E.164 international numbers.
+        if not 7 <= len(digits) <= 15:
             raise serializers.ValidationError("Please provide a valid contact number.")
+        if looks_fake_mobile(digits):
+            raise serializers.ValidationError("Please enter your real mobile number so we can send prices.")
         return cleaned
 
     def validate_email(self, value):

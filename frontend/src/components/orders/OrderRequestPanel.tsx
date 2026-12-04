@@ -65,19 +65,19 @@ export default function OrderRequestPanel({ order, policies, onChanged }: {
   if (!kinds.length && !requests.length) return null;
 
   return (
-    <div className="bg-white border border-[#DFE6EE] p-5 rounded-lg space-y-3 shadow-2xs">
-      <h4 className="font-bold text-sm text-[#121418]">Cancel or return</h4>
+    <div className="bg-card border border-line p-5 rounded-lg space-y-3 shadow-2xs">
+      <h4 className="font-bold text-sm text-fg">Cancel or return</h4>
       {requests.map((r) => (
-        <div key={r.id} className="rounded-md bg-[#EDF1F6] p-3 text-xs space-y-0.5">
-          <p className="font-bold text-[#121418] capitalize">
+        <div key={r.id} className="rounded-md bg-raise p-3 text-xs space-y-0.5">
+          <p className="font-bold text-fg capitalize">
             {r.kind} request ·{" "}
-            <span className={r.status === "approved" ? "text-emerald-700" : r.status === "declined" ? "text-rose-700" : "text-amber-700"}>{r.status}</span>
+            <span className={r.status === "approved" ? "text-ok" : r.status === "declined" ? "text-rose-700" : "text-amber-700"}>{r.status}</span>
           </p>
-          <p className="text-slate-500">Sent {formatDateTime(r.created_at)}</p>
+          <p className="text-fg-3">Sent {formatDateTime(r.created_at)}</p>
           {r.status === "approved" && r.refund_amount && Number(r.refund_amount) > 0 && (
-            <p className="text-emerald-700 font-semibold">Refund of {formatInr(r.refund_amount)} started to your original payment method.</p>
+            <p className="text-ok font-semibold">Refund of {formatInr(r.refund_amount)} started to your original payment method.</p>
           )}
-          {r.owner_note && <p className="text-slate-600">Note from us: {r.owner_note}</p>}
+          {r.owner_note && <p className="text-fg-2">Note from us: {r.owner_note}</p>}
         </div>
       ))}
       {kinds.map((kind) => (
@@ -85,7 +85,7 @@ export default function OrderRequestPanel({ order, policies, onChanged }: {
           key={kind}
           type="button"
           onClick={() => setOpen(kind)}
-          className="w-full rounded-md border border-[#DFE6EE] bg-white px-3 py-2 text-xs font-bold text-[#121418] hover:bg-slate-50 active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-[#121418]"
+          className="w-full rounded-md border border-line bg-card px-3 py-2 text-xs font-bold text-fg hover:bg-raise active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-fg"
         >
           {WORDING[kind].cta}
         </button>
@@ -94,26 +94,26 @@ export default function OrderRequestPanel({ order, policies, onChanged }: {
         ref={dialogRef}
         onClose={() => setOpen(null)}
         aria-labelledby="request-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-[#DFE6EE] p-0 backdrop:bg-black/50"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-line p-0 backdrop:bg-black/50"
       >
         {open && (
           <form onSubmit={submit} className="p-5 space-y-3">
-            <h3 id="request-title" className="text-base font-bold text-[#121418]">{WORDING[open].title}</h3>
-            <label htmlFor="request-reason" className="block text-xs font-semibold text-[#121418]">{WORDING[open].hint}</label>
+            <h3 id="request-title" className="text-base font-bold text-fg">{WORDING[open].title}</h3>
+            <label htmlFor="request-reason" className="block text-xs font-semibold text-fg">{WORDING[open].hint}</label>
             <textarea
               id="request-reason"
               required
               rows={4}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-md border border-[#DFE6EE] bg-[#EDF1F6] p-3 text-sm outline-none focus:bg-white focus:border-[#121418]"
+              className="w-full rounded-md border border-line bg-raise p-3 text-sm outline-none focus:bg-card focus:border-fg"
             />
-            <p role="alert" aria-live="polite" className="min-h-4 text-xs font-semibold text-[#C0392B]">{error}</p>
+            <p role="alert" aria-live="polite" className="min-h-4 text-xs font-semibold text-bad">{error}</p>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setOpen(null)} className="rounded-md border border-[#DFE6EE] px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">
+              <button type="button" onClick={() => setOpen(null)} className="rounded-md border border-line px-4 py-2 text-xs font-bold text-fg-2 hover:bg-raise">
                 Keep order
               </button>
-              <button type="submit" disabled={busy || !reason.trim()} className="rounded-md bg-[#F26B1D] px-4 py-2 text-xs font-bold text-[#121418] hover:bg-[#FF8A3D] disabled:opacity-40 active:scale-[0.98] transition">
+              <button type="submit" disabled={busy || !reason.trim()} className="rounded-md bg-brand px-4 py-2 text-xs font-bold text-on-brand hover:bg-brand-hover disabled:opacity-40 active:scale-[0.98] transition">
                 {busy ? "Sending…" : "Send request"}
               </button>
             </div>

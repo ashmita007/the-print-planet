@@ -55,7 +55,7 @@ export default function CartDrawer() {
           <div
             data-backdrop
             onClick={closeCart}
-            className="fixed inset-0 bg-[#121418]/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
           />
 
           {/* Drawer container */}
@@ -65,26 +65,26 @@ export default function CartDrawer() {
             aria-modal="true"
             aria-label="Your order and quote cart"
             tabIndex={-1}
-            className="relative w-full max-w-md bg-[#FFFFFF] h-[100dvh] shadow-2xl flex flex-col z-10 border-l border-[#DFE6EE] outline-none"
+            className="relative w-full max-w-md bg-card h-[100dvh] shadow-2xl flex flex-col z-10 border-l border-line outline-none"
           >
             {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-[#DFE6EE] flex items-center justify-between bg-[#EDF1F6]">
+            <div className="p-4 sm:p-5 border-b border-line flex items-center justify-between bg-raise">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-md bg-[#121418]/10 text-[#353C45] flex items-center justify-center font-bold">
-                  <ShoppingBag className="w-5 h-5 text-[#353C45]" />
+                <div className="w-9 h-9 rounded-md bg-fg/10 text-fg-2 flex items-center justify-center font-bold">
+                  <ShoppingBag className="w-5 h-5 text-fg-2" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#121418] leading-tight">
+                  <h2 className="text-base sm:text-lg font-bold text-fg leading-tight">
                     Your Order &amp; Quote Cart
                   </h2>
-                  <p className="text-xs text-[#353C45]">
+                  <p className="text-xs text-fg-2">
                     {totalItems} item{totalItems !== 1 ? "s" : ""} selected for production
                   </p>
                 </div>
               </div>
               <button
                 onClick={closeCart}
-                className="w-9 h-9 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+                className="w-9 h-9 rounded-md flex items-center justify-center text-fg-3 hover:text-fg-2 hover:bg-line/60 transition-colors"
                 aria-label="Close cart"
               >
                 <X className="w-5 h-5" />
@@ -92,8 +92,8 @@ export default function CartDrawer() {
             </div>
 
             {/* Proof banner */}
-            <div className="px-4 py-2.5 bg-[#EDF1F6] border-b border-[#B9C3CF]/20 flex items-center gap-2 text-xs text-[#121418] font-medium">
-              <ShieldCheck className="w-4 h-4 text-[#353C45] shrink-0" />
+            <div className="px-4 py-2.5 bg-raise border-b border-line-2/20 flex items-center gap-2 text-xs text-fg font-medium">
+              <ShieldCheck className="w-4 h-4 text-fg-2 shrink-0" />
               <span>Includes Free Digital Artwork Proofing on all orders</span>
             </div>
 
@@ -103,20 +103,20 @@ export default function CartDrawer() {
                 {stockNotice}
               </p>
               {items.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500 space-y-4">
-                  <div className="w-16 h-16 rounded-lg bg-[#EDF1F6] flex items-center justify-center text-[#353C45]">
+                <div className="h-full flex flex-col items-center justify-center text-center p-6 text-fg-3 space-y-4">
+                  <div className="w-16 h-16 rounded-lg bg-raise flex items-center justify-center text-fg-2">
                     <ShoppingBag className="w-8 h-8 stroke-[1.5]" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-[#121418] text-base">Your cart is currently empty</h3>
-                    <p className="text-xs text-[#353C45] max-w-xs">
+                    <h3 className="font-semibold text-fg text-base">Your cart is currently empty</h3>
+                    <p className="text-xs text-fg-2 max-w-xs">
                       Explore our catalogue of ID cards, lanyards, custom apparel and promotional gifts.
                     </p>
                   </div>
                   <Link
                     href="/products"
                     onClick={closeCart}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] text-xs font-semibold shadow-md transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold shadow-md transition-colors"
                   >
                     Browse Catalogue
                     <ArrowRight className="w-4 h-4" />
@@ -127,10 +127,10 @@ export default function CartDrawer() {
                   return (
                   <div
                     key={item.id}
-                    className="anim-fade-up flex gap-3.5 p-3 rounded-md border border-[#DFE6EE] bg-[#FFFFFF] hover:border-[#B9C3CF]/50 transition-colors relative group"
+                    className="anim-fade-up flex gap-3.5 p-3 rounded-md border border-line bg-card hover:border-line-2/50 transition-colors relative group"
                   >
                     {/* Item Image */}
-                    <div className="relative w-20 h-20 bg-[#EDF1F6] rounded-lg overflow-hidden shrink-0 border border-[#DFE6EE] p-1 flex items-center justify-center">
+                    <div className="relative w-20 h-20 bg-raise rounded-lg overflow-hidden shrink-0 border border-line p-1 flex items-center justify-center">
                       <img
                         src={item.image || "/placeholder-product.svg"}
                         alt={item.name}
@@ -150,32 +150,32 @@ export default function CartDrawer() {
                           <Link
                             href={`/products/${item.slug}`}
                             onClick={closeCart}
-                            className="text-xs sm:text-sm font-semibold text-[#121418] hover:text-[#121418] line-clamp-1 transition-colors"
+                            className="text-xs sm:text-sm font-semibold text-fg hover:text-fg line-clamp-1 transition-colors"
                           >
                             {formatProductName(item.name)}
                           </Link>
                           <button
                             onClick={() => removeItem(item.id)}
-                            className="text-slate-400 hover:text-[#C0392B] p-1 transition-colors"
+                            className="text-fg-3 hover:text-bad p-1 transition-colors"
                             aria-label={`Remove ${formatProductName(item.name)}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
-                        <div className="text-[11px] font-mono text-[#353C45] mt-0.5">
+                        <div className="text-[11px] font-mono text-fg-2 mt-0.5">
                           SKU: {item.sku}
                         </div>
 
                         {item.options?.material && (
-                          <div className="text-[10px] text-[#353C45] mt-0.5">
-                            Material: <span className="font-medium text-[#121418]">{item.options.material}</span>
+                          <div className="text-[10px] text-fg-2 mt-0.5">
+                            Material: <span className="font-medium text-fg">{item.options.material}</span>
                           </div>
                         )}
                       </div>
 
                       {/* Quantity & Price row */}
-                      <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-[#EDF1F6]">
+                      <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-line">
                         <QuantityStepper
                           compact
                           label={`Quantity of ${formatProductName(item.name)}`}
@@ -188,11 +188,11 @@ export default function CartDrawer() {
 
                         <div className="text-right">
                           {item.price > 0 ? (
-                            <span className="text-xs sm:text-sm font-bold font-mono text-[#121418]">
+                            <span className="text-xs sm:text-sm font-bold font-mono text-fg">
                               ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                             </span>
                           ) : (
-                            <span className="text-[11px] font-semibold text-[#353C45]">
+                            <span className="text-[11px] font-semibold text-fg-2">
                               Wholesale Quote
                             </span>
                           )}
@@ -207,21 +207,21 @@ export default function CartDrawer() {
 
             {/* Footer / Checkout Actions */}
             {items.length > 0 && (
-              <div className="p-4 sm:p-5 border-t border-[#DFE6EE] bg-[#EDF1F6] space-y-3">
+              <div className="p-4 sm:p-5 border-t border-line bg-raise space-y-3">
                 {subtotal > 0 && (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-[#353C45] font-medium">Estimated Product Value:</span>
-                    <span className="text-lg font-bold font-mono text-[#121418]">{formattedSubtotal}</span>
+                    <span className="text-fg-2 font-medium">Estimated Product Value:</span>
+                    <span className="text-lg font-bold font-mono text-fg">{formattedSubtotal}</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[11px] text-[#353C45]">
+                <div className="flex items-center justify-between text-[11px] text-fg-2">
                   <span className="flex items-center gap-1 font-medium">
-                    <Truck className="w-3.5 h-3.5 text-[#353C45]" /> PAN-India Dispatch Available
+                    <Truck className="w-3.5 h-3.5 text-fg-2" /> PAN-India Dispatch Available
                   </span>
                   <button
                     onClick={clearCart}
-                    className="text-[#353C45] hover:text-[#C0392B] underline text-[11px]"
+                    className="text-fg-2 hover:text-bad underline text-[11px]"
                   >
                     Clear Cart
                   </button>
@@ -231,7 +231,7 @@ export default function CartDrawer() {
                   <Link
                     href={`/quote?cart=true`}
                     onClick={closeCart}
-                    className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition-all text-center"
+                    className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-md bg-brand hover:bg-brand-hover text-on-brand font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition-all text-center"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
                     Request RFQ
@@ -241,14 +241,14 @@ export default function CartDrawer() {
                     href={`https://wa.me/919741808034?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-md bg-[#217A4B] hover:bg-[#1b633d] text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition-all text-center"
+                    className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-md bg-ok-strong hover:bg-ok-hover text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition-all text-center"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     WhatsApp Order
                   </a>
                 </div>
 
-                <p className="text-[10px] text-center text-[#353C45] leading-tight">
+                <p className="text-[10px] text-center text-fg-2 leading-tight">
                   Official GST Invoicing &amp; Tax Input Credits available for all enterprise clients.
                 </p>
               </div>

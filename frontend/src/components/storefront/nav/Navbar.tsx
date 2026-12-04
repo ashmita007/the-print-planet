@@ -68,7 +68,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
       <TopBar phone={phone} />
 
       <header
-        className={`w-full sticky top-0 z-40 bg-white border-b border-slate-200 transition-shadow duration-200 motion-reduce:transition-none ${
+        className={`w-full sticky top-0 z-40 bg-card border-b border-line transition-shadow duration-200 motion-reduce:transition-none ${
           scrolled ? "shadow-md" : "shadow-none"
         }`}
       >
@@ -80,7 +80,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={drawerOpen}
-                className="lg:hidden w-11 h-11 flex items-center justify-center rounded-md text-[#121418] hover:bg-[#EDF1F6] active:bg-slate-200 transition-colors motion-reduce:transition-none"
+                className="lg:hidden w-11 h-11 flex items-center justify-center rounded-md text-fg hover:bg-raise active:bg-line transition-colors motion-reduce:transition-none"
               >
                 <Menu className="w-6 h-6" aria-hidden />
               </button>
@@ -107,7 +107,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
               <a
                 href={`tel:${phone.replace(/\s+/g, "")}`}
                 aria-label={`Call ${phone}`}
-                className="lg:hidden flex flex-col items-center justify-center w-12 h-11 rounded-md text-[#121418] hover:bg-[#EDF1F6] active:bg-slate-200"
+                className="lg:hidden flex flex-col items-center justify-center w-12 h-11 rounded-md text-fg hover:bg-raise active:bg-line"
               >
                 <Phone className="w-5 h-5" aria-hidden />
                 <span className="text-[10px] font-semibold leading-none mt-1">Call</span>
@@ -120,12 +120,12 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
                   onClick={toggleCart}
                   aria-label={cartLabel}
                   title="Cart & quote list"
-                  className="flex items-center gap-2 h-10 px-2.5 rounded-md text-sm font-semibold text-[#121418] hover:bg-[#EDF1F6] transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-[#121418]"
+                  className="flex items-center gap-2 h-10 px-2.5 rounded-md text-sm font-semibold text-fg hover:bg-raise transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-fg"
                 >
                   <span className="relative">
                     <ShoppingCart className="w-5 h-5" aria-hidden />
                     {mounted && totalItems > 0 && (
-                      <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#121418] text-white text-[10px] font-extrabold flex items-center justify-center">
+                      <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-solid text-white text-[10px] font-extrabold flex items-center justify-center">
                         {totalItems > 99 ? "99+" : totalItems}
                       </span>
                     )}
@@ -135,7 +135,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
                 <MoreMenu phone={phone} />
                 <Link
                   href="/quote"
-                  className="ml-1 inline-flex items-center gap-1.5 h-10 bg-[#F26B1D] hover:bg-[#FF8A3D] active:scale-95 text-[#121418] px-4 rounded-md text-sm font-bold transition motion-reduce:transition-none motion-reduce:active:scale-100 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121418]"
+                  className="ml-1 inline-flex items-center gap-1.5 h-10 bg-brand hover:bg-brand-hover active:scale-95 text-on-brand px-4 rounded-md text-sm font-bold transition motion-reduce:transition-none motion-reduce:active:scale-100 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
                 >
                   <FileText className="w-4 h-4" aria-hidden />
                   <span>Request Quote</span>
@@ -147,7 +147,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
 
         {/* Slim text bar under the sticky row on every page except Home. */}
         {!home && (
-          <div className="hidden lg:block border-t border-slate-200 bg-[#F7F9FC]">
+          <div className="hidden lg:block border-t border-line bg-raise">
             <CategoryStrip groups={groups} total={total} onMenuOpen={refresh} tiles={false} />
           </div>
         )}
@@ -155,7 +155,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
 
       {/* Home: photo tiles that scroll away with the page. */}
       {home && (
-        <div className="hidden lg:block bg-white border-b border-slate-200">
+        <div className="hidden lg:block bg-card border-b border-line">
           <CategoryStrip groups={groups} total={total} onMenuOpen={refresh} tiles />
         </div>
       )}

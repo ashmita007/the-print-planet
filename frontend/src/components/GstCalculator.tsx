@@ -21,13 +21,13 @@ export default function GstCalculator() {
   );
 
   return (
-    <section className="bg-gradient-to-br from-[#0E2238] to-[#1A365D] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
-      <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-[#F26B1D]/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-gradient-to-br from-deep to-solid text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+      <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-4xl mx-auto space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[#FF8A3D] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-brand text-xs font-mono font-bold uppercase tracking-wider">
               <Calculator className="w-4 h-4" />
               <span>B2B Input Tax Credit (ITC) Calculator</span>
             </div>
@@ -49,7 +49,7 @@ export default function GstCalculator() {
                 <label htmlFor={amountInputId} className="text-sm font-semibold text-slate-200">
                   Estimated Order Value (Excl. Tax)
                 </label>
-                <span className="font-mono text-xl font-bold text-[#FF8A3D]">
+                <span className="font-mono text-xl font-bold text-brand">
                   ₹{orderAmount.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -61,9 +61,9 @@ export default function GstCalculator() {
                 step="2500"
                 value={orderAmount}
                 onChange={(e) => setOrderAmount(Number(e.target.value))}
-                className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#F26B1D]"
+                className="w-full h-2 bg-fg/20 rounded-lg appearance-none cursor-pointer accent-brand"
               />
-              <div className="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+              <div className="flex justify-between text-[11px] font-mono text-fg-3 mt-1">
                 <span>₹5,000 (Sample/Trial)</span>
                 <span>₹1,00,000 (Bulk Batch)</span>
                 <span>₹2,50,000+ (Institutional)</span>
@@ -80,8 +80,8 @@ export default function GstCalculator() {
                   onClick={() => setTaxType("interstate")}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all border text-center ${
                     taxType === "interstate"
-                      ? "bg-[#F26B1D] text-[#0E2238] border-[#FF8A3D] shadow-md"
-                      : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10"
+                      ? "bg-brand text-on-brand border-brand-hover shadow-md"
+                      : "bg-fg/5 text-slate-300 border-white/10 hover:bg-fg/10"
                   }`}
                 >
                   Pan-India (18% IGST)
@@ -91,8 +91,8 @@ export default function GstCalculator() {
                   onClick={() => setTaxType("intrastate")}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all border text-center ${
                     taxType === "intrastate"
-                      ? "bg-[#F26B1D] text-[#0E2238] border-[#FF8A3D] shadow-md"
-                      : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10"
+                      ? "bg-brand text-on-brand border-brand-hover shadow-md"
+                      : "bg-fg/5 text-slate-300 border-white/10 hover:bg-fg/10"
                   }`}
                 >
                   Karnataka (9% CGST + 9% SGST)
@@ -100,9 +100,9 @@ export default function GstCalculator() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-2">
+            <div className="p-4 rounded-xl bg-fg/5 border border-white/10 text-xs text-slate-300 space-y-2">
               <div className="flex items-center gap-2 font-semibold text-white">
-                <ShieldCheck className="w-4 h-4 text-[#FF8A3D]" />
+                <ShieldCheck className="w-4 h-4 text-brand" />
                 How Input Tax Credit (ITC) Works for Your Business
               </div>
               <p className="leading-relaxed text-slate-300">
@@ -112,7 +112,7 @@ export default function GstCalculator() {
           </div>
 
           {/* Breakdown Card */}
-          <div className="lg:col-span-6 bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/15 space-y-5">
+          <div className="lg:col-span-6 bg-fg/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/15 space-y-5">
             <h3 className="text-sm font-mono uppercase tracking-wider text-slate-300 font-bold border-b border-white/10 pb-3">
               Official Invoice Tax Breakdown
             </h3>
@@ -143,7 +143,7 @@ export default function GstCalculator() {
 
               <div className="border-t border-white/15 pt-3 flex justify-between items-baseline text-base sm:text-lg font-bold text-white">
                 <span>Total Invoice Value:</span>
-                <span className="text-xl sm:text-2xl text-[#FF8A3D]">₹{totalWithGst.toLocaleString("en-IN")}</span>
+                <span className="text-xl sm:text-2xl text-brand">₹{totalWithGst.toLocaleString("en-IN")}</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs space-y-1">
@@ -163,7 +163,7 @@ export default function GstCalculator() {
                 href={`https://wa.me/919741808034?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-[#0E2238] font-bold text-sm transition-all shadow-lg hover:shadow-xl group"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-on-brand font-bold text-sm transition-all shadow-lg hover:shadow-xl group"
               >
                 <MessageCircle className="w-5 h-5 fill-current" />
                 <span>Request Proforma Invoice for ₹{totalWithGst.toLocaleString("en-IN")}</span>

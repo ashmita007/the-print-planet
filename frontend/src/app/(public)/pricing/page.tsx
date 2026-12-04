@@ -59,7 +59,7 @@ export default function PricingPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
         {/* Machine-Readable Downloads & AI Badge */}
-        <section className="bg-[#122338] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <section className="bg-solid border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" /> Machine-Readable Open Tariff Active
@@ -78,16 +78,16 @@ export default function PricingPage() {
               href="/pricing.md"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/10 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-fg/10 hover:bg-fg/20 text-white text-sm font-semibold border border-white/10 transition-colors"
             >
-              <FileText className="w-4 h-4 text-[#FF8A3D]" />
+              <FileText className="w-4 h-4 text-brand" />
               pricing.md (Markdown)
             </a>
             <a
               href="/pricing.txt"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/10 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-fg/10 hover:bg-fg/20 text-white text-sm font-semibold border border-white/10 transition-colors"
             >
               <Download className="w-4 h-4 text-emerald-400" />
               pricing.txt (Plaintext)
@@ -97,64 +97,64 @@ export default function PricingPage() {
 
         {/* Section 2: PVC Card Holders */}
         <section className="space-y-6">
-          <div className="border-b border-slate-200 pb-4">
-            <span className="text-xs font-bold tracking-wider uppercase text-[#FF8A3D]">Section 01</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+          <div className="border-b border-line pb-4">
+            <span className="text-xs font-bold tracking-wider uppercase text-brand">Section 01</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight mt-1">
               Rigid PVC ID Card Holders & Badge Cases
             </h2>
-            <p className="text-slate-600 text-sm mt-1">
+            <p className="text-fg-2 text-sm mt-1">
               Precision molded from virgin polymers. Standard ISO CR-80 card dimensions (85.6 mm × 54 mm).
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs bg-white">
+          <div className="overflow-x-auto rounded-xl border border-line shadow-xs bg-card">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                <tr className="bg-raise border-b border-line text-fg-2 font-bold">
                   <th className="py-3.5 px-4 sm:px-6">Product Model</th>
                   <th className="py-3.5 px-4">Fit / Orientation</th>
                   <th className="py-3.5 px-4">100–499 pcs</th>
                   <th className="py-3.5 px-4">500–1,999 pcs</th>
                   <th className="py-3.5 px-4">2,000–9,999 pcs</th>
-                  <th className="py-3.5 px-4 text-[#FF8A3D] font-extrabold">10,000+ pcs</th>
+                  <th className="py-3.5 px-4 text-brand font-extrabold">10,000+ pcs</th>
                   <th className="py-3.5 px-4 text-right">MOQ</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-800">
-                <tr className="hover:bg-slate-50/80 transition-colors">
+              <tbody className="divide-y divide-line text-fg">
+                <tr className="hover:bg-raise/80 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-semibold">Crystal Clear Vertical Holder</td>
-                  <td className="py-4 px-4 text-slate-600">CR-80 Portrait (54×86mm)</td>
+                  <td className="py-4 px-4 text-fg-2">CR-80 Portrait (54×86mm)</td>
                   <td className="py-4 px-4 font-mono">₹4.50</td>
                   <td className="py-4 px-4 font-mono">₹3.80</td>
                   <td className="py-4 px-4 font-mono">₹3.20</td>
-                  <td className="py-4 px-4 font-mono text-[#FF8A3D] font-bold">₹2.65</td>
+                  <td className="py-4 px-4 font-mono text-brand font-bold">₹2.65</td>
                   <td className="py-4 px-4 text-right">100 pcs</td>
                 </tr>
-                <tr className="hover:bg-slate-50/80 transition-colors">
+                <tr className="hover:bg-raise/80 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-semibold">Crystal Clear Horizontal Holder</td>
-                  <td className="py-4 px-4 text-slate-600">CR-80 Landscape (86×54mm)</td>
+                  <td className="py-4 px-4 text-fg-2">CR-80 Landscape (86×54mm)</td>
                   <td className="py-4 px-4 font-mono">₹4.50</td>
                   <td className="py-4 px-4 font-mono">₹3.80</td>
                   <td className="py-4 px-4 font-mono">₹3.20</td>
-                  <td className="py-4 px-4 font-mono text-[#FF8A3D] font-bold">₹2.65</td>
+                  <td className="py-4 px-4 font-mono text-brand font-bold">₹2.65</td>
                   <td className="py-4 px-4 text-right">100 pcs</td>
                 </tr>
-                <tr className="hover:bg-slate-50/80 transition-colors">
+                <tr className="hover:bg-raise/80 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-semibold">Heavy-Duty Polycarbonate Case</td>
-                  <td className="py-4 px-4 text-slate-600">Armored Security Case</td>
+                  <td className="py-4 px-4 text-fg-2">Armored Security Case</td>
                   <td className="py-4 px-4 font-mono">₹9.50</td>
                   <td className="py-4 px-4 font-mono">₹8.20</td>
                   <td className="py-4 px-4 font-mono">₹7.10</td>
-                  <td className="py-4 px-4 font-mono text-[#FF8A3D] font-bold">₹5.90</td>
+                  <td className="py-4 px-4 font-mono text-brand font-bold">₹5.90</td>
                   <td className="py-4 px-4 text-right">50 pcs</td>
                 </tr>
-                <tr className="hover:bg-slate-50/80 transition-colors">
+                <tr className="hover:bg-raise/80 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-semibold">Dual-Slot RFID + Photo Holder</td>
-                  <td className="py-4 px-4 text-slate-600">Holds 2 Cards</td>
+                  <td className="py-4 px-4 text-fg-2">Holds 2 Cards</td>
                   <td className="py-4 px-4 font-mono">₹11.00</td>
                   <td className="py-4 px-4 font-mono">₹9.50</td>
                   <td className="py-4 px-4 font-mono">₹8.20</td>
-                  <td className="py-4 px-4 font-mono text-[#FF8A3D] font-bold">₹6.95</td>
+                  <td className="py-4 px-4 font-mono text-brand font-bold">₹6.95</td>
                   <td className="py-4 px-4 text-right">50 pcs</td>
                 </tr>
               </tbody>
@@ -165,49 +165,49 @@ export default function PricingPage() {
         {/* Section 3: Hardware & RFID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Metal Clips & Hardware */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF8A3D]" />
+          <div className="bg-card p-6 rounded-2xl border border-line shadow-xs space-y-4">
+            <h3 className="text-xl font-bold text-fg flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-brand-hover" />
               Metal Lanyard Fittings & Hardware
             </h3>
-            <ul className="divide-y divide-slate-100 text-sm">
+            <ul className="divide-y divide-line text-sm">
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Alligator Clip with Vinyl Strap</span>
-                <span className="font-mono font-bold text-slate-900">₹1.20 – ₹2.10 / pc</span>
+                <span className="font-medium text-fg">Alligator Clip with Vinyl Strap</span>
+                <span className="font-mono font-bold text-fg">₹1.20 – ₹2.10 / pc</span>
               </li>
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Safety Breakaway Buckle (16/20mm)</span>
-                <span className="font-mono font-bold text-slate-900">₹0.92 – ₹1.60 / pc</span>
+                <span className="font-medium text-fg">Safety Breakaway Buckle (16/20mm)</span>
+                <span className="font-mono font-bold text-fg">₹0.92 – ₹1.60 / pc</span>
               </li>
             </ul>
           </div>
 
           {/* RFID Smart Cards */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <div className="bg-card p-6 rounded-2xl border border-line shadow-xs space-y-4">
+            <h3 className="text-xl font-bold text-fg flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               RFID Smart Cards & Consumables
             </h3>
-            <ul className="divide-y divide-slate-100 text-sm">
+            <ul className="divide-y divide-line text-sm">
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">RFID and NFC cards</span>
-                <span className="font-mono font-bold text-slate-900">Price on request</span>
+                <span className="font-medium text-fg">RFID and NFC cards</span>
+                <span className="font-mono font-bold text-fg">Price on request</span>
               </li>
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Proximity and access-control cards</span>
-                <span className="font-mono font-bold text-slate-900">Price on request</span>
+                <span className="font-medium text-fg">Proximity and access-control cards</span>
+                <span className="font-mono font-bold text-fg">Price on request</span>
               </li>
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Custom-designed smart cards</span>
-                <span className="font-mono font-bold text-slate-900">Price on request</span>
+                <span className="font-medium text-fg">Custom-designed smart cards</span>
+                <span className="font-mono font-bold text-fg">Price on request</span>
               </li>
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Inkjet Printable PVC Sheet (50 Sets)</span>
-                <span className="font-mono font-bold text-slate-900">₹680 – ₹950 / pack</span>
+                <span className="font-medium text-fg">Inkjet Printable PVC Sheet (50 Sets)</span>
+                <span className="font-mono font-bold text-fg">₹680 – ₹950 / pack</span>
               </li>
               <li className="py-3 flex justify-between items-center">
-                <span className="font-medium text-slate-800">Magnetic Stripe Hi-Co Overlay</span>
-                <span className="font-mono font-bold text-slate-900">₹840 – ₹1,200 / pack</span>
+                <span className="font-medium text-fg">Magnetic Stripe Hi-Co Overlay</span>
+                <span className="font-mono font-bold text-fg">₹840 – ₹1,200 / pack</span>
               </li>
             </ul>
           </div>
@@ -217,35 +217,35 @@ export default function PricingPage() {
         <GstCalculator />
 
         {/* Commercial Trust & Ordering Terms */}
-        <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
-          <h3 className="text-xl font-bold text-slate-900">Commercial Invoicing & Dispatch Terms</h3>
+        <section className="bg-raise border border-line rounded-2xl p-6 sm:p-8 space-y-6">
+          <h3 className="text-xl font-bold text-fg">Commercial Invoicing & Dispatch Terms</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-2 text-fg font-semibold text-sm">
+                <CheckCircle2 className="w-4 h-4 text-ok" />
                 100% GST ITC Invoicing
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-fg-2 leading-relaxed">
                 All dispatches are accompanied by formal HSN-coded GST tax invoices under GSTIN <span className="font-mono font-bold">29AAQFT3909B1ZZ</span> for full credit pass-through.
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-2 text-fg font-semibold text-sm">
+                <ShieldCheck className="w-4 h-4 text-ok" />
                 Sample Refund Policy
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-fg-2 leading-relaxed">
                 Sample kits and swatch packs dispatched express. All sample courier costs are 100% deductible from your first commercial order.
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm">
-                <Phone className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-2 text-fg font-semibold text-sm">
+                <Phone className="w-4 h-4 text-ok" />
                 Live Video Dispatch Proof
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-fg-2 leading-relaxed">
                 High-volume orders can be verified via live WhatsApp video before carton strapping and logistics handover.
               </p>
             </div>

@@ -8,7 +8,7 @@ import type { Address } from "@/lib/types";
 export type AddressChoice = { shippingId: string; billingId: string };
 
 const select =
-  "w-full bg-white border border-[#B9C3CF] hover:border-[#6C7A89] focus:border-[#121418] focus:ring-2 focus:ring-[#121418]/15 rounded-md px-3.5 py-3 text-[15px] text-[#121418] outline-none transition-colors";
+  "w-full bg-card border border-line-2 hover:border-fg-3 focus:border-fg focus:ring-2 focus:ring-fg/15 rounded-md px-3.5 py-3 text-[15px] text-fg outline-none transition-colors";
 
 const describe = (a: Address) => `${a.label ? `${a.label}: ` : ""}${a.full_name}, ${a.line1}, ${a.city} ${a.pincode}`;
 
@@ -42,12 +42,12 @@ export default function AddressPicker({ value, onChange, onPickShipping }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (error) return <p role="alert" className="text-sm font-semibold text-[#C0392B]">{error}</p>;
-  if (!addresses) return <p className="text-sm text-slate-500" aria-live="polite">Loading your saved addresses…</p>;
+  if (error) return <p role="alert" className="text-sm font-semibold text-bad">{error}</p>;
+  if (!addresses) return <p className="text-sm text-fg-3" aria-live="polite">Loading your saved addresses…</p>;
 
   if (!addresses.length) {
     return (
-      <p className="rounded-md bg-[#EDF1F6] p-3.5 text-sm text-[#2B323B]">
+      <p className="rounded-md bg-raise p-3.5 text-sm text-fg-2">
         Save a delivery address to get an exact GST split on your quote.{" "}
         <Link href="/account/addresses" className="font-bold underline">Add an address</Link>
       </p>
@@ -58,7 +58,7 @@ export default function AddressPicker({ value, onChange, onPickShipping }: {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div>
-        <label htmlFor="ship-address" className="mb-1.5 block text-sm font-semibold text-[#121418]">Ship to</label>
+        <label htmlFor="ship-address" className="mb-1.5 block text-sm font-semibold text-fg">Ship to</label>
         <select
           id="ship-address"
           className={select}
@@ -72,12 +72,12 @@ export default function AddressPicker({ value, onChange, onPickShipping }: {
         </select>
       </div>
       <div>
-        <label htmlFor="bill-address" className="mb-1.5 block text-sm font-semibold text-[#121418]">Bill to</label>
+        <label htmlFor="bill-address" className="mb-1.5 block text-sm font-semibold text-fg">Bill to</label>
         <select id="bill-address" className={select} value={value.billingId} onChange={(e) => onChange({ ...value, billingId: e.target.value })}>
           {addresses.map((a) => <option key={a.id} value={a.id}>{describe(a)}</option>)}
         </select>
       </div>
-      <p className="sm:col-span-2 text-xs text-slate-500">
+      <p className="sm:col-span-2 text-xs text-fg-3">
         <Link href="/account/addresses" className="font-semibold underline">Manage addresses</Link>
       </p>
     </div>

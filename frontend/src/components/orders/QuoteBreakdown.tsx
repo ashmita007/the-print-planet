@@ -32,13 +32,13 @@ export default function QuoteBreakdown({ data, className = "" }: { data: Breakdo
     <dl className={`text-xs space-y-1.5 ${className}`}>
       {rows.map((row) => (
         <div key={row.label} className="flex justify-between gap-4">
-          <dt className="text-slate-500">{row.label}</dt>
-          <dd className="font-semibold text-[#121418] tabular-nums">{formatInr(row.value)}</dd>
+          <dt className="text-fg-3">{row.label}</dt>
+          <dd className="font-semibold text-fg tabular-nums">{formatInr(row.value)}</dd>
         </div>
       ))}
-      <div className="flex justify-between gap-4 border-t border-[#DFE6EE] pt-2 text-sm">
-        <dt className="font-bold text-[#121418]">Total</dt>
-        <dd className="font-extrabold text-[#121418] tabular-nums">{formatInr(data.total)}</dd>
+      <div className="flex justify-between gap-4 border-t border-line pt-2 text-sm">
+        <dt className="font-bold text-fg">Total</dt>
+        <dd className="font-extrabold text-fg tabular-nums">{formatInr(data.total)}</dd>
       </div>
     </dl>
   );

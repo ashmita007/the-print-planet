@@ -15,9 +15,9 @@ export default function PrivacyPolicyPage() {
     <div>
       <PageHero title="Privacy policy" lead="Last updated: October 2026" crumbs={[{ label: "Privacy" }]} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div className="space-y-7 text-sm text-[#121418] leading-relaxed">
+      <div className="space-y-7 text-sm text-fg leading-relaxed">
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-[#121418]">1. Information We Collect</h2>
+          <h2 className="text-base font-bold text-fg">1. Information We Collect</h2>
           <p>
             When you request quotations, submit enquiries, or communicate with our trade desk,
             we collect your name, business email address, company name, telephone number, and
@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-[#121418]">2. How We Use Commercial Information</h2>
+          <h2 className="text-base font-bold text-fg">2. How We Use Commercial Information</h2>
           <p>
             Information collected through The Print Planet is used solely to generate itemized proforma
             invoices, calculate freight costs, provide dispatch tracking, and address technical queries
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-[#121418]">3. Data Security & Storage</h2>
+          <h2 className="text-base font-bold text-fg">3. Data Security & Storage</h2>
           <p>
             Customer submissions are stored on protected PostgreSQL databases in compliance with
             industry security protocols. Owner authentication relies on salted password hashing and

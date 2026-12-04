@@ -107,16 +107,16 @@ function CategoryNavItem({
         aria-expanded={hasSubs ? open : undefined}
         className={
           variant === "tile"
-            ? `flex flex-col items-center gap-1.5 w-full rounded-lg py-1.5 px-1 text-[13px] font-semibold text-[#121418] outline-none focus-visible:ring-2 focus-visible:ring-[#121418] ${open ? "bg-[#EDF1F6]" : "hover:bg-[#EDF1F6]"}`
-            : `flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#121418] ${open ? "text-[#121418] bg-[#EDF1F6]" : "text-slate-700 hover:text-[#121418] hover:bg-[#EDF1F6]"}`
+            ? `flex flex-col items-center gap-1.5 w-full rounded-lg py-1.5 px-1 text-[13px] font-semibold text-fg outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "bg-raise" : "hover:bg-raise"}`
+            : `flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "text-fg bg-raise" : "text-fg-2 hover:text-fg hover:bg-raise"}`
         }
       >
         {variant === "tile" && (
-          <span className="w-14 h-14 rounded-full bg-[#EDF1F6] border border-[#DFE6EE] flex items-center justify-center overflow-hidden shrink-0">
+          <span className="w-14 h-14 rounded-full bg-photo border border-line flex items-center justify-center overflow-hidden shrink-0">
             {thumb ? (
-              <Image src={thumb} alt="" width={56} height={56} unoptimized className="w-full h-full object-cover" />
+              <Image src={thumb} alt="" width={56} height={56} unoptimized className="w-full h-full object-cover mix-blend-multiply" />
             ) : (
-              <Layers className="w-6 h-6 text-[#353C45]" aria-hidden />
+              <Layers className="w-6 h-6 text-fg-2" aria-hidden />
             )}
           </span>
         )}
@@ -125,8 +125,8 @@ function CategoryNavItem({
 
       {hasSubs && open && (
         <div data-menu className={`absolute top-full z-50 pt-1 w-64 ${alignRight ? "right-0" : "left-0"}`}>
-          <div className="bg-white border border-[#DFE6EE] rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] py-1.5 max-h-[70dvh] overflow-y-auto">
-            <Link href={href} onClick={close} className={`${MENU_ITEM} font-bold text-[#121418]`}>
+          <div className="bg-card border border-line rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] py-1.5 max-h-[70dvh] overflow-y-auto">
+            <Link href={href} onClick={close} className={`${MENU_ITEM} font-bold text-fg`}>
               All {label}
             </Link>
             {subs.map((sub) => (
@@ -177,16 +177,16 @@ function MoreCategories({ groups }: { groups: CategoryGroup[] }) {
           if (open && hover.clickFollowsHover()) return;
           setOpen(!open);
         }}
-        className={`flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#121418] ${open ? "text-[#121418] bg-[#EDF1F6]" : "text-slate-700 hover:text-[#121418] hover:bg-[#EDF1F6]"}`}
+        className={`flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "text-fg bg-raise" : "text-fg-2 hover:text-fg hover:bg-raise"}`}
       >
         More
       </button>
       {open && (
         <div data-menu className="absolute top-full right-0 z-50 pt-1 w-72">
-          <div className="bg-white border border-[#DFE6EE] rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] py-1.5 max-h-[70dvh] overflow-y-auto">
+          <div className="bg-card border border-line rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] py-1.5 max-h-[70dvh] overflow-y-auto">
             {overflow.map(({ main, subs }, i) => (
               <div key={main.id} className={MORE_VISIBILITY[i + 3] ?? ""}>
-                <Link href={`/categories/${main.slug}`} onClick={close} className={`${MENU_ITEM} font-bold text-[#121418]`}>
+                <Link href={`/categories/${main.slug}`} onClick={close} className={`${MENU_ITEM} font-bold text-fg`}>
                   {formatCategoryLabel(main.name)}
                 </Link>
                 {subs.map((sub) => (
@@ -234,7 +234,7 @@ export default function CategoryStrip({
         ) : (
           <div className="flex items-center gap-1 h-11">
             <CategoryMenu groups={groups} total={total} onOpen={onMenuOpen} />
-            <span className="w-px h-5 bg-slate-200 mx-1.5" aria-hidden />
+            <span className="w-px h-5 bg-line mx-1.5" aria-hidden />
             {tops.map((g, i) => (
               <CategoryNavItem key={g.main.id} group={g} variant="text" alignRight={i >= 3} className={BAR_VISIBILITY[i] ?? "hidden"} />
             ))}

@@ -71,16 +71,16 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="m-card group bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg overflow-hidden flex flex-col h-full relative"
+        className="m-card group bg-card border border-line rounded-lg overflow-hidden flex flex-col h-full relative"
       >
         {/* Image Container with 1:1 Aspect Ratio */}
-        <div className="relative w-full pt-[100%] bg-[#FFFFFF] overflow-hidden block">
+        <div className="relative w-full pt-[100%] bg-photo overflow-hidden block">
           {!imgLoaded && !hasError && (
             <div className="absolute inset-0 skeleton !rounded-none pointer-events-none z-10" />
           )}
 
           {outOfStock && (
-            <span className="absolute left-2 top-2 z-20 rounded-full bg-[#121418] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="absolute left-2 top-2 z-20 rounded-full bg-solid px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
               Out of stock
             </span>
           )}
@@ -109,7 +109,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                       setHasError(true);
                     }
                   }}
-                  className={`absolute inset-0 w-full h-full object-contain p-2.5 sm:p-4 m-zoom-img ${
+                  className={`absolute inset-0 w-full h-full object-contain mix-blend-multiply m-zoom-img ${
                     isHovered && secondaryUrl ? "opacity-0" : "opacity-100"
                   }`}
                   loading="lazy"
@@ -124,7 +124,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                     sizes="(min-width: 1024px) 25vw, 50vw"
                     unoptimized
                     alt={`${formatProductName(product.name)} alternate view`}
-                    className={`absolute inset-0 w-full h-full object-contain p-2.5 sm:p-4 transition-opacity duration-300 ease-out ${
+                    className={`absolute inset-0 w-full h-full object-contain mix-blend-multiply transition-opacity duration-300 ease-out ${
                       isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
                     }`}
                     loading="lazy"
@@ -133,9 +133,9 @@ export default function ProductCard({ product }: ProductCardProps) {
                 )}
               </>
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-slate-400">
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-fg-3">
                 <Box className="w-8 h-8 sm:w-10 sm:h-10 stroke-[1.5] mb-1.5 text-slate-300" />
-                <span className="text-[10px] font-semibold text-slate-400 text-center">
+                <span className="text-[10px] font-semibold text-fg-3 text-center">
                   Production Spec
                 </span>
               </div>
@@ -147,7 +147,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <button
               type="button"
               onClick={handleOpenQuickView}
-              className="bg-white/95 hover:bg-[#121418] hover:text-white text-[#121418] text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md border border-[#DFE6EE] hover:border-[#121418] transition-all flex items-center gap-1.5 backdrop-blur-xs"
+              className="bg-card/95 hover:bg-solid hover:text-white text-fg text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md border border-line hover:border-fg transition-all flex items-center gap-1.5 backdrop-blur-xs"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Quick View</span>
@@ -162,40 +162,40 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.category && (
               <Link
                 href={`/products?category=${product.category.slug}`}
-                className="text-[11px] text-[#353C45] hover:text-[#2B323B] block truncate mb-1 transition-colors"
+                className="text-[11px] text-fg-2 hover:text-fg-2 block truncate mb-1 transition-colors"
               >
                 {formatProductName(product.category.name)}
               </Link>
             )}
 
             {/* Product Title */}
-            <h3 className="text-sm font-semibold text-[#121418] line-clamp-2 leading-snug min-h-[2.5rem]">
+            <h3 className="text-sm font-semibold text-fg line-clamp-2 leading-snug min-h-[2.5rem]">
               <Link href={`/products/${product.slug}`} title={product.name}>
                 {formatProductName(product.name)}
               </Link>
             </h3>
 
-            <p className="font-mono text-[11px] text-[#353C45] truncate mt-1">{product.sku}</p>
+            <p className="font-mono text-[11px] text-fg-2 truncate mt-1">{product.sku}</p>
           </div>
 
           {/* Pricing & Actions */}
           <div className="flex items-end justify-between gap-2">
             <div className="min-w-0 flex-1">
               {product.price_display ? (
-                <div className="font-heading text-sm sm:text-[15px] font-bold tabular-nums text-[#121418] truncate">
+                <div className="font-heading text-sm sm:text-[15px] font-bold tabular-nums text-fg truncate">
                   {product.price_display}
                 </div>
               ) : product.price ? (
-                <div className="font-heading text-sm sm:text-[15px] font-bold tabular-nums text-[#121418] truncate">
+                <div className="font-heading text-sm sm:text-[15px] font-bold tabular-nums text-fg truncate">
                   ₹{Number(product.price).toLocaleString("en-IN")}
                 </div>
               ) : (
-                <div className="text-[13px] font-semibold text-[#353C45]">
+                <div className="text-[13px] font-semibold text-fg-2">
                   Price on Request
                 </div>
               )}
               {product.minimum_order_quantity && (
-                <span className="text-[9px] sm:text-[10px] text-[#353C45] font-mono block mt-0.5">
+                <span className="text-[9px] sm:text-[10px] text-fg-2 font-mono block mt-0.5">
                   MOQ {product.minimum_order_quantity}
                 </span>
               )}
@@ -209,8 +209,8 @@ export default function ProductCard({ product }: ProductCardProps) {
                 disabled={cannotOrder}
                 className={`w-9 h-9 rounded-md ${
                   added
-                    ? "bg-[#217A4B] text-white"
-                    : "bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418]"
+                    ? "bg-ok-strong text-white"
+                    : "bg-brand hover:bg-brand-hover text-on-brand"
                 } flex items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40`}
                 title={outOfStock ? "Out of stock" : stockBelowMoq(product) ? "Below minimum order: contact us" : added ? "Added to Quote Cart!" : "Add to Quote Cart"}
                 aria-label={`Add ${formatProductName(product.name)} to cart`}

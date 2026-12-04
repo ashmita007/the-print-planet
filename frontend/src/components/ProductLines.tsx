@@ -27,12 +27,12 @@ export default async function ProductLines() {
   return (
     <section aria-labelledby="lines-heading" className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
       <div className="flex items-baseline justify-between gap-4 mb-6">
-        <h2 id="lines-heading" className="text-3xl sm:text-4xl font-extrabold text-[#121418] tracking-tight">
+        <h2 id="lines-heading" className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight">
           Shop by product
         </h2>
         <Link
           href="/categories"
-          className="shrink-0 text-sm font-semibold text-[#2B323B] hover:underline underline-offset-4"
+          className="shrink-0 text-sm font-semibold text-fg-2 hover:underline underline-offset-4"
         >
           All categories
         </Link>
@@ -45,9 +45,9 @@ export default async function ProductLines() {
             <Link
               key={line.slug}
               href={`/categories/${line.slug}`}
-              className={`m-card group flex flex-col overflow-hidden rounded-lg bg-[#EDF1F6] border border-transparent ${line.span}`}
+              className={`m-card group flex flex-col overflow-hidden rounded-lg bg-raise border border-transparent ${line.span}`}
             >
-              <span className="relative block flex-1 min-h-40 sm:min-h-52 m-3 sm:m-4 mb-0 sm:mb-0">
+              <span className="relative block flex-1 min-h-40 sm:min-h-52 m-3 sm:m-4 mb-0 sm:mb-0 rounded-md bg-photo">
                 <img
                   src={line.image}
                   alt={line.label}
@@ -58,12 +58,12 @@ export default async function ProductLines() {
               </span>
               <span className="flex items-end justify-between gap-2 p-3 sm:p-4">
                 <span className="min-w-0">
-                  <span className="block font-heading text-[15px] sm:text-lg font-bold text-[#121418] leading-tight">
+                  <span className="block font-heading text-[15px] sm:text-lg font-bold text-fg leading-tight">
                     {line.label}
                   </span>
-                  <span className="block font-mono text-xs text-[#353C45] mt-0.5">{line.count} products</span>
+                  <span className="block font-mono text-xs text-fg-2 mt-0.5">{line.count} products</span>
                 </span>
-                <ArrowUpRight className="w-5 h-5 shrink-0 text-[#121418] group-hover:text-[#353C45] transition-colors" />
+                <ArrowUpRight className="w-5 h-5 shrink-0 text-fg group-hover:text-fg-2 transition-colors" />
               </span>
             </Link>
           ))}

@@ -21,14 +21,14 @@ export default function PrintRegisterSection() {
     <section
       data-no-reveal
       aria-labelledby="register-heading"
-      className="relative bg-[#0E2238] text-white overflow-hidden flex items-center"
+      className="relative bg-deep text-white overflow-hidden flex items-center"
     >
       <div aria-hidden="true" className="page-hero-dots absolute inset-0 pointer-events-none" />
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
         <div className="lg:col-span-4 order-2 lg:order-1">
           <h2 id="register-heading" className="font-hero text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.04]">
             Four inks.
-            <span className="block text-[#FF8A3D]">One print.</span>
+            <span className="block text-brand">One print.</span>
           </h2>
 
           <ul className="mt-5 space-y-2.5 max-w-sm">
@@ -38,7 +38,7 @@ export default function PrintRegisterSection() {
                   {ink.code}
                 </span>
                 <span>{ink.name}</span>
-                <span aria-hidden="true" className="block h-0.5 bg-white/15">
+                <span aria-hidden="true" className="block h-0.5 bg-fg/15">
                   <span
                     className="block h-full w-full"
                     style={{ backgroundColor: ink.color }}
@@ -51,7 +51,7 @@ export default function PrintRegisterSection() {
           <div className="mt-6">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-[#B9C3CF] underline-offset-4 hover:text-[#B9C3CF] transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-line-2 underline-offset-4 hover:text-fg-3 transition-colors group"
             >
               <span>See custom printing</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

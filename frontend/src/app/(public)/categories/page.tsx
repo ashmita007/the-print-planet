@@ -86,21 +86,21 @@ export default async function CategoriesIndexPage() {
       <PageHero title="ID card product categories" crumbs={[{ label: "Categories" }]} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#DFE6EE] border border-[#DFE6EE] rounded-lg overflow-hidden">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-lg overflow-hidden">
           {mainCategories.map((cat) => {
             const subcategories = validCategories
               .filter((sub) => sub.parent === cat.id)
               .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
             return (
-              <li key={cat.id} className="bg-[#FFFFFF] p-5 sm:p-6">
+              <li key={cat.id} className="bg-card p-5 sm:p-6">
                 <Link href={`/categories/${cat.slug}`} className="group flex items-center justify-between gap-4">
                   <span className="min-w-0">
-                    <span className="block text-xl font-bold tracking-tight text-[#121418] group-hover:text-[#2B323B] transition-colors">
+                    <span className="block text-xl font-bold tracking-tight text-fg group-hover:text-fg-2 transition-colors">
                       {formatCategoryName(cat.name)}
                     </span>
-                    <span className="block text-sm text-[#353C45] mt-0.5">{cat.products_count} products</span>
+                    <span className="block text-sm text-fg-2 mt-0.5">{cat.products_count} products</span>
                   </span>
-                  <ArrowRight className="w-5 h-5 shrink-0 text-[#2B323B] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight className="w-5 h-5 shrink-0 text-fg-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
                 {subcategories.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -108,10 +108,10 @@ export default async function CategoriesIndexPage() {
                       <Link
                         key={sub.id}
                         href={`/categories/${sub.slug}`}
-                        className="text-xs font-medium text-[#121418] bg-[#EDF1F6] hover:bg-slate-200 hover:text-[#2B323B] px-2.5 py-1.5 rounded transition-colors inline-flex items-center gap-1.5"
+                        className="text-xs font-medium text-fg bg-raise hover:bg-line hover:text-fg-2 px-2.5 py-1.5 rounded transition-colors inline-flex items-center gap-1.5"
                       >
                         <span>{formatCategoryName(sub.name)}</span>
-                        <span className="text-[10px] text-slate-500 font-normal">({sub.products_count})</span>
+                        <span className="text-[10px] text-fg-3 font-normal">({sub.products_count})</span>
                       </Link>
                     ))}
                   </div>

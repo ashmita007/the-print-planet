@@ -193,33 +193,33 @@ export default function FaqPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Quick Trust Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-white border border-[#DFE6EE] flex items-center gap-3.5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#0E2238]/5 text-[#0E2238] flex items-center justify-center shrink-0">
-              <Truck className="w-5 h-5 text-[#FF8A3D]" />
+          <div className="p-4 rounded-xl bg-card border border-line flex items-center gap-3.5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-fg/5 text-fg flex items-center justify-center shrink-0">
+              <Truck className="w-5 h-5 text-brand" />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#121418]">24–48h Dispatch</p>
-              <p className="text-[11px] text-slate-500">Pan-India via DTDC, Blue Dart, VRL</p>
+              <p className="text-xs font-bold text-fg">24–48h Dispatch</p>
+              <p className="text-[11px] text-fg-3">Pan-India via DTDC, Blue Dart, VRL</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-[#DFE6EE] flex items-center gap-3.5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#0E2238]/5 text-[#0E2238] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-[#217A4B]" />
+          <div className="p-4 rounded-xl bg-card border border-line flex items-center gap-3.5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-fg/5 text-fg flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-ok" />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#121418]">Factory Direct & Tested</p>
-              <p className="text-[11px] text-slate-500">GST invoice on every order</p>
+              <p className="text-xs font-bold text-fg">Factory Direct & Tested</p>
+              <p className="text-[11px] text-fg-3">GST invoice on every order</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-[#DFE6EE] flex items-center gap-3.5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#0E2238]/5 text-[#0E2238] flex items-center justify-center shrink-0">
-              <FileText className="w-5 h-5 text-[#0E2238]" />
+          <div className="p-4 rounded-xl bg-card border border-line flex items-center gap-3.5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-fg/5 text-fg flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5 text-fg" />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#121418]">100% GST ITC Invoicing</p>
-              <p className="text-[11px] text-slate-500">GSTIN 29AAQFT3909B1ZZ</p>
+              <p className="text-xs font-bold text-fg">100% GST ITC Invoicing</p>
+              <p className="text-[11px] text-fg-3">GSTIN 29AAQFT3909B1ZZ</p>
             </div>
           </div>
         </div>
@@ -229,13 +229,13 @@ export default function FaqPage() {
           {FAQ_GROUPS.map((group, idx) => (
             <section
               key={group.category}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-[#DFE6EE] shadow-xs space-y-6"
+              className="p-6 sm:p-8 rounded-2xl bg-card border border-line shadow-xs space-y-6"
             >
-              <div className="flex items-center gap-3 border-b border-[#EDF1F6] pb-4">
-                <span className="w-7 h-7 rounded-md bg-[#0E2238] text-white flex items-center justify-center font-mono text-xs font-bold">
+              <div className="flex items-center gap-3 border-b border-line pb-4">
+                <span className="w-7 h-7 rounded-md bg-deep text-white flex items-center justify-center font-mono text-xs font-bold">
                   0{idx + 1}
                 </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#121418] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-fg tracking-tight">
                   {group.category}
                 </h2>
               </div>
@@ -246,7 +246,7 @@ export default function FaqPage() {
         </div>
 
         {/* Bottom Help Desk Card */}
-        <div className="rounded-2xl bg-[#0E2238] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-2xl bg-deep text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <h3 className="text-2xl font-bold font-hero">Have a question not listed here?</h3>
             <p className="text-sm text-slate-300">
@@ -258,14 +258,14 @@ export default function FaqPage() {
               href="https://wa.me/919741808034"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-lg bg-[#217A4B] hover:bg-[#28925A] text-white font-bold text-sm flex items-center gap-2 transition-colors"
+              className="px-6 py-3.5 rounded-lg bg-ok-strong hover:bg-ok-hover text-white font-bold text-sm flex items-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Us</span>
             </a>
             <Link
               href="/quote"
-              className="px-6 py-3.5 rounded-lg bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#0E2238] font-bold text-sm flex items-center gap-2 transition-colors"
+              className="px-6 py-3.5 rounded-lg bg-brand hover:bg-brand-hover text-on-brand font-bold text-sm flex items-center gap-2 transition-colors"
             >
               <span>Get a Bulk Quote</span>
               <ArrowRight className="w-4 h-4" />

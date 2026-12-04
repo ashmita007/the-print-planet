@@ -72,7 +72,7 @@ export default function QuickViewModal({
         <div
           data-backdrop
           onClick={onClose}
-          className="fixed inset-0 bg-[#121418]/75 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/75 backdrop-blur-xs"
         />
 
         {/* Modal Window */}
@@ -82,12 +82,12 @@ export default function QuickViewModal({
           aria-modal="true"
           aria-label={formatProductName(product.name)}
           tabIndex={-1}
-          className="relative w-full max-w-3xl bg-[#FFFFFF] rounded-lg shadow-2xl overflow-hidden z-10 border border-[#DFE6EE] outline-none"
+          className="relative w-full max-w-3xl bg-card rounded-lg shadow-2xl overflow-hidden z-10 border border-line outline-none"
         >
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"
+            className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-raise hover:bg-line text-fg-2 flex items-center justify-center transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -95,8 +95,8 @@ export default function QuickViewModal({
 
           <div className="grid grid-cols-1 md:grid-cols-2 max-h-[85vh] overflow-y-auto">
             {/* Image Gallery Column */}
-            <div className="p-5 bg-[#EDF1F6] flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#DFE6EE]">
-              <div className="relative aspect-square w-full rounded-md overflow-hidden bg-[#FFFFFF] border border-[#DFE6EE] p-4 flex items-center justify-center">
+            <div className="p-5 bg-raise flex flex-col justify-between border-b md:border-b-0 md:border-r border-line">
+              <div className="relative aspect-square w-full rounded-md overflow-hidden bg-photo border border-line p-4 flex items-center justify-center">
                 <Image
                   src={activeImage}
                   fill
@@ -106,7 +106,7 @@ export default function QuickViewModal({
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "/placeholder-product.svg";
                   }}
-                  className="w-full h-full object-contain p-6"
+                  className="w-full h-full object-contain p-6 mix-blend-multiply"
                   loading="eager"
                   decoding="async"
                 />
@@ -121,8 +121,8 @@ export default function QuickViewModal({
                       type="button"
                       aria-label={`View image ${idx + 1}`}
                       onClick={() => setSelectedImage(img)}
-                      className={`relative w-14 h-14 rounded-lg bg-[#FFFFFF] border overflow-hidden shrink-0 transition-all ${
-                        activeImage === img ? "border-[#B9C3CF] ring-2 ring-[#B9C3CF]/30" : "border-[#DFE6EE] opacity-70 hover:opacity-100"
+                      className={`relative w-14 h-14 rounded-lg bg-card border overflow-hidden shrink-0 transition-all ${
+                        activeImage === img ? "border-line-2 ring-2 ring-line-2/30" : "border-line opacity-70 hover:opacity-100"
                       }`}
                     >
                       <Image
@@ -144,12 +144,12 @@ export default function QuickViewModal({
               )}
 
               {/* Quality & Delivery trust signals */}
-              <div className="mt-4 pt-3 border-t border-[#DFE6EE] flex items-center justify-between text-[11px] text-[#353C45]">
+              <div className="mt-4 pt-3 border-t border-line flex items-center justify-between text-[11px] text-fg-2">
                 <span className="flex items-center gap-1 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#217A4B]" /> Factory Verified
+                  <ShieldCheck className="w-3.5 h-3.5 text-ok" /> Factory Verified
                 </span>
                 <span className="flex items-center gap-1 font-medium">
-                  <Truck className="w-3.5 h-3.5 text-[#353C45]" /> PAN-India Dispatch
+                  <Truck className="w-3.5 h-3.5 text-fg-2" /> PAN-India Dispatch
                 </span>
               </div>
             </div>
@@ -158,21 +158,21 @@ export default function QuickViewModal({
             <div className="p-5 sm:p-6 flex flex-col justify-between">
               <div className="space-y-3">
                 {product.category && (
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#353C45] bg-[#121418]/10 px-2 py-0.5 rounded">
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-fg-2 bg-fg/10 px-2 py-0.5 rounded">
                     {formatCategoryName(product.category.name)}
                   </span>
                 )}
 
-                <h2 className="text-lg sm:text-xl font-bold text-[#121418] leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-fg leading-snug">
                   {formatProductName(product.name)}
                 </h2>
 
-                <div className="flex items-center gap-3 text-xs text-[#353C45]">
-                  <span className="font-mono bg-[#EDF1F6] border border-[#DFE6EE] px-2 py-0.5 rounded text-[#121418]">
+                <div className="flex items-center gap-3 text-xs text-fg-2">
+                  <span className="font-mono bg-raise border border-line px-2 py-0.5 rounded text-fg">
                     SKU: {product.sku}
                   </span>
                   {product.minimum_order_quantity && (
-                    <span className="text-[#353C45] font-medium font-mono">
+                    <span className="text-fg-2 font-medium font-mono">
                       MOQ: {unitCount(product.minimum_order_quantity)}
                     </span>
                   )}
@@ -192,53 +192,53 @@ export default function QuickViewModal({
                 />
 
                 {/* Price */}
-                <div className="pt-2 pb-1 border-y border-[#EDF1F6]">
+                <div className="pt-2 pb-1 border-y border-line">
                   {product.price_display ? (
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#121418]">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-fg">
                       {product.price_display}
                     </div>
                   ) : product.price ? (
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#121418]">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-fg">
                       ₹{Number(product.price).toLocaleString("en-IN")}{" "}
-                      <span className="text-xs text-[#353C45] font-normal">per unit</span>
+                      <span className="text-xs text-fg-2 font-normal">per unit</span>
                     </div>
                   ) : (
-                    <div className="text-base font-bold text-[#353C45]">
+                    <div className="text-base font-bold text-fg-2">
                       Direct Wholesale Pricing on Request
                     </div>
                   )}
                 </div>
 
                 {/* Description excerpt */}
-                <p className="text-xs text-[#353C45] leading-relaxed line-clamp-3">
+                <p className="text-xs text-fg-2 leading-relaxed line-clamp-3">
                   {product.short_description || product.description || "Premium industrial-grade materials engineered for custom printing, corporate identification, and high-volume merchandise."}
                 </p>
 
                 {/* Key specs pills */}
                 <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
                   {product.material && (
-                    <div className="p-2 rounded-lg bg-[#EDF1F6] border border-[#DFE6EE]">
-                      <span className="text-[#353C45] block text-[9px] uppercase font-bold">Material</span>
-                      <span className="font-semibold text-[#121418] truncate block">{product.material}</span>
+                    <div className="p-2 rounded-lg bg-raise border border-line">
+                      <span className="text-fg-2 block text-[9px] uppercase font-bold">Material</span>
+                      <span className="font-semibold text-fg truncate block">{product.material}</span>
                     </div>
                   )}
                   {product.dimensions && (
-                    <div className="p-2 rounded-lg bg-[#EDF1F6] border border-[#DFE6EE]">
-                      <span className="text-[#353C45] block text-[9px] uppercase font-bold">Dimensions</span>
-                      <span className="font-semibold text-[#121418] truncate block">{product.dimensions}</span>
+                    <div className="p-2 rounded-lg bg-raise border border-line">
+                      <span className="text-fg-2 block text-[9px] uppercase font-bold">Dimensions</span>
+                      <span className="font-semibold text-fg truncate block">{product.dimensions}</span>
                     </div>
                   )}
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="space-y-2.5 pt-5 mt-4 border-t border-[#EDF1F6]">
+              <div className="space-y-2.5 pt-5 mt-4 border-t border-line">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={handleAddToCart}
                     disabled={!isOrderable(product)}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#F26B1D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FF8A3D] active:scale-98 text-[#121418] text-xs font-semibold shadow-xs transition-all"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-brand disabled:opacity-40 disabled:cursor-not-allowed hover:bg-brand-hover active:scale-98 text-on-brand text-xs font-semibold shadow-xs transition-all"
                   >
                     {added ? (
                       <>
@@ -257,7 +257,7 @@ export default function QuickViewModal({
                     href={`https://wa.me/919741808034?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-[#217A4B] hover:bg-[#1b633d] active:scale-98 text-white text-xs font-semibold transition-all"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md bg-ok-strong hover:bg-ok-hover active:scale-98 text-white text-xs font-semibold transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp Quote</span>
@@ -267,7 +267,7 @@ export default function QuickViewModal({
                 <Link
                   href={`/products/${product.slug}`}
                   onClick={onClose}
-                  className="w-full flex items-center justify-center gap-1 text-center py-2 text-xs font-semibold text-[#353C45] hover:text-[#121418] transition-colors"
+                  className="w-full flex items-center justify-center gap-1 text-center py-2 text-xs font-semibold text-fg-2 hover:text-fg transition-colors"
                 >
                   <span>View Full Product Specifications</span>
                   <ExternalLink className="w-3.5 h-3.5" />

@@ -19,7 +19,7 @@ export default function LiveSummary({
   tier,
 }: LiveSummaryProps) {
   return (
-    <aside data-desk aria-label="Order summary" className="lg:col-span-4 lg:sticky lg:top-20 bg-[#0E2238] text-white">
+    <aside data-desk aria-label="Order summary" className="lg:col-span-4 lg:sticky lg:top-20 bg-deep text-white">
       <div className="p-5 sm:p-6">
         <p className="font-mono text-xs text-slate-300">Your order</p>
         <p className="mt-1 text-lg font-bold">{product.label}</p>
@@ -31,14 +31,14 @@ export default function LiveSummary({
         </p>
 
         <div className="mt-5 pt-5 border-t border-white/15">
-          <p data-tier-swap className="text-[15px] font-bold text-[#FF8A3D]">{tier.discount}</p>
+          <p data-tier-swap className="text-[15px] font-bold text-brand">{tier.discount}</p>
           <p data-tier-swap className="text-sm text-slate-300 mt-0.5">
             {tier.name} · {tier.turnaround}
           </p>
           <ul className="mt-4 space-y-2">
             {tier.features.map((feature) => (
               <li data-tier-swap key={`${tier.id}-${feature}`} className="flex items-start gap-2 text-sm text-slate-200">
-                <Check className="w-4 h-4 text-[#FF8A3D] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                 <span>{feature}</span>
               </li>
             ))}
@@ -51,12 +51,12 @@ export default function LiveSummary({
           href={`${WHATSAPP}?text=${encodeURIComponent("Hi, I would like to discuss a bulk order.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 py-3.5 hover:bg-white/10 transition-colors"
+          className="flex items-center justify-center gap-2 py-3.5 hover:bg-fg/10 transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
           <span>WhatsApp</span>
         </a>
-        <a href="tel:+919741808034" className="flex items-center justify-center gap-2 py-3.5 border-l border-white/15 hover:bg-white/10 transition-colors">
+        <a href="tel:+919741808034" className="flex items-center justify-center gap-2 py-3.5 border-l border-white/15 hover:bg-fg/10 transition-colors">
           <Phone className="w-4 h-4" />
           <span>Call us</span>
         </a>

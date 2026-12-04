@@ -447,7 +447,7 @@ export default function BulkOrderDesk() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div ref={sheetRef} className="lg:col-span-8 relative scroll-mt-24 min-w-0">
             <CropMarks color="rgba(244,163,107,0.8)" />
-            <div className="bg-[#FFFFFF] shadow-[0_24px_60px_-28px_rgba(14,34,56,0.45)] border border-[#DFE6EE]">
+            <div className="bg-card shadow-[0_24px_60px_-28px_rgba(14,34,56,0.45)] border border-line">
               {orderNumber !== null ? (
                 <div ref={successRef} className="p-6 sm:p-10">
                   <svg data-success-ring width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
@@ -462,25 +462,25 @@ export default function BulkOrderDesk() {
                       strokeDasharray="40"
                     />
                   </svg>
-                  <h2 data-success-item className="mt-5 text-2xl sm:text-3xl font-extrabold text-[#121418]">
+                  <h2 data-success-item className="mt-5 text-2xl sm:text-3xl font-extrabold text-fg">
                     Order {orderNumber} received
                   </h2>
-                  <p data-success-item className="mt-2 text-[15px] text-[#2B323B] max-w-xl leading-relaxed">
+                  <p data-success-item className="mt-2 text-[15px] text-fg-2 max-w-xl leading-relaxed">
                     Thanks, {form.contactPerson.split(" ")[0] || "and welcome"}. Your order for {form.orgName} is in our factory queue, and your account is ready.
                   </p>
 
-                  <ol className="mt-7 border-t border-[#DFE6EE]">
+                  <ol className="mt-7 border-t border-line">
                     {[
                       ["We check your specification", "Our team reviews the product, quantity and any artwork you sent."],
                       ["You get a formal quotation", "It appears in your order portal, with GST included."],
                       ["You approve the proof", "Production starts only after you sign off."],
                       ["We dispatch", "Tracking details are added to your order."],
                     ].map(([title, detail], index) => (
-                      <li data-success-item key={title} className="grid grid-cols-[2.5rem_1fr] py-3.5 border-b border-[#DFE6EE]">
-                        <span className="font-mono text-[13px] text-[#2B323B] pt-0.5">0{index + 1}</span>
+                      <li data-success-item key={title} className="grid grid-cols-[2.5rem_1fr] py-3.5 border-b border-line">
+                        <span className="font-mono text-[13px] text-fg-2 pt-0.5">0{index + 1}</span>
                         <div>
-                          <p className="text-[15px] font-bold text-[#121418]">{title}</p>
-                          <p className="text-sm text-[#2B323B] mt-0.5">{detail}</p>
+                          <p className="text-[15px] font-bold text-fg">{title}</p>
+                          <p className="text-sm text-fg-2 mt-0.5">{detail}</p>
                         </div>
                       </li>
                     ))}
@@ -489,14 +489,14 @@ export default function BulkOrderDesk() {
                   <div data-success-item className="mt-7 flex flex-col sm:flex-row gap-3">
                     <Link
                       href={orderNumber ? `/orders/${orderNumber}` : "/orders"}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold text-[15px] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-brand hover:bg-brand-hover text-on-brand font-bold text-[15px] transition-colors"
                     >
                       <span>Open my order</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
                       href="/products"
-                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-md border border-[#121418] text-[#121418] hover:bg-[#121418] hover:text-white font-bold text-[15px] transition-colors"
+                      className="inline-flex items-center justify-center px-6 py-3.5 rounded-md border border-fg text-fg hover:bg-solid hover:text-white font-bold text-[15px] transition-colors"
                     >
                       Keep browsing
                     </Link>
@@ -507,8 +507,8 @@ export default function BulkOrderDesk() {
                   {/* Stepper */}
                   <div className="px-5 sm:px-8 pt-6">
                     <ol className="relative flex justify-between">
-                      <div aria-hidden="true" className="absolute top-3.5 left-3.5 right-3.5 h-0.5 bg-[#DFE6EE]">
-                        <div ref={progressRef} className="h-full w-full bg-[#F26B1D] origin-left" style={{ transform: "scaleX(0)" }} />
+                      <div aria-hidden="true" className="absolute top-3.5 left-3.5 right-3.5 h-0.5 bg-line">
+                        <div ref={progressRef} className="h-full w-full bg-brand origin-left" style={{ transform: "scaleX(0)" }} />
                       </div>
                       {STEPS.map((label, index) => {
                         const done = index < step;
@@ -525,15 +525,15 @@ export default function BulkOrderDesk() {
                               <span
                                 className={`w-7 h-7 rounded-full flex items-center justify-center text-[13px] font-mono font-semibold transition-colors duration-300 ${
                                   done || current
-                                    ? "bg-[#121418] text-white"
-                                    : "bg-[#FFFFFF] text-[#353C45] border-2 border-[#DFE6EE]"
+                                    ? "bg-solid text-white"
+                                    : "bg-card text-fg-2 border-2 border-line"
                                 }`}
                               >
                                 {done ? <Check className="w-4 h-4" /> : index + 1}
                               </span>
                               <span
                                 className={`hidden sm:block text-[13px] font-semibold ${
-                                  current ? "text-[#121418]" : "text-[#353C45] group-enabled:group-hover:text-[#121418]"
+                                  current ? "text-fg" : "text-fg-2 group-enabled:group-hover:text-fg"
                                 }`}
                               >
                                 {label}
@@ -546,7 +546,7 @@ export default function BulkOrderDesk() {
                   </div>
 
                   <div ref={panelRef} className="p-5 sm:p-8">
-                    <p className="sm:hidden font-mono text-xs text-[#353C45] mb-1">
+                    <p className="sm:hidden font-mono text-xs text-fg-2 mb-1">
                       Step {step + 1} of {STEPS.length}
                     </p>
 

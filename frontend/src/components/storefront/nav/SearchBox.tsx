@@ -158,7 +158,7 @@ export default function SearchBox() {
         {panelOpen ? status : ""}
       </p>
       <div className="relative">
-        <Search className="w-5 h-5 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
+        <Search className="w-5 h-5 text-fg-3 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
         <input
           ref={inputRef}
           type="search"
@@ -179,7 +179,7 @@ export default function SearchBox() {
           onKeyDown={onKeyDown}
           autoComplete="off"
           enterKeyHint="search"
-          className="w-full h-11 lg:h-10 rounded-lg bg-[#F0F2F5] hover:bg-[#E8EBEF] focus:bg-white border border-transparent focus:border-[#121418] focus:ring-4 focus:ring-[#B9C3CF]/30 pl-11 pr-10 text-sm text-ellipsis text-slate-900 placeholder-slate-500 outline-none transition-colors motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
+          className="w-full h-11 lg:h-10 rounded-lg bg-raise hover:bg-line focus:bg-card border border-transparent focus:border-fg focus:ring-4 focus:ring-line-2/30 pl-11 pr-10 text-sm text-ellipsis text-fg placeholder-slate-500 outline-none transition-colors motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -189,7 +189,7 @@ export default function SearchBox() {
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-slate-500 hover:text-[#121418] rounded-md"
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-fg-3 hover:text-fg rounded-md"
           >
             <X className="w-4 h-4" aria-hidden />
           </button>
@@ -197,15 +197,15 @@ export default function SearchBox() {
       </div>
 
       {panelOpen && (
-        <div tabIndex={-1} className="absolute inset-x-0 top-full mt-1.5 z-50 outline-none bg-white border border-[#DFE6EE] rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] max-h-[min(36rem,calc(100dvh-14rem))] overflow-y-auto overscroll-contain">
+        <div tabIndex={-1} className="absolute inset-x-0 top-full mt-1.5 z-50 outline-none bg-card border border-line rounded-lg shadow-[0_16px_40px_-12px_rgba(16,39,66,0.22)] max-h-[min(36rem,calc(100dvh-14rem))] overflow-y-auto overscroll-contain">
           <ul id={listId} role="listbox" aria-label="Search suggestions" className="py-1.5">
             {rows.length === 0 && !loading && (
-              <li role="presentation" className="px-4 py-2.5 text-sm text-slate-500">
+              <li role="presentation" className="px-4 py-2.5 text-sm text-fg-3">
                 No quick matches. Press Enter to search the full catalogue.
               </li>
             )}
             {rows.length === 0 && loading && (
-              <li role="presentation" className="px-4 py-2.5 text-sm text-slate-500">
+              <li role="presentation" className="px-4 py-2.5 text-sm text-fg-3">
                 Searching…
               </li>
             )}
@@ -219,24 +219,24 @@ export default function SearchBox() {
                   }}
                   onMouseEnter={() => setActive(i)}
                   tabIndex={-1}
-                  className={`flex items-center gap-3 px-4 min-h-12 py-1.5 ${active === i ? "bg-[#EDF1F6]" : ""}`}
+                  className={`flex items-center gap-3 px-4 min-h-12 py-1.5 ${active === i ? "bg-raise" : ""}`}
                 >
                   {row.img ? (
-                    <Image src={row.img} alt="" width={36} height={36} unoptimized className="w-9 h-9 rounded-md object-cover bg-slate-100 shrink-0" />
+                    <Image src={row.img} alt="" width={36} height={36} unoptimized className="w-9 h-9 rounded-md object-cover bg-photo shrink-0" />
                   ) : (
-                    <span className="w-9 h-9 rounded-md bg-slate-100 flex items-center justify-center shrink-0">
-                      <Layers className="w-4 h-4 text-[#353C45]" aria-hidden />
+                    <span className="w-9 h-9 rounded-md bg-raise flex items-center justify-center shrink-0">
+                      <Layers className="w-4 h-4 text-fg-2" aria-hidden />
                     </span>
                   )}
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[#121418] truncate">{row.label}</span>
-                    {row.hint && <span className="block text-xs text-slate-500 truncate">{row.hint}</span>}
+                    <span className="block text-sm font-semibold text-fg truncate">{row.label}</span>
+                    {row.hint && <span className="block text-xs text-fg-3 truncate">{row.hint}</span>}
                   </span>
                 </a>
               </li>
             ))}
             {allHref && (
-              <li role="option" id={optionId(rows.length)} aria-selected={active === rows.length} className="border-t border-slate-100 mt-1.5 pt-1.5">
+              <li role="option" id={optionId(rows.length)} aria-selected={active === rows.length} className="border-t border-line mt-1.5 pt-1.5">
                 <a
                   href={allHref}
                   onClick={(e) => {
@@ -245,9 +245,9 @@ export default function SearchBox() {
                   }}
                   onMouseEnter={() => setActive(rows.length)}
                   tabIndex={-1}
-                  className={`flex items-center gap-2 px-4 min-h-11 text-sm font-bold text-[#121418] ${active === rows.length ? "bg-[#EDF1F6]" : ""}`}
+                  className={`flex items-center gap-2 px-4 min-h-11 text-sm font-bold text-fg ${active === rows.length ? "bg-raise" : ""}`}
                 >
-                  <Search className="w-4 h-4 text-[#353C45]" aria-hidden />
+                  <Search className="w-4 h-4 text-fg-2" aria-hidden />
                   <span className="truncate">See all results for &ldquo;{q}&rdquo;</span>
                 </a>
               </li>

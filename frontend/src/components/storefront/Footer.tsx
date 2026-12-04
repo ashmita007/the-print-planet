@@ -4,9 +4,8 @@ import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Category, SiteSettings } from "@/lib/types";
 
-const CDN_LOGO_URL =
-  process.env.NEXT_PUBLIC_LOGO_URL ||
-  "https://res.cloudinary.com/pmq4rert/image/upload/v1793343181/the_print_planet/brand/logo_webp.webp";
+// Light-ink logo for the black footer (same file as the header uses).
+const CDN_LOGO_URL = process.env.NEXT_PUBLIC_LOGO_DARK_URL || "/logo-dark.webp";
 
 interface FooterProps {
   categories?: Category[];
@@ -55,12 +54,12 @@ function FooterLinks({ title, links }: { title: string; links: { href: string; l
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="m-link hover:text-[#B9C3CF] transition-colors"
+                  className="m-link hover:text-fg-3 transition-colors"
                 >
                   {link.label}
                 </a>
               ) : (
-                <Link href={link.href} className="m-link hover:text-[#B9C3CF] transition-colors">
+                <Link href={link.href} className="m-link hover:text-fg-3 transition-colors">
                   {link.label}
                 </Link>
               )}
@@ -81,12 +80,12 @@ export default function Footer({ settings }: FooterProps) {
   const gst = settings?.gst_number || "29AAQFT3909B1ZZ";
 
   return (
-    <footer className="relative bg-[#0E2238] text-white overflow-hidden pt-12 sm:pt-16 pb-24 sm:pb-8">
+    <footer className="relative bg-deep text-white overflow-hidden pt-12 sm:pt-16 pb-24 sm:pb-8">
       <div aria-hidden="true" className="page-hero-dots absolute inset-0 pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 pb-10 border-b border-white/10">
           <div className="col-span-2 lg:col-span-4 space-y-4">
-            <div className="bg-[#FFFFFF] px-3 py-2 rounded-md inline-block">
+            <div className="inline-block">
               <Image
                 src={CDN_LOGO_URL}
                 alt={businessName}
@@ -103,7 +102,7 @@ export default function Footer({ settings }: FooterProps) {
                 href="https://wa.me/919741808034"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#217A4B] text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-lg bg-fg/10 hover:bg-ok-hover text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
                 title="WhatsApp Support"
                 aria-label="WhatsApp Support"
               >
@@ -113,7 +112,7 @@ export default function Footer({ settings }: FooterProps) {
                 href="https://www.linkedin.com/company/the-print-planet"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#B9C3CF] text-slate-300 hover:text-[#121418] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-lg bg-fg/10 hover:bg-line-2 text-slate-300 hover:text-fg border border-white/10 flex items-center justify-center transition-colors"
                 title="LinkedIn"
                 aria-label="LinkedIn"
               >
@@ -125,7 +124,7 @@ export default function Footer({ settings }: FooterProps) {
                 href="https://www.instagram.com/theprintplanet01/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#B9C3CF] text-slate-300 hover:text-[#121418] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-lg bg-fg/10 hover:bg-line-2 text-slate-300 hover:text-fg border border-white/10 flex items-center justify-center transition-colors"
                 title="Instagram"
                 aria-label="Instagram"
               >
@@ -146,27 +145,27 @@ export default function Footer({ settings }: FooterProps) {
           <div className="col-span-2 lg:col-span-4 space-y-3 text-sm text-slate-300">
             <p className="text-xs font-bold text-white mb-3.5">Reach us</p>
             <a href={`tel:${phone.replace(/\s+/g, "")}`} className="flex items-center gap-2.5 hover:text-white">
-              <Phone className="w-4 h-4 text-[#FF8A3D] shrink-0" />
+              <Phone className="w-4 h-4 text-brand shrink-0" />
               {phone}
             </a>
             <a href={`mailto:${email}`} className="flex items-center gap-2.5 hover:text-white break-all">
-              <Mail className="w-4 h-4 text-[#FF8A3D] shrink-0" />
+              <Mail className="w-4 h-4 text-brand shrink-0" />
               {email}
             </a>
             <p className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#FF8A3D] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-brand shrink-0 mt-0.5" />
               <span>{address}</span>
             </p>
             <Link
               href="/quote"
-              className="inline-flex items-center justify-center mt-1 py-2.5 px-5 rounded-lg bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold transition-colors"
+              className="inline-flex items-center justify-center mt-1 py-2.5 px-5 rounded-lg bg-brand hover:bg-brand-hover text-on-brand font-bold transition-colors"
             >
               Get a quote
             </Link>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-fg-3">
           <div className="flex flex-col gap-1.5">
             <p suppressHydrationWarning>
               © {new Date().getFullYear()} {businessName}. GSTIN {gst}

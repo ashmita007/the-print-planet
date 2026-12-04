@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import PageHero from "@/components/storefront/PageHero";
 import PageCta from "@/components/storefront/PageCta";
 import { getSiteSettings } from "@/lib/api";
+import MotionScope from "@/components/animations/MotionScope";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
@@ -111,52 +112,54 @@ export default async function AboutPage() {
   };
 
   return (
-    <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
-      />
-      <PageHero title={heroTitle} lead={heroSubtitle} crumbs={[{ label: "About" }]} />
+    <MotionScope>
+      <div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+        />
+        <PageHero title={heroTitle} lead={heroSubtitle} crumbs={[{ label: "About" }]} />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10">
-        <h2 className="md:col-span-5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#121418] leading-tight">
-          {storyTitle}
-        </h2>
-        <div data-reveal className="md:col-span-7 space-y-4 text-sm sm:text-base text-[#121418] leading-relaxed">
-          <p>{storyP1}</p>
-          <p>{storyP2}</p>
-        </div>
-      </section>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10">
+          <h2 className="md:col-span-5 text-2xl sm:text-4xl font-extrabold tracking-tight text-fg leading-tight">
+            {storyTitle}
+          </h2>
+          <div data-reveal className="md:col-span-7 space-y-4 text-sm sm:text-base text-fg leading-relaxed">
+            <p>{storyP1}</p>
+            <p>{storyP2}</p>
+          </div>
+        </section>
 
-      <section aria-label="Key numbers" className="bg-[#0E2238] text-white">
-        <dl className="max-w-7xl mx-auto px-4 sm:px-6 py-9 sm:py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dd data-count className="text-3xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
-                {stat.value}
-              </dd>
-              <dt className="mt-1.5 text-sm text-slate-300">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
+        <section aria-label="Key numbers" className="bg-deep text-white">
+          <dl className="max-w-7xl mx-auto px-4 sm:px-6 py-9 sm:py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dd data-count className="text-3xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
+                  {stat.value}
+                </dd>
+                <dt className="mt-1.5 text-sm text-slate-300">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      <section aria-label="Standards and facilities" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7">
-          {points.map((point) => (
-            <li key={point.title} className="border-t-2 border-[#121418] pt-3">
-              <h3 className="font-bold text-[#121418]">{point.title}</h3>
-              <p className="text-sm text-[#353C45] mt-1 leading-relaxed">{point.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-label="Standards and facilities" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7">
+            {points.map((point) => (
+              <li key={point.title} className="border-t-2 border-fg pt-3">
+                <h3 className="font-bold text-fg">{point.title}</h3>
+                <p className="text-sm text-fg-2 mt-1 leading-relaxed">{point.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <PageCta title="Visit the factory or get a price." />
-    </div>
+        <PageCta title="Visit the factory or get a price." />
+      </div>
+    </MotionScope>
   );
 }

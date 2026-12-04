@@ -179,7 +179,7 @@ export default function PvcCardsWholesaleIndiaPage() {
       />
 
       {/* Hero Section */}
-      <section className="bg-[#0E2238] text-white py-12 sm:py-16 border-b border-white/10 relative overflow-hidden">
+      <section className="bg-deep text-white py-12 sm:py-16 border-b border-white/10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <Breadcrumbs
             items={[
@@ -206,16 +206,16 @@ export default function PvcCardsWholesaleIndiaPage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-2 bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-on-brand font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
               >
-                <FileText className="w-4 h-4 text-[#121418]" />
+                <FileText className="w-4 h-4 text-fg" />
                 <span>View Pan-India Wholesale Tariff</span>
               </Link>
               <a
                 href="https://wa.me/919741808034?text=Hi%20The%20Print%20Planet%2C%20I%20am%20looking%20for%20wholesale%20PVC%20card%20raw%20materials%20and%20pan-India%20dispatch%20rates."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
+                className="inline-flex items-center gap-2 bg-fg/10 hover:bg-fg/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>WhatsApp Pan-India Desk</span>
@@ -226,28 +226,28 @@ export default function PvcCardsWholesaleIndiaPage() {
       </section>
 
       {/* Trust Badges */}
-      <section className="bg-white border-b border-[#DFE6EE] py-6 sm:py-8">
+      <section className="bg-card border-b border-line py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-xs sm:text-sm">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#121418] shrink-0" />
+              <ShieldCheck className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">Factory-Direct Supply</strong>
-                <span className="text-slate-500">Zero middleman broker markup</span>
+                <strong className="block text-fg font-bold">Factory-Direct Supply</strong>
+                <span className="text-fg-3">Zero middleman broker markup</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Plane className="w-6 h-6 text-[#121418] shrink-0" />
+              <Plane className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">Air &amp; Surface Cargo</strong>
-                <span className="text-slate-500">Tier-1 logistics across 28 states</span>
+                <strong className="block text-fg font-bold">Air &amp; Surface Cargo</strong>
+                <span className="text-fg-3">Tier-1 logistics across 28 states</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Building2 className="w-6 h-6 text-[#121418] shrink-0" />
+              <Building2 className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">100% IGST Invoicing</strong>
-                <span className="text-slate-500">Full 18% Input Tax Credit</span>
+                <strong className="block text-fg font-bold">100% IGST Invoicing</strong>
+                <span className="text-fg-3">Full 18% Input Tax Credit</span>
               </div>
             </div>
           </div>
@@ -258,17 +258,17 @@ export default function PvcCardsWholesaleIndiaPage() {
         {/* Core Wholesale Slabs Table */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Pan-India Wholesale Product Slabs &amp; Pricing
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Factory slabs available for commercial printing presses, educational ID card contractors, and regional distributors across India.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[#DFE6EE] bg-white shadow-xs">
+          <div className="overflow-x-auto rounded-xl border border-line bg-card shadow-xs">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#EDF1F6] border-b border-[#DFE6EE] text-[#121418] font-bold">
+              <thead className="bg-raise border-b border-line text-fg font-bold">
                 <tr>
                   <th className="py-3 px-4">Material Category</th>
                   <th className="py-3 px-4">Standard Technical Specification</th>
@@ -277,17 +277,17 @@ export default function PvcCardsWholesaleIndiaPage() {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-[#FFFFFF]">
+              <tbody className="divide-y divide-line bg-card">
                 {WHOLESALE_SLABS.map((item, i) => (
-                  <tr key={i} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-3 px-4 font-bold text-[#121418]">{item.category}</td>
-                    <td className="py-3 px-4 text-slate-600 text-xs">{item.specs}</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-[#121418]">{item.moq}</td>
-                    <td className="py-3 px-4 text-emerald-700 font-semibold">{item.slabRate}</td>
+                  <tr key={i} className="hover:bg-raise transition-colors">
+                    <td className="py-3 px-4 font-bold text-fg">{item.category}</td>
+                    <td className="py-3 px-4 text-fg-2 text-xs">{item.specs}</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-fg">{item.moq}</td>
+                    <td className="py-3 px-4 text-ok font-semibold">{item.slabRate}</td>
                     <td className="py-3 px-4 text-right">
                       <Link
                         href={item.link}
-                        className="inline-flex items-center gap-1 font-bold text-[#F26B1D] hover:underline text-xs"
+                        className="inline-flex items-center gap-1 font-bold text-brand hover:underline text-xs"
                       >
                         Order &rarr;
                       </Link>
@@ -302,14 +302,14 @@ export default function PvcCardsWholesaleIndiaPage() {
         {/* Pan-India Transit Times & State Logistics */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF1F6] text-xs font-bold text-[#121418]">
-              <Truck className="w-3.5 h-3.5 text-[#F26B1D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-raise text-xs font-bold text-fg">
+              <Truck className="w-3.5 h-3.5 text-brand" />
               <span>Nationwide Logistics Network</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight mt-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight mt-2">
               Pan-India Delivery Timelines by Region
             </h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-fg-2 mt-1">
               Orders placed before 2:00 PM IST dispatch same-day directly from our central warehouse facility in Bengaluru.
             </p>
           </div>
@@ -318,27 +318,27 @@ export default function PvcCardsWholesaleIndiaPage() {
             {LOGISTICS_HUBS.map((hub) => (
               <div
                 key={hub.region}
-                className="bg-white border border-[#DFE6EE] rounded-2xl p-6 shadow-xs hover:border-[#121418] transition-all space-y-4"
+                className="bg-card border border-line rounded-2xl p-6 shadow-xs hover:border-fg transition-all space-y-4"
               >
-                <div className="flex items-center justify-between border-b border-[#DFE6EE] pb-3">
-                  <h3 className="text-base sm:text-lg font-bold text-[#121418]">{hub.region}</h3>
-                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">
+                <div className="flex items-center justify-between border-b border-line pb-3">
+                  <h3 className="text-base sm:text-lg font-bold text-fg">{hub.region}</h3>
+                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-ok/15 text-ok">
                     {hub.transitTime}
                   </span>
                 </div>
 
                 <div className="space-y-2 text-xs">
                   <div>
-                    <span className="text-slate-400 font-semibold block">Coverage States:</span>
-                    <span className="text-slate-800 font-medium">{hub.states}</span>
+                    <span className="text-fg-3 font-semibold block">Coverage States:</span>
+                    <span className="text-fg font-medium">{hub.states}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-semibold block">Primary Cargo Hubs:</span>
-                    <span className="text-slate-800 font-medium">{hub.majorCities}</span>
+                    <span className="text-fg-3 font-semibold block">Primary Cargo Hubs:</span>
+                    <span className="text-fg font-medium">{hub.majorCities}</span>
                   </div>
                   <div className="pt-1">
-                    <span className="text-slate-400 font-semibold block">Logistics Carriers:</span>
-                    <span className="text-slate-800 font-mono">{hub.partners}</span>
+                    <span className="text-fg-3 font-semibold block">Logistics Carriers:</span>
+                    <span className="text-fg font-mono">{hub.partners}</span>
                   </div>
                 </div>
               </div>
@@ -349,10 +349,10 @@ export default function PvcCardsWholesaleIndiaPage() {
         {/* Pan-India FAQs */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Frequently Asked Questions (Pan-India Wholesale)
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Answers regarding interstate GST billing, sample kits, and freight insurance.
             </p>
           </div>
@@ -361,7 +361,7 @@ export default function PvcCardsWholesaleIndiaPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="bg-gradient-to-r from-[#0E2238] to-[#1A365D] text-white rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <section className="bg-gradient-to-r from-deep to-solid text-white rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 max-w-xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Ready to Order Pan-India Wholesale Consumables?
@@ -373,7 +373,7 @@ export default function PvcCardsWholesaleIndiaPage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/pricing"
-              className="px-6 py-3 rounded-xl bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] text-sm font-bold transition-all shadow-md active:scale-95"
+              className="px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-on-brand text-sm font-bold transition-all shadow-md active:scale-95"
             >
               Wholesale Tariff
             </Link>
@@ -381,7 +381,7 @@ export default function PvcCardsWholesaleIndiaPage() {
               href="https://wa.me/919741808034?text=Hi%20The%20Print%20Planet%2C%20I%20need%20a%20pan-India%20wholesale%20quote%20for%20PVC%20card%20materials."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition-all"
+              className="px-6 py-3 rounded-xl bg-fg/10 hover:bg-fg/20 text-white text-sm font-semibold border border-white/20 transition-all"
             >
               WhatsApp Us
             </a>

@@ -67,23 +67,23 @@ export default function OrderStepReview({
   return (
     <div className="space-y-6">
       <div data-step-item>
-        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold text-[#121418] outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold text-fg outline-none">
           Check and send
         </h2>
-        <p className="text-[15px] text-[#2B323B] mt-1">Nothing is charged now. This request gets you a formal quotation.</p>
+        <p className="text-[15px] text-fg-2 mt-1">Nothing is charged now. This request gets you a formal quotation.</p>
       </div>
 
-      <dl data-step-item className="border-t border-[#DFE6EE]">
+      <dl data-step-item className="border-t border-line">
         {reviewRows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[6.5rem_1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-3 py-3 border-b border-[#DFE6EE] items-baseline">
-            <dt className="text-[13px] text-[#353C45]">{row.label}</dt>
-            <dd className="text-[15px] text-[#121418] min-w-0 break-words line-clamp-3">{row.value}</dd>
+          <div key={row.label} className="grid grid-cols-[6.5rem_1fr_auto] sm:grid-cols-[8rem_1fr_auto] gap-3 py-3 border-b border-line items-baseline">
+            <dt className="text-[13px] text-fg-2">{row.label}</dt>
+            <dd className="text-[15px] text-fg min-w-0 break-words line-clamp-3">{row.value}</dd>
             <dd>
               <button
                 type="button"
                 onClick={() => goTo(row.step)}
                 aria-label={`Edit ${row.label}`}
-                className="text-[13px] font-semibold text-[#2B323B] hover:underline underline-offset-2"
+                className="text-[13px] font-semibold text-fg-2 hover:underline underline-offset-2"
               >
                 Edit
               </button>
@@ -93,16 +93,16 @@ export default function OrderStepReview({
       </dl>
 
       {submitError && (
-        <p role="alert" className="p-3.5 rounded-md bg-[#FDEDEC] text-[14px] font-medium text-[#C0392B]">
+        <p role="alert" className="p-3.5 rounded-md bg-bad/10 text-[14px] font-medium text-bad">
           {submitError}
         </p>
       )}
 
       {currentUser ? (
-        <p data-step-item className="flex items-center gap-2 text-sm text-[#2B323B]">
-          <Check className="w-4 h-4 text-[#217A4B] shrink-0" />
+        <p data-step-item className="flex items-center gap-2 text-sm text-fg-2">
+          <Check className="w-4 h-4 text-ok shrink-0" />
           <span>
-            Ordering as <strong className="text-[#121418]">{currentUser.first_name || currentUser.username}</strong>
+            Ordering as <strong className="text-fg">{currentUser.first_name || currentUser.username}</strong>
             {currentUser.email ? ` (${currentUser.email})` : ""}
           </span>
           <button
@@ -112,19 +112,19 @@ export default function OrderStepReview({
               setCurrentUser(null);
               setAccountMode("login");
             }}
-            className="ml-1 text-[13px] font-semibold text-[#2B323B] hover:underline underline-offset-2"
+            className="ml-1 text-[13px] font-semibold text-fg-2 hover:underline underline-offset-2"
           >
             Not you? Switch account
           </button>
         </p>
       ) : accountMode === "login" ? (
-        <form data-step-item onSubmit={handleLogin} className="bg-[#EDF1F6] p-4 sm:p-5 rounded-md space-y-4">
+        <form data-step-item onSubmit={handleLogin} className="bg-raise p-4 sm:p-5 rounded-md space-y-4">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-base font-bold text-[#121418]">Log in to your account</h3>
+            <h3 className="text-base font-bold text-fg">Log in to your account</h3>
             <button
               type="button"
               onClick={() => setAccountMode("new")}
-              className="text-[13px] font-semibold text-[#2B323B] hover:underline underline-offset-2"
+              className="text-[13px] font-semibold text-fg-2 hover:underline underline-offset-2"
             >
               Create a new one instead
             </button>
@@ -154,13 +154,13 @@ export default function OrderStepReview({
             />
           </Field>
           <div className="flex items-center justify-between gap-3">
-            <Link href="/account/forgot-password" className="text-[13px] font-semibold text-[#2B323B] hover:underline underline-offset-2">
+            <Link href="/account/forgot-password" className="text-[13px] font-semibold text-fg-2 hover:underline underline-offset-2">
               Forgot password?
             </Link>
             <button
               type="submit"
               disabled={loginLoading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] disabled:opacity-60 text-[#121418] font-bold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand hover:bg-brand-hover disabled:opacity-60 text-on-brand font-bold text-sm transition-colors"
             >
               {loginLoading && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{loginLoading ? "Logging in" : "Log in"}</span>
@@ -196,7 +196,7 @@ export default function OrderStepReview({
                 type="button"
                 onClick={() => setShowPassword((shown) => !shown)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-[#353C45] hover:text-[#121418] transition-colors"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-fg-2 hover:text-fg transition-colors"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -207,7 +207,7 @@ export default function OrderStepReview({
             <button
               type="button"
               onClick={() => goTo(1)}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md text-[#121418] hover:bg-[#EDF1F6] font-bold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md text-fg hover:bg-raise font-bold text-[15px] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -220,7 +220,7 @@ export default function OrderStepReview({
                     setLoginId(form.email.trim());
                     setAccountMode("login");
                   }}
-                  className="text-sm font-semibold text-[#2B323B] hover:underline underline-offset-2"
+                  className="text-sm font-semibold text-fg-2 hover:underline underline-offset-2"
                 >
                   Already have an account? Sign in
                 </button>
@@ -228,7 +228,7 @@ export default function OrderStepReview({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] disabled:opacity-60 text-[#121418] font-bold text-[15px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-brand hover:bg-brand-hover disabled:opacity-60 text-on-brand font-bold text-[15px] transition-colors"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>{submitting ? "Sending your order" : "Send for quotation"}</span>

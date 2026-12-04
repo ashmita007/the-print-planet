@@ -62,7 +62,7 @@ export default function WordHighlight({ text, accent = [], id }: WordHighlightPr
     <p
       ref={ref}
       id={id}
-      className="mo-wh font-hero font-extrabold text-[1.75rem] sm:text-4xl lg:text-5xl leading-[1.16] tracking-[-0.02em] text-[#0E2238] max-w-4xl text-pretty"
+      className="mo-wh font-hero font-extrabold text-[1.75rem] sm:text-4xl lg:text-5xl leading-[1.16] tracking-[-0.02em] text-fg max-w-4xl text-pretty"
     >
       {words.map((word, i) => {
         const bare = word.replace(/[.,;:!?]/g, "");

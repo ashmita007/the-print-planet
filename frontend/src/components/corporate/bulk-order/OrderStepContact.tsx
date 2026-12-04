@@ -37,10 +37,10 @@ export default function OrderStepContact({
   return (
     <form onSubmit={continueFromDetails} noValidate className="space-y-5">
       <div data-step-item>
-        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold text-[#121418] outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold text-fg outline-none">
           Who should we quote?
         </h2>
-        <p className="text-[15px] text-[#2B323B] mt-1">We use this for your quotation, GST invoice and delivery.</p>
+        <p className="text-[15px] text-fg-2 mt-1">We use this for your quotation, GST invoice and delivery.</p>
       </div>
 
       <div data-step-item className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -169,14 +169,14 @@ export default function OrderStepContact({
         <button
           type="button"
           onClick={() => goTo(0)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md text-[#121418] hover:bg-[#EDF1F6] font-bold text-[15px] transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md text-fg hover:bg-raise font-bold text-[15px] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
         </button>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold text-[15px] transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-brand hover:bg-brand-hover text-on-brand font-bold text-[15px] transition-colors"
         >
           <span>Review order</span>
           <ArrowRight className="w-4 h-4" />

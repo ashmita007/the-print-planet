@@ -227,7 +227,7 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
       {childSubcategories.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-bold text-[#121418] uppercase tracking-wider">
+            <h2 className="text-sm sm:text-base font-bold text-fg uppercase tracking-wider">
               Subcategories in {formatCategoryName(category.name)} ({childSubcategories.length})
             </h2>
           </div>
@@ -236,14 +236,14 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
               <Link
                 key={sub.id}
                 href={`/categories/${sub.slug}`}
-                className="p-3 rounded-md bg-[#FFFFFF] border border-[#DFE6EE] hover:border-[#121418] hover:shadow-xs transition-all flex flex-col justify-between group"
+                className="p-3 rounded-md bg-card border border-line hover:border-fg hover:shadow-xs transition-all flex flex-col justify-between group"
               >
-                <span className="text-xs font-bold text-[#121418] group-hover:text-[#121418] transition-colors line-clamp-2 uppercase tracking-wide">
+                <span className="text-xs font-bold text-fg group-hover:text-fg transition-colors line-clamp-2 uppercase tracking-wide">
                   {formatCategoryName(sub.name)}
                 </span>
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-500">
+                <div className="flex items-center justify-between mt-2 pt-2 border-t border-line text-[10px] text-fg-3">
                   <span>{sub.products_count || 0} products</span>
-                  <span className="text-[#353C45] font-bold group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                  <span className="text-fg-2 font-bold group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                 </div>
               </Link>
             ))}
@@ -254,15 +254,15 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
       {/* Sibling Subcategories Selector (if viewing Subcategory) */}
       {siblingSubcategories.length > 1 && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-          <span className="font-bold text-[#353C45] shrink-0">Related in {fixCategorySpelling(parentCategory?.name)}:</span>
+          <span className="font-bold text-fg-2 shrink-0">Related in {fixCategorySpelling(parentCategory?.name)}:</span>
           {siblingSubcategories.map((sib) => (
             <Link
               key={sib.id}
               href={`/categories/${sib.slug}`}
               className={`px-3 py-1.5 rounded-full shrink-0 font-semibold transition-colors ${
                 sib.slug === slug
-                  ? "bg-[#121418] text-white"
-                  : "bg-[#EDF1F6] text-[#121418] hover:bg-slate-200 border border-[#DFE6EE]"
+                  ? "bg-solid text-white"
+                  : "bg-raise text-fg hover:bg-line border border-line"
               }`}
             >
               {fixCategorySpelling(sib.name)}
@@ -273,10 +273,10 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
 
       {/* Main Sector Navigation Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">
-        <span className="font-bold text-[#353C45] shrink-0">Main Sectors:</span>
+        <span className="font-bold text-fg-2 shrink-0">Main Sectors:</span>
         <Link
           href="/products"
-          className="px-3 py-1.5 rounded-full shrink-0 font-semibold bg-[#EDF1F6] text-[#121418] hover:bg-slate-200 border border-[#DFE6EE]"
+          className="px-3 py-1.5 rounded-full shrink-0 font-semibold bg-raise text-fg hover:bg-line border border-line"
         >
           All Products
         </Link>
@@ -286,8 +286,8 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
             href={`/categories/${c.slug}`}
             className={`px-3 py-1.5 rounded-full shrink-0 font-semibold transition-colors ${
               c.slug === slug || (parentCategory && parentCategory.slug === c.slug)
-                ? "bg-[#121418] text-white"
-                : "bg-[#EDF1F6] text-[#121418] hover:bg-slate-200 border border-[#DFE6EE]"
+                ? "bg-solid text-white"
+                : "bg-raise text-fg hover:bg-line border border-line"
             }`}
           >
             {formatCategoryName(c.name)}
@@ -297,9 +297,9 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
 
       {/* Products Grid */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#DFE6EE] pb-3 gap-2">
-          <h2 className="text-xs font-bold text-[#353C45]">
-            Showing <strong className="text-[#121418]">{productsData.results.length}</strong> products in <span className="uppercase">{formatCategoryName(category.name)}</span>
+        <div className="flex items-center justify-between border-b border-line pb-3 gap-2">
+          <h2 className="text-xs font-bold text-fg-2">
+            Showing <strong className="text-fg">{productsData.results.length}</strong> products in <span className="uppercase">{formatCategoryName(category.name)}</span>
           </h2>
           <MobileFilterSortBar
             categories={allCategories}
@@ -317,7 +317,7 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
             ))}
           </div>
         ) : (
-          <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-md p-12 text-center text-xs text-slate-500">
+          <div className="bg-card border border-line rounded-md p-12 text-center text-xs text-fg-3">
             No products currently active in this category.
           </div>
         )}
@@ -336,11 +336,11 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
       </section>
 
       {subcategoryIntro.length > 0 && (
-        <section aria-labelledby="category-about" className="border-t border-[#DFE6EE] pt-8 max-w-3xl">
-          <h2 id="category-about" className="text-xl font-extrabold tracking-tight text-[#121418]">
+        <section aria-labelledby="category-about" className="border-t border-line pt-8 max-w-3xl">
+          <h2 id="category-about" className="text-xl font-extrabold tracking-tight text-fg">
             About {displayName}
           </h2>
-          <div className="mt-3 space-y-3 text-sm text-[#121418] leading-relaxed">
+          <div className="mt-3 space-y-3 text-sm text-fg leading-relaxed">
             {subcategoryIntro.map((line) => (
               <p key={line}>{line}</p>
             ))}
@@ -369,12 +369,12 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
       )}
 
       {seo && (
-        <section aria-labelledby="category-guide" className="border-t border-[#DFE6EE] pt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section aria-labelledby="category-guide" className="border-t border-line pt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
-            <h2 id="category-guide" className="text-2xl font-extrabold tracking-tight text-[#121418]">
+            <h2 id="category-guide" className="text-2xl font-extrabold tracking-tight text-fg">
               Choosing {seo.h1.toLowerCase().replace(/\bid\b/, "ID").replace(/\bpvc\b/, "PVC").replace(/\brfid\b/, "RFID")}
             </h2>
-            <div className="mt-3 space-y-3 text-sm text-[#121418] leading-relaxed max-w-xl">
+            <div className="mt-3 space-y-3 text-sm text-fg leading-relaxed max-w-xl">
               {seo.about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -388,8 +388,8 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
         const guides = GUIDES.filter((g) => g.related.some((r) => r.href === `/categories/${category.slug}`));
         if (!guides.length) return null;
         return (
-          <section aria-labelledby="category-guides" className="border-t border-[#DFE6EE] pt-8">
-            <h2 id="category-guides" className="text-xl font-extrabold tracking-tight text-[#121418]">
+          <section aria-labelledby="category-guides" className="border-t border-line pt-8">
+            <h2 id="category-guides" className="text-xl font-extrabold tracking-tight text-fg">
               Guides for buyers
             </h2>
             <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -397,7 +397,7 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
                 <li key={g.slug}>
                   <Link
                     href={`/guides/${g.slug}`}
-                    className="block h-full bg-white border border-[#DFE6EE] rounded-xl p-4 text-sm font-semibold text-[#121418] hover:border-[#121418]"
+                    className="block h-full bg-card border border-line rounded-xl p-4 text-sm font-semibold text-fg hover:border-fg"
                   >
                     {g.h1}
                   </Link>

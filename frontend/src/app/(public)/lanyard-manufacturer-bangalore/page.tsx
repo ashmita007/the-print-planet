@@ -147,11 +147,11 @@ export default function LanyardManufacturerBangalorePage() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-radial from-[#1A2634] to-[#121418] text-white py-14 sm:py-20 border-b border-white/10">
+      <section className="bg-radial from-solid to-solid text-white py-14 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-200">
-              <MapPin className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-fg/10 border border-white/15 text-xs font-semibold text-slate-200">
+              <MapPin className="w-3.5 h-3.5 text-brand" />
               <span>Bangalore Weaving &amp; Printing Hub • Sunkadakatte Facility</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
@@ -163,16 +163,16 @@ export default function LanyardManufacturerBangalorePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-on-brand font-bold px-5 py-3 rounded-md text-sm transition-all shadow-md active:scale-95"
               >
-                <FileText className="w-4 h-4 text-[#121418]" />
+                <FileText className="w-4 h-4 text-fg" />
                 <span>Request Lanyard Price List</span>
               </Link>
               <a
                 href="https://wa.me/919741808034?text=Hi%2C%20I%20am%20looking%20for%20wholesale%20lanyards%20and%20printing%20in%20Bangalore."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
+                className="inline-flex items-center gap-2 bg-fg/10 hover:bg-fg/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>WhatsApp Live Desk</span>
@@ -183,35 +183,35 @@ export default function LanyardManufacturerBangalorePage() {
       </section>
 
       {/* 4 Trust Pillars */}
-      <section className="bg-white border-b border-[#DFE6EE] py-6 sm:py-8">
+      <section className="bg-card border-b border-line py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-xs sm:text-sm">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#121418] shrink-0" />
+              <ShieldCheck className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">Factory-Direct Pricing</strong>
-                <span className="text-slate-500">GST invoice on every order</span>
+                <strong className="block text-fg font-bold">Factory-Direct Pricing</strong>
+                <span className="text-fg-3">GST invoice on every order</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Truck className="w-6 h-6 text-[#121418] shrink-0" />
+              <Truck className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">24–48h Dispatch</strong>
-                <span className="text-slate-500">Fast delivery across Bangalore</span>
+                <strong className="block text-fg font-bold">24–48h Dispatch</strong>
+                <span className="text-fg-3">Fast delivery across Bangalore</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Building2 className="w-6 h-6 text-[#121418] shrink-0" />
+              <Building2 className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">100% GST Invoicing</strong>
-                <span className="text-slate-500">Full 18% ITC compliant</span>
+                <strong className="block text-fg font-bold">100% GST Invoicing</strong>
+                <span className="text-fg-3">Full 18% ITC compliant</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-[#121418] shrink-0" />
+              <CheckCircle2 className="w-6 h-6 text-fg shrink-0" />
               <div>
-                <strong className="block text-[#121418] font-bold">Free Sample Kits</strong>
-                <span className="text-slate-500">Pre-production sample verification</span>
+                <strong className="block text-fg font-bold">Free Sample Kits</strong>
+                <span className="text-fg-3">Pre-production sample verification</span>
               </div>
             </div>
           </div>
@@ -222,64 +222,64 @@ export default function LanyardManufacturerBangalorePage() {
         {/* Core Product Families */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Wholesale Lanyard Products &amp; Raw Consumables
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Supplying corporate offices, IT parks, universities, and commercial printing studios across Karnataka.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg p-6 shadow-xs hover:border-[#121418] transition-all flex flex-col justify-between">
+            <div className="bg-card border border-line rounded-lg p-6 shadow-xs hover:border-fg transition-all flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#EDF1F6] flex items-center justify-between p-2.5">
-                  <Layers className="w-5 h-5 text-[#121418]" />
+                <div className="w-10 h-10 rounded-lg bg-raise flex items-center justify-between p-2.5">
+                  <Layers className="w-5 h-5 text-fg" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121418]">Lanyards</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-bold text-fg">Lanyards</h3>
+                <p className="text-xs text-fg-2 leading-relaxed">
                   Polyester, nylon, satin, woven and eco-friendly lanyards, printed with your logo.
                 </p>
               </div>
               <Link
                 href="/categories/lanyards"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#121418] hover:text-[#FF8A3D] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fg hover:text-brand transition-colors"
               >
                 <span>View Lanyards &rarr;</span>
               </Link>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg p-6 shadow-xs hover:border-[#121418] transition-all flex flex-col justify-between">
+            <div className="bg-card border border-line rounded-lg p-6 shadow-xs hover:border-fg transition-all flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#EDF1F6] flex items-center justify-between p-2.5">
-                  <Sparkles className="w-5 h-5 text-[#121418]" />
+                <div className="w-10 h-10 rounded-lg bg-raise flex items-center justify-between p-2.5">
+                  <Sparkles className="w-5 h-5 text-fg" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121418]">Custom Printed Corporate Lanyards</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-bold text-fg">Custom Printed Corporate Lanyards</h3>
+                <p className="text-xs text-fg-2 leading-relaxed">
                   Full-color corporate logo printing on lanyards. Paired with metal hooks, safety breakaways, and executive card holders.
                 </p>
               </div>
               <Link
                 href="/corporate"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#121418] hover:text-[#FF8A3D] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fg hover:text-brand transition-colors"
               >
                 <span>Explore Bulk Orders &rarr;</span>
               </Link>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#DFE6EE] rounded-lg p-6 shadow-xs hover:border-[#121418] transition-all flex flex-col justify-between">
+            <div className="bg-card border border-line rounded-lg p-6 shadow-xs hover:border-fg transition-all flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-[#EDF1F6] flex items-center justify-between p-2.5">
-                  <Tag className="w-5 h-5 text-[#121418]" />
+                <div className="w-10 h-10 rounded-lg bg-raise flex items-center justify-between p-2.5">
+                  <Tag className="w-5 h-5 text-fg" />
                 </div>
-                <h3 className="text-lg font-bold text-[#121418]">ID Card Accessories</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-lg font-bold text-fg">ID Card Accessories</h3>
+                <p className="text-xs text-fg-2 leading-relaxed">
                   Badge clips, metal, snap and swivel hooks, card reels, neck and wrist straps and sleeves.
                 </p>
               </div>
               <Link
                 href="/categories/id-card-accessories"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#121418] hover:text-[#FF8A3D] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fg hover:text-brand transition-colors"
               >
                 <span>View Accessories &rarr;</span>
               </Link>
@@ -288,18 +288,18 @@ export default function LanyardManufacturerBangalorePage() {
         </section>
 
         {/* Industrial Service Areas in Bangalore */}
-        <section className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#121418]">
+        <section className="bg-raise border border-line rounded-lg p-6 sm:p-8 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-fg">
             Lanyard Distribution Across Bangalore Tech Parks &amp; Industrial Zones
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-fg-2 leading-relaxed">
             From our Sunkadakatte manufacturing base, we fulfill continuous orders for IT firms, hospitals, educational institutions, and event organizers across Bengaluru:
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {BANGALORE_AREAS.map((area, i) => (
               <span
                 key={i}
-                className="bg-white border border-slate-200 text-slate-800 text-xs font-medium px-3 py-1.5 rounded-md shadow-2xs"
+                className="bg-card border border-line text-fg text-xs font-medium px-3 py-1.5 rounded-md shadow-2xs"
               >
                 {area}
               </span>
@@ -310,10 +310,10 @@ export default function LanyardManufacturerBangalorePage() {
         {/* Frequently Asked Questions */}
         <section className="space-y-6">
           <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121418] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight">
               Frequently Asked Questions (Lanyards &amp; Printing)
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
+            <p className="text-sm text-fg-2 mt-2">
               Key details regarding printing, accessories and delivery timelines.
             </p>
           </div>
@@ -321,7 +321,7 @@ export default function LanyardManufacturerBangalorePage() {
         </section>
 
         {/* Call to Action Banner */}
-        <section className="bg-[#121418] text-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="bg-solid text-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Need a Custom Lanyard Sample Kit or Bulk Quote?
@@ -333,13 +333,13 @@ export default function LanyardManufacturerBangalorePage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/quote"
-              className="bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] font-bold px-6 py-3 rounded-md text-sm transition-all"
+              className="bg-brand hover:bg-brand-hover text-on-brand font-bold px-6 py-3 rounded-md text-sm transition-all"
             >
               Get Custom Quote
             </Link>
             <a
               href="tel:+919741808034"
-              className="bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all flex items-center gap-2"
+              className="bg-fg/10 hover:bg-fg/15 text-white font-semibold px-5 py-3 rounded-md text-sm border border-white/20 transition-all flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
               <span>Call +91 97418 08034</span>

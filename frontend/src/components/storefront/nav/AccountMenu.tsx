@@ -8,7 +8,7 @@ import type { ClientProfile } from "@/lib/types";
 import { displayName } from "./shared";
 import HeaderDropdown, { MENU_ITEM } from "./HeaderDropdown";
 
-const ICON = "w-4 h-4 text-[#353C45] shrink-0";
+const ICON = "w-4 h-4 text-fg-2 shrink-0";
 
 /** Desktop account action: "Sign in" before login, the buyer's first name after. */
 export default function AccountMenu({ loggedIn, user }: { loggedIn: boolean; user: ClientProfile | null }) {
@@ -25,9 +25,9 @@ export default function AccountMenu({ loggedIn, user }: { loggedIn: boolean; use
       {(close) => (
         <>
           {loggedIn ? (
-            <div className="px-4 py-2.5 mb-1 border-b border-slate-100 bg-[#EDF1F6] -mt-1.5">
-              <p className="text-sm font-bold text-[#121418] truncate">{displayName(user)}</p>
-              <p className="text-xs text-[#353C45] truncate">{user?.email || ""}</p>
+            <div className="px-4 py-2.5 mb-1 border-b border-line bg-raise -mt-1.5">
+              <p className="text-sm font-bold text-fg truncate">{displayName(user)}</p>
+              <p className="text-xs text-fg-2 truncate">{user?.email || ""}</p>
             </div>
           ) : (
             <>
@@ -39,7 +39,7 @@ export default function AccountMenu({ loggedIn, user }: { loggedIn: boolean; use
                 <UserPlus className={ICON} aria-hidden />
                 <span>Create account</span>
               </Link>
-              <div className="border-t border-slate-100 my-1" />
+              <div className="border-t border-line my-1" />
             </>
           )}
           <Link href="/orders" onClick={close} className={MENU_ITEM}>
@@ -64,7 +64,7 @@ export default function AccountMenu({ loggedIn, user }: { loggedIn: boolean; use
           </Link>
           {loggedIn && (
             <>
-              <div className="border-t border-slate-100 my-1" />
+              <div className="border-t border-line my-1" />
               <button
                 type="button"
                 onClick={async () => {
@@ -72,7 +72,7 @@ export default function AccountMenu({ loggedIn, user }: { loggedIn: boolean; use
                   await clientLogout();
                   router.push("/account/login");
                 }}
-                className={`${MENU_ITEM} text-red-600 hover:text-red-700 hover:bg-red-50 focus-visible:bg-red-50`}
+                className={`${MENU_ITEM} text-bad hover:text-bad hover:bg-bad/10 focus-visible:bg-bad/10`}
               >
                 <LogOut className="w-4 h-4 shrink-0" aria-hidden />
                 <span>Sign out</span>

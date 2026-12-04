@@ -35,7 +35,7 @@ export default async function GoogleReviews() {
       href={data.review_url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 bg-[#121418] hover:bg-[#2A2F37] text-white px-5 py-3 rounded-full text-sm font-bold transition-colors"
+      className="inline-flex items-center gap-2 bg-solid hover:bg-solid-hover text-white px-5 py-3 rounded-full text-sm font-bold transition-colors"
     >
       <PenLine className="w-4 h-4" aria-hidden="true" />
       Write a Google review
@@ -45,13 +45,13 @@ export default async function GoogleReviews() {
   // Review link saved but no reviews synced yet: a small ask instead of an empty carousel.
   if (!reviews.length) {
     return (
-      <section aria-labelledby="reviews-heading" className="bg-[#EDF1F6] py-12 sm:py-14">
+      <section aria-labelledby="reviews-heading" className="bg-raise py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
-            <h2 id="reviews-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#121418]">
+            <h2 id="reviews-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-fg">
               Bought from us?
             </h2>
-            <p className="mt-2 text-[15px] text-[#2B323B] max-w-xl">
+            <p className="mt-2 text-[15px] text-fg-2 max-w-xl">
               A short Google review helps other print shops and institutes find a supplier they can trust.
             </p>
           </div>
@@ -62,24 +62,24 @@ export default async function GoogleReviews() {
   }
 
   return (
-    <section aria-labelledby="reviews-heading" className="bg-[#EDF1F6] py-12 sm:py-16">
+    <section aria-labelledby="reviews-heading" className="bg-raise py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="reviews-heading" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#121418]">
+          <h2 id="reviews-heading" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-fg">
             What buyers say
           </h2>
-          <p className="mt-2 text-xs text-[#353C45]">Reviews from Google, shown as Google returns them.</p>
+          <p className="mt-2 text-xs text-fg-2">Reviews from Google, shown as Google returns them.</p>
         </div>
         {rating != null && count > 0 && (
           <a
             href={readAllUrl || undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 flex items-center gap-2 text-sm text-[#2B323B] hover:underline underline-offset-4"
+            className="shrink-0 flex items-center gap-2 text-sm text-fg-2 hover:underline underline-offset-4"
           >
-            <Star className="w-5 h-5 fill-[#F26B1D] text-[#F26B1D]" aria-hidden="true" />
+            <Star className="w-5 h-5 fill-brand text-brand" aria-hidden="true" />
             <span>
-              <strong className="text-lg font-extrabold text-[#121418] tabular-nums">{rating.toFixed(1)}</strong>
+              <strong className="text-lg font-extrabold text-fg tabular-nums">{rating.toFixed(1)}</strong>
               {" "}from {count.toLocaleString("en-IN")} Google {count === 1 ? "review" : "reviews"}
             </span>
           </a>
@@ -95,7 +95,7 @@ export default async function GoogleReviews() {
             href={readAllUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-[#121418]/30 text-[#121418] hover:bg-white px-5 py-3 rounded-full text-sm font-bold transition-colors"
+            className="inline-flex items-center gap-2 border border-fg/30 text-fg hover:bg-card px-5 py-3 rounded-full text-sm font-bold transition-colors"
           >
             Read all reviews on Google
             <ExternalLink className="w-4 h-4" aria-hidden="true" />

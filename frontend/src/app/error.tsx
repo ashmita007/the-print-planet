@@ -18,15 +18,15 @@ export default function ErrorBoundary({
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4 text-center">
       <div className="max-w-md w-full space-y-6">
-        <div className="w-16 h-16 rounded-lg bg-red-100 text-[#C0392B] flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-lg bg-red-100 text-bad flex items-center justify-center mx-auto">
           <AlertCircle className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <span className="text-xs font-bold text-[#C0392B] uppercase tracking-wider">
+          <span className="text-xs font-bold text-bad uppercase tracking-wider">
             Operational Error
           </span>
-          <h1 className="text-2xl font-extrabold text-[#121418]">Something Went Wrong</h1>
-          <p className="text-xs text-[#353C45] leading-relaxed">
+          <h1 className="text-2xl font-extrabold text-fg">Something Went Wrong</h1>
+          <p className="text-xs text-fg-2 leading-relaxed">
             An unexpected error occurred while communicating with the service. Please retry the request.
           </p>
         </div>
@@ -34,13 +34,13 @@ export default function ErrorBoundary({
           <button
             type="button"
             onClick={() => reset()}
-            className="bg-[#F26B1D] hover:bg-[#FF8A3D] text-[#121418] py-2.5 px-5 rounded-lg flex items-center justify-center gap-1.5"
+            className="bg-brand hover:bg-brand-hover text-on-brand py-2.5 px-5 rounded-lg flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Retry Request
           </button>
           <Link
             href="/"
-            className="border border-[#DFE6EE] text-[#121418] hover:bg-[#EDF1F6] py-2.5 px-5 rounded-lg flex items-center justify-center gap-1.5"
+            className="border border-line text-fg hover:bg-raise py-2.5 px-5 rounded-lg flex items-center justify-center gap-1.5"
           >
             <Home className="w-3.5 h-3.5" /> Return Home
           </Link>

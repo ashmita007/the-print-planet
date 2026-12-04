@@ -13,12 +13,12 @@ const EMPTY: AddressInput = {
 };
 
 const INPUT =
-  "w-full bg-white border border-[#B9C3CF] hover:border-[#6C7A89] focus:border-[#121418] focus:ring-2 focus:ring-[#121418]/15 rounded-md px-3 py-2.5 text-sm text-[#121418] outline-none transition-colors";
+  "w-full bg-card border border-line-2 hover:border-fg-3 focus:border-fg focus:ring-2 focus:ring-fg/15 rounded-md px-3 py-2.5 text-sm text-fg outline-none transition-colors";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-xs font-semibold text-[#121418]">{label}</label>
+      <label htmlFor={id} className="mb-1 block text-xs font-semibold text-fg">{label}</label>
       {children}
     </div>
   );
@@ -77,27 +77,27 @@ export default function AddressesPage() {
       <Breadcrumbs items={[{ label: "My account", href: "/account" }, { label: "Addresses" }]} />
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121418]">Saved addresses</h1>
-          <p className="text-sm text-slate-500 mt-1">Used for delivery and for the GST split on your quotes and invoices.</p>
+          <h1 className="text-2xl font-extrabold text-fg">Saved addresses</h1>
+          <p className="text-sm text-fg-3 mt-1">Used for delivery and for the GST split on your quotes and invoices.</p>
         </div>
         {!editing && (
           <button
             type="button"
             onClick={() => setEditing({ id: null, form: EMPTY })}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#F26B1D] px-4 py-2.5 text-xs font-bold text-[#121418] hover:bg-[#FF8A3D] active:scale-[0.98] transition"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-brand px-4 py-2.5 text-xs font-bold text-on-brand hover:bg-brand-hover active:scale-[0.98] transition"
           >
             <Plus className="h-4 w-4" aria-hidden /> Add address
           </button>
         )}
       </div>
 
-      <p role="status" aria-live="polite" className={`text-xs font-semibold ${status ? (status.ok ? "text-emerald-700" : "text-[#C0392B]") : ""}`}>
+      <p role="status" aria-live="polite" className={`text-xs font-semibold ${status ? (status.ok ? "text-ok" : "text-bad") : ""}`}>
         {status?.text}
       </p>
 
       {editing && (
-        <form onSubmit={save} className="animate-in fade-in duration-300 space-y-4 rounded-lg border border-[#DFE6EE] bg-white p-5 shadow-2xs">
-          <h2 className="text-sm font-bold text-[#121418]">{editing.id === null ? "New address" : "Edit address"}</h2>
+        <form onSubmit={save} className="animate-in fade-in duration-300 space-y-4 rounded-lg border border-line bg-card p-5 shadow-2xs">
+          <h2 className="text-sm font-bold text-fg">{editing.id === null ? "New address" : "Edit address"}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field id="addr-label" label="Label (for example Office)">
               <input id="addr-label" className={INPUT} maxLength={50} value={editing.form.label ?? ""} onChange={(e) => set("label", e.target.value)} />
@@ -134,7 +134,7 @@ export default function AddressesPage() {
               <input id="addr-pin" required inputMode="numeric" pattern="\d{6}" maxLength={6} className={INPUT} autoComplete="postal-code" value={editing.form.pincode} onChange={(e) => set("pincode", e.target.value.replace(/\D/g, ""))} />
             </Field>
           </div>
-          <div className="flex flex-wrap gap-5 text-xs font-semibold text-[#121418]">
+          <div className="flex flex-wrap gap-5 text-xs font-semibold text-fg">
             <label className="inline-flex items-center gap-2">
               <input type="checkbox" checked={editing.form.is_default_shipping} onChange={(e) => set("is_default_shipping", e.target.checked)} /> Default shipping address
             </label>
@@ -143,8 +143,8 @@ export default function AddressesPage() {
             </label>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setEditing(null)} className="rounded-md border border-[#DFE6EE] px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">Cancel</button>
-            <button type="submit" disabled={saving} className="rounded-md bg-[#121418] px-5 py-2 text-xs font-bold text-white hover:bg-[#2A2F37] disabled:opacity-50 active:scale-[0.98] transition">
+            <button type="button" onClick={() => setEditing(null)} className="rounded-md border border-line px-4 py-2 text-xs font-bold text-fg-2 hover:bg-raise">Cancel</button>
+            <button type="submit" disabled={saving} className="rounded-md bg-solid px-5 py-2 text-xs font-bold text-white hover:bg-solid-hover disabled:opacity-50 active:scale-[0.98] transition">
               {saving ? "Saving…" : "Save address"}
             </button>
           </div>
@@ -152,20 +152,20 @@ export default function AddressesPage() {
       )}
 
       {loading ? (
-        <p className="text-xs text-slate-400">Loading your addresses…</p>
+        <p className="text-xs text-fg-3">Loading your addresses…</p>
       ) : addresses.length === 0 && !editing ? (
-        <div className="rounded-lg border border-dashed border-[#B9C3CF] bg-white p-8 text-center text-sm text-slate-500">
-          <MapPin className="mx-auto mb-2 h-6 w-6 text-slate-400" aria-hidden />
+        <div className="rounded-lg border border-dashed border-line-2 bg-card p-8 text-center text-sm text-fg-3">
+          <MapPin className="mx-auto mb-2 h-6 w-6 text-fg-3" aria-hidden />
           No saved addresses yet. Add one to speed up your next quote.
         </div>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {addresses.map((a) => (
-            <li key={a.id} className="rounded-lg border border-[#DFE6EE] bg-white p-4 text-sm shadow-2xs">
+            <li key={a.id} className="rounded-lg border border-line bg-card p-4 text-sm shadow-2xs">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-bold text-[#121418]">{a.label || a.full_name}</p>
+                <p className="font-bold text-fg">{a.label || a.full_name}</p>
                 <div className="flex gap-1">
-                  <button type="button" onClick={() => setEditing({ id: a.id, form: { ...EMPTY, ...a } })} aria-label={`Edit address ${a.label || a.full_name}`} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 active:scale-95 transition">
+                  <button type="button" onClick={() => setEditing({ id: a.id, form: { ...EMPTY, ...a } })} aria-label={`Edit address ${a.label || a.full_name}`} className="rounded-md p-1.5 text-fg-3 hover:bg-raise active:scale-95 transition">
                     <Pencil className="h-4 w-4" aria-hidden />
                   </button>
                   <button type="button" onClick={() => remove(a)} aria-label={`Delete address ${a.label || a.full_name}`} className="rounded-md p-1.5 text-rose-600 hover:bg-rose-50 active:scale-95 transition">
@@ -173,12 +173,12 @@ export default function AddressesPage() {
                   </button>
                 </div>
               </div>
-              <p className="mt-1 text-slate-600">{a.full_name} · {a.phone}</p>
-              <p className="text-slate-600">{[a.line1, a.line2, a.city, a.state, a.pincode].filter(Boolean).join(", ")}</p>
-              {a.gstin && <p className="mt-1 font-mono text-xs text-slate-500">GSTIN {a.gstin}</p>}
+              <p className="mt-1 text-fg-2">{a.full_name} · {a.phone}</p>
+              <p className="text-fg-2">{[a.line1, a.line2, a.city, a.state, a.pincode].filter(Boolean).join(", ")}</p>
+              {a.gstin && <p className="mt-1 font-mono text-xs text-fg-3">GSTIN {a.gstin}</p>}
               <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold uppercase">
-                {a.is_default_shipping && <span className="rounded-full bg-[#EDF1F6] px-2 py-0.5 text-[#121418]">Default shipping</span>}
-                {a.is_default_billing && <span className="rounded-full bg-[#EDF1F6] px-2 py-0.5 text-[#121418]">Default billing</span>}
+                {a.is_default_shipping && <span className="rounded-full bg-raise px-2 py-0.5 text-fg">Default shipping</span>}
+                {a.is_default_billing && <span className="rounded-full bg-raise px-2 py-0.5 text-fg">Default billing</span>}
               </div>
             </li>
           ))}

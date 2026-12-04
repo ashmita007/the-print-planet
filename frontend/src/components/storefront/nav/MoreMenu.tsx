@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Building2, FileText, Mail, MessageCircle, MoreVertical, Phone } from "lucide-react";
 import HeaderDropdown, { MENU_ITEM } from "./HeaderDropdown";
 
-const ICON = "w-4 h-4 text-[#353C45] shrink-0";
+const ICON = "w-4 h-4 text-fg-2 shrink-0";
 
 /** Flipkart-style overflow menu: the business links that do not get their own header slot. */
 export default function MoreMenu({ phone }: { phone: string }) {
@@ -31,7 +31,7 @@ export default function MoreMenu({ phone }: { phone: string }) {
             <Mail className={ICON} aria-hidden />
             <span>Contact</span>
           </Link>
-          <div className="border-t border-slate-100 my-1" />
+          <div className="border-t border-line my-1" />
           <a href={`tel:+${digits}`} onClick={close} className={MENU_ITEM}>
             <Phone className={ICON} aria-hidden />
             <span className="tabular-nums">Call {phone}</span>

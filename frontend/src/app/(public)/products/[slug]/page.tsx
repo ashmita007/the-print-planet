@@ -179,18 +179,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <ProductDetailClient product={product} />
 
       {faqs.length > 0 && (
-        <section aria-labelledby="product-faq" className="pt-8 sm:pt-10 border-t border-[#DFE6EE] space-y-4">
-          <h2 id="product-faq" className="text-base sm:text-xl font-bold text-[#121418]">
+        <section aria-labelledby="product-faq" className="pt-8 sm:pt-10 border-t border-line space-y-4">
+          <h2 id="product-faq" className="text-base sm:text-xl font-bold text-fg">
             Questions buyers ask about {formatProductName(product.name)}
           </h2>
-          <div className="divide-y divide-[#DFE6EE] rounded-xl border border-[#DFE6EE] bg-white">
+          <div className="divide-y divide-line rounded-xl border border-line bg-card">
             {faqs.map((f) => (
               <details key={f.q} className="group p-4 sm:p-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm sm:text-base font-semibold text-[#121418]">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm sm:text-base font-semibold text-fg">
                   <h3 className="font-semibold">{f.q}</h3>
-                  <span aria-hidden="true" className="mt-0.5 text-[#F26B1D] transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="mt-0.5 text-brand transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-2 text-sm leading-relaxed text-[#2B323B]">{f.a}</p>
+                <p className="mt-2 text-sm leading-relaxed text-fg-2">{f.a}</p>
               </details>
             ))}
           </div>
@@ -199,13 +199,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* Related Products Section */}
       {product.related_products && product.related_products.length > 0 && (
-        <section className="pt-8 sm:pt-10 border-t border-[#DFE6EE] space-y-4 sm:space-y-6">
+        <section className="pt-8 sm:pt-10 border-t border-line space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-xl font-bold text-[#121418]">
+              <h2 className="text-base sm:text-xl font-bold text-fg">
                 Related products in {formatCategoryHeading(product.category.name)}
               </h2>
-              <p className="text-xs sm:text-sm text-[#2B323B]">
+              <p className="text-xs sm:text-sm text-fg-2">
                 Frequently purchased together for bulk institutional & trade supply
               </p>
             </div>

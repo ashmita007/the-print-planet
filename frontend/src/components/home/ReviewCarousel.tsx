@@ -14,7 +14,7 @@ export type Review = {
   text: string;
 };
 
-const INKS = ["#F26B1D", "#121418", "#353C45", "#B9C3CF"];
+const INKS = ["var(--color-brand)", "var(--color-fg)", "var(--color-line-2)", "var(--color-solid)"];
 
 /**
  * Review cards in a native scroll-snap track: swipe on touch, drag with a mouse,
@@ -87,7 +87,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
           if (e.key === "ArrowRight") step(1);
           if (e.key === "ArrowLeft") step(-1);
         }}
-        className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 px-4 sm:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-[#121418]"
+        className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 px-4 sm:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-fg"
       >
         {reviews.map((review, i) => {
           const ink = INKS[i % INKS.length];
@@ -95,7 +95,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
             <li
               key={review.id}
               data-no-reveal
-              className="group relative snap-start shrink-0 w-[85vw] sm:w-[400px] bg-white border border-[#DFE6EE] rounded-2xl p-6 flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+              className="group relative snap-start shrink-0 w-[85vw] sm:w-[400px] bg-card border border-line rounded-2xl p-6 flex flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1"
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: ink }} />
               <div className="flex items-center justify-between">
@@ -103,24 +103,24 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
                   {[...Array(5)].map((_, s) => (
                     <Star
                       key={s}
-                      className={`w-4 h-4 ${s < review.rating ? "fill-[#F26B1D] text-[#F26B1D]" : "text-[#B9C3CF]"}`}
+                      className={`w-4 h-4 ${s < review.rating ? "fill-brand text-brand" : "text-fg-3"}`}
                       aria-hidden="true"
                     />
                   ))}
                 </div>
                 <Quote className="w-8 h-8 opacity-90" style={{ color: ink }} aria-hidden="true" />
               </div>
-              <p className="mt-4 text-[15px] text-[#121418] leading-relaxed line-clamp-6 flex-1">{review.text}</p>
-              <div className="mt-5 pt-4 border-t border-[#DFE6EE] flex items-center gap-3">
+              <p className="mt-4 text-[15px] text-fg leading-relaxed line-clamp-6 flex-1">{review.text}</p>
+              <div className="mt-5 pt-4 border-t border-line flex items-center gap-3">
                 <span
                   aria-hidden="true"
                   className="w-10 h-10 rounded-full flex items-center justify-center font-heading font-extrabold text-sm"
-                  style={{ background: ink, color: ink === "#B9C3CF" || ink === "#F26B1D" ? "#121418" : "#FFFFFF" }}
+                  style={{ background: ink, color: ink === INKS[0] || ink === INKS[1] ? "var(--color-on-brand)" : "var(--color-fg)" }}
                 >
                   {review.author.split(" ").filter(Boolean).map((part) => part[0]).slice(0, 2).join("").toUpperCase() || "G"}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#121418] truncate">
+                  <p className="text-sm font-bold text-fg truncate">
                     {review.authorUrl ? (
                       <a
                         href={review.authorUrl}
@@ -134,7 +134,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
                       review.author
                     )}
                   </p>
-                  {review.meta && <p className="text-xs text-[#353C45] truncate">{review.meta}</p>}
+                  {review.meta && <p className="text-xs text-fg-2 truncate">{review.meta}</p>}
                 </div>
               </div>
             </li>
@@ -143,9 +143,9 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       </ul>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-4 flex items-center gap-6">
-        <div className="relative flex-1 h-1 rounded-full bg-[#DFE6EE] overflow-hidden" aria-hidden="true">
+        <div className="relative flex-1 h-1 rounded-full bg-line overflow-hidden" aria-hidden="true">
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#F26B1D] to-[#FF8A3D] transition-[width] duration-200"
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-brand to-brand-hover transition-[width] duration-200"
             style={{ width: `${Math.max(12, progress * 100)}%` }}
           />
         </div>
@@ -155,7 +155,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
             onClick={() => step(-1)}
             disabled={atStart}
             aria-label="Previous reviews"
-            className="w-11 h-11 rounded-full border border-[#121418]/30 flex items-center justify-center text-[#121418] hover:bg-[#121418] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#121418] transition-colors"
+            className="w-11 h-11 rounded-full border border-fg/30 flex items-center justify-center text-fg hover:bg-solid hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-fg transition-colors"
           >
             <ArrowLeft className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -164,7 +164,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
             onClick={() => step(1)}
             disabled={atEnd}
             aria-label="Next reviews"
-            className="w-11 h-11 rounded-full border border-[#121418]/30 flex items-center justify-center text-[#121418] hover:bg-[#121418] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#121418] transition-colors"
+            className="w-11 h-11 rounded-full border border-fg/30 flex items-center justify-center text-fg hover:bg-solid hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-fg transition-colors"
           >
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>

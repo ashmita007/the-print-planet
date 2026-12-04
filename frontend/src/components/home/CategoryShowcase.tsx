@@ -44,10 +44,10 @@ export default async function CategoryShowcase() {
 
   return (
     <section aria-labelledby="families-heading" className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 sm:mt-16">
-      <h2 id="families-heading" className="text-3xl sm:text-4xl font-extrabold text-[#121418] tracking-tight">
+      <h2 id="families-heading" className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight">
         Shop by product family
       </h2>
-      <p className="mt-2 text-sm sm:text-base text-[#353C45] max-w-2xl">
+      <p className="mt-2 text-sm sm:text-base text-fg-2 max-w-2xl">
         Everything an ID card desk runs on, factory direct from Bengaluru.
       </p>
 
@@ -55,34 +55,34 @@ export default async function CategoryShowcase() {
         {families.map((family) => (
           <li
             key={family.slug}
-            className="m-card group relative flex flex-col bg-white border border-[#DFE6EE] rounded-lg overflow-hidden"
+            className="m-card group relative flex flex-col bg-card border border-line rounded-lg overflow-hidden"
           >
-            <div className="relative aspect-[4/3] bg-[#EDF1F6] overflow-hidden">
+            <div className="relative aspect-[4/3] bg-photo overflow-hidden">
               {family.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={family.image}
-                  alt=""
+                  alt={`${family.title} from The Print Planet, Bengaluru`}
                   loading="lazy"
-                  className="m-zoom-img absolute inset-0 w-full h-full object-contain p-5"
+                  className="m-zoom-img absolute inset-0 w-full h-full object-contain p-5 mix-blend-multiply"
                 />
               )}
             </div>
 
             <div className="flex flex-col flex-1 p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-lg font-bold text-[#121418]">{family.title}</h3>
-                <span className="text-xs font-semibold text-[#353C45] tabular-nums shrink-0">{family.count} products</span>
+                <h3 className="text-lg font-bold text-fg">{family.title}</h3>
+                <span className="text-xs font-semibold text-fg-2 tabular-nums shrink-0">{family.count} products</span>
               </div>
-              <p className="mt-2 text-sm text-[#353C45] leading-relaxed">{family.blurb}</p>
+              <p className="mt-2 text-sm text-fg-2 leading-relaxed">{family.blurb}</p>
 
               {family.products.length > 0 && (
-                <ul className="mt-4 border-t border-[#DFE6EE]">
+                <ul className="mt-4 border-t border-line">
                   {family.products.map((product) => (
-                    <li key={product.slug} className="border-b border-[#EDF1F6]">
+                    <li key={product.slug} className="border-b border-line">
                       <Link
                         href={`/products/${product.slug}`}
-                        className="relative z-10 flex items-center min-h-11 text-[13px] font-semibold text-[#121418] hover:text-[#F26B1D] transition-colors"
+                        className="relative z-10 flex items-center min-h-11 text-[13px] font-semibold text-fg hover:text-brand transition-colors"
                       >
                         <span className="line-clamp-1">{formatProductName(product.name)}</span>
                       </Link>
@@ -94,7 +94,7 @@ export default async function CategoryShowcase() {
               {/* This link stretches over the whole card; the product links sit above it. */}
               <Link
                 href={`/categories/${family.slug}`}
-                className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#121418] group-hover:text-[#F26B1D] transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#121418]/50 focus-visible:after:rounded-lg"
+                className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-bold text-fg group-hover:text-brand transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-fg/50 focus-visible:after:rounded-lg"
               >
                 Shop {family.title.toLowerCase()}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

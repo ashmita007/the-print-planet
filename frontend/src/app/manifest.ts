@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Official portal of The Print Planet, Bangalore (theprintplanet.co.in). B2B wholesale supplier of PVC ID card raw materials, and multicolour heat-transfer lanyards.",
     start_url: '/',
     display: 'standalone',
-    background_color: '#0E2238',
-    theme_color: '#0E2238',
+    background_color: '#0A0A09',
+    theme_color: '#0A0A09',
     categories: ['shopping', 'business', 'productivity', 'utilities'],
     icons: [
       {
