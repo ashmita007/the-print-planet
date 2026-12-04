@@ -27,7 +27,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.
 
 export const metadata: Metadata = {
   title: {
-    absolute: "PVC Cards Wholesale Supplier Bangalore | The Print Planet",
+    absolute: "The Print Planet Bangalore: PVC Cards and Lanyards Wholesale",
   },
   description:
     "Wholesale PVC cards, RFID cards, dragon sheets, satin lanyards and ID card holders from Bengaluru. GST invoice and pan-India dispatch.",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "PVC Cards Wholesale Supplier Bangalore | The Print Planet",
+    title: "The Print Planet Bangalore: PVC Cards and Lanyards Wholesale",
     description:
       "India's leading factory direct specialist in PVC cards, CR-80 blank cards and rigid ID card holders. Direct B2B wholesale rates from Sunkadakatte, Bangalore.",
     url: SITE_URL,

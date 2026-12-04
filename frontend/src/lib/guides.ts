@@ -17,6 +17,8 @@ export interface Guide {
   updated: string; // ISO date
   readMinutes: number;
   sections: GuideSection[];
+  /** Shown on the page and marked up as FAQPage; answers restate facts from the sections above. */
+  faqs?: { question: string; answer: string }[];
   related: { href: string; label: string }[];
   whatsappText: string;
 }
@@ -67,6 +69,28 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Peeling or bubbles usually mean the ink was not dry, the temperature was too low, or the cooling step was cut short. Cards that come out the wrong size almost always come from printer scaling. Warped cards point to uneven plates or cooling without pressure.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a dragon sheet?",
+        answer:
+          "Dragon sheet is the trade name in India for an A4 PVC sheet with a coating that accepts ink from an ordinary inkjet printer. You print on it, cover it with overlay film, fuse the layers and punch out PVC ID cards.",
+      },
+      {
+        question: "How many cards does one dragon sheet make?",
+        answer:
+          "One A4 sheet holds 10 CR-80 cards, 2 across and 5 down. Print the layout at 100% scale, never fit to page.",
+      },
+      {
+        question: "At what temperature are dragon sheets fused?",
+        answer:
+          "In an ID card fusing machine at about 135 to 155 °C under pressure, then cooled under pressure so the sheet stays flat.",
+      },
+      {
+        question: "Why do PVC cards peel or bubble after fusing?",
+        answer:
+          "Usually the ink was not fully dry, the temperature was too low, or the cooling step was cut short.",
       },
     ],
     related: [
@@ -282,6 +306,28 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "What is the standard office or company ID card size?",
+        answer:
+          "Office, corporate and employee ID cards use the CR-80 size: 85.60 × 53.98 mm (3.370 × 2.125 inches), 0.76 mm thick, with 3.18 mm rounded corners, the same as a bank card.",
+      },
+      {
+        question: "What is the ID card size in inches?",
+        answer:
+          "3.370 × 2.125 inches.",
+      },
+      {
+        question: "What pixel size should an ID card design be?",
+        answer:
+          "Design at 300 DPI: 1012 × 638 pixels, or 1050 × 675 pixels with a 2 mm bleed. Keep text and the photo at least 3 mm inside the edge.",
+      },
+      {
+        question: "What should an employee ID card include?",
+        answer:
+          "Company name and logo, a recent photo, full name, designation and department, and an employee ID number (ideally as a barcode or QR code). Blood group, an emergency number and a return address usually go on the back.",
+      },
+    ],
     related: [
       { href: "/categories/pvc-id-card-consumable", label: "PVC card sheets and overlays" },
       { href: "/categories/pvc-and-smart-cards", label: "RFID and Mifare cards" },
@@ -448,6 +494,28 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "What is the standard PVC card size?",
+        answer:
+          "The standard PVC card is CR-80 (ISO/IEC 7810 ID-1): 85.60 × 53.98 mm, 0.76 mm thick, with 3.18 mm rounded corners. It is the same size as a bank card, Aadhaar PVC card or driving licence.",
+      },
+      {
+        question: "What is the PVC card size in inches?",
+        answer:
+          "3.370 × 2.125 inches, with 1/8 inch rounded corners and a thickness of 30 mil.",
+      },
+      {
+        question: "What is the PVC card size in pixels?",
+        answer:
+          "At 300 DPI the card is 1012 × 638 pixels. With a 2 mm bleed for edge-to-edge printing it is 1050 × 675 pixels.",
+      },
+      {
+        question: "How many PVC cards fit on an A4 sheet?",
+        answer:
+          "10 cards, laid out 2 across and 5 down with 2 mm gutters. Print at 100% scale; the fit to printable area option shrinks the cards by 3 to 5%.",
+      },
+    ],
     related: [
       { href: "/categories/pvc-id-card-consumable", label: "PVC card core sheets and overlays" },
       { href: "/categories/lanyards", label: "Lanyards" },
@@ -504,6 +572,28 @@ export const GUIDES: Guide[] = [
           "Media Type: 'CD/DVD Premium Surface' or 'Epson Matte'.",
           "Card Surface Requirement: Only pre-cut PVC cards with a factory-applied inkjet receiver coating can be used. Thermal or plain blank plastic cards will not hold inkjet ink and will smudge immediately.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which Epson printers can print PVC ID cards?",
+        answer:
+          "Epson 6-colour EcoTank printers such as the L8050, L18050 and L805, either on pre-cut cards in a PVC card tray or on A4 dragon sheets that are then fused and punched.",
+      },
+      {
+        question: "What paper type should I select for dragon sheets on Epson?",
+        answer:
+          "Select Epson Ultra Glossy or Epson Premium Glossy with quality set to High or Best Photo. Plain Paper puts down too little ink and Matte causes bleeding.",
+      },
+      {
+        question: "How long should the ink dry before fusing?",
+        answer:
+          "10 to 15 minutes in a low-humidity room. Fusing while the ink is still wet causes micro-bubbles and cloudy patches.",
+      },
+      {
+        question: "Can I print on plain blank PVC cards with an inkjet printer?",
+        answer:
+          "No. Only pre-cut PVC cards with a factory-applied inkjet coating hold the ink; plain plastic cards smudge immediately.",
       },
     ],
     related: [

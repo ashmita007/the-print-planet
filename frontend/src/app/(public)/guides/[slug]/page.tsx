@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
 import PageHero from "@/components/storefront/PageHero";
@@ -65,6 +66,19 @@ export default async function GuidePage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: guide.h1, item: url },
         ],
       },
+      ...(guide.faqs?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: guide.faqs.map((q) => ({
+                "@type": "Question",
+                name: q.question,
+                acceptedAnswer: { "@type": "Answer", text: q.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
@@ -108,6 +122,15 @@ export default async function GuidePage({ params }: Props) {
               )}
             </section>
           ))}
+
+          {guide.faqs && guide.faqs.length > 0 && (
+            <section id="faq" className="mt-12">
+              <h2 className="text-2xl font-extrabold tracking-tight text-fg">Frequently asked questions</h2>
+              <div className="mt-4">
+                <FaqAccordion items={guide.faqs} />
+              </div>
+            </section>
+          )}
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-24 self-start">

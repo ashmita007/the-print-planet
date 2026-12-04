@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PVC Cards Wholesale Supplier Bangalore | The Print Planet",
+    default: "The Print Planet Bangalore: PVC Cards and Lanyards Wholesale",
     template: "%s | The Print Planet",
   },
   description:
@@ -137,7 +137,7 @@ const jsonLdOrg = {
       "@id": `${SITE_URL}/#organization`,
       name: "The Print Planet",
       legalName: "The Print Planet",
-      alternateName: ["Print Planet", "ThePrintPlanet", "Print Planet Bangalore", "The Print Planet Bengaluru"],
+      alternateName: ["Print Planet", "PrintPlanet", "ThePrintPlanet", "Print Planet Bangalore", "The Print Planet Bengaluru"],
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -228,6 +228,7 @@ const jsonLdOrg = {
       name: "The Print Planet",
       alternateName: [
         "Print Planet",
+        "PrintPlanet",
         "The Print Planet Bangalore",
         "The Print Planet Bengaluru",
         "The Print Planet Sunkadakatte",
