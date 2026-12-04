@@ -22,54 +22,76 @@ const SHOP_LINKS = [
 ];
 
 const COMPANY_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/corporate", label: "Bulk orders" },
+  { href: "/pricing", label: "Wholesale Tariff" },
+  { href: "/guides", label: "Buyer guides" },
+  { href: "/faq", label: "Technical FAQ & Guide" },
+];
+
+// Folded under "More links" so the column stays short; still in the HTML for crawlers.
+const MORE_LINKS = [
   { href: "/pvc-card-manufacturer-bangalore", label: "PVC Cards Bangalore" },
   { href: "/lanyard-manufacturer-bangalore", label: "Lanyards Bangalore" },
   { href: "/pvc-cards-wholesale-india", label: "PVC Cards Wholesale India" },
   ...LOCAL_PAGES.map((p) => ({ href: `/${p.slug}`, label: p.crumb })),
-  { href: "/pricing", label: "Wholesale Tariff" },
-  { href: "/corporate", label: "Bulk orders" },
-  { href: "/guides", label: "Buyer guides" },
-  { href: "/faq", label: "Technical FAQ & Guide" },
   { href: "/services", label: "Services" },
   { href: "/industries", label: "Industries" },
-  { href: "/pricing.md", label: "Pricing.md (Raw Tariff)" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
-function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+type FooterLink = { href: string; label: string };
+
+function FooterLinks({ title, links, more }: { title: string; links: FooterLink[]; more?: FooterLink[] }) {
   return (
     <div>
       <p className="text-xs font-bold text-white mb-3.5">{title}</p>
-      <ul className="space-y-2.5 text-sm text-slate-300">
-        {links.map((link) => {
-          const isFileOrExternal =
-            link.href.endsWith(".md") ||
-            link.href.endsWith(".txt") ||
-            link.href.startsWith("http");
-
-          return (
-            <li key={link.href}>
-              {isFileOrExternal ? (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="m-link hover:text-fg-3 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link href={link.href} className="m-link hover:text-fg-3 transition-colors">
-                  {link.label}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <LinkList links={links} />
+      {more && more.length > 0 && (
+        <details className="group mt-2.5">
+          <summary className="cursor-pointer list-none text-sm font-semibold text-brand hover:text-white transition-colors [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">More links</span>
+            <span className="hidden group-open:inline">Fewer links</span>
+          </summary>
+          <div className="mt-2.5">
+            <LinkList links={more} />
+          </div>
+        </details>
+      )}
     </div>
+  );
+}
+
+function LinkList({ links }: { links: FooterLink[] }) {
+  return (
+    <ul className="space-y-2.5 text-sm text-slate-300">
+      {links.map((link) => {
+        const isFileOrExternal =
+          link.href.endsWith(".md") ||
+          link.href.endsWith(".txt") ||
+          link.href.startsWith("http");
+
+        return (
+          <li key={link.href}>
+            {isFileOrExternal ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="m-link hover:text-fg-3 transition-colors"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link href={link.href} className="m-link hover:text-fg-3 transition-colors">
+                {link.label}
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -141,7 +163,7 @@ export default function Footer({ settings }: FooterProps) {
             <FooterLinks title="Shop" links={SHOP_LINKS} />
           </div>
           <div className="lg:col-span-2">
-            <FooterLinks title="Company" links={COMPANY_LINKS} />
+            <FooterLinks title="Company" links={COMPANY_LINKS} more={MORE_LINKS} />
           </div>
 
           <div className="col-span-2 lg:col-span-4 space-y-3 text-sm text-slate-300">
