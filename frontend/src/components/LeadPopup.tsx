@@ -3,18 +3,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, CheckCircle } from "lucide-react";
+import { Phone, CheckCircle, X } from "lucide-react";
 import { submitEnquiry } from "@/lib/api";
 import { trackLead } from "@/components/LeadTracker";
 import { indianMobileError, normalizeIndianMobile } from "@/lib/phone";
 
 /**
  * Quick callback form: after a visitor has spent DELAY_MS on a page it asks for
- * a name and mobile number. The owner wants it mandatory: it cannot be closed
- * and appears on every page until the visitor sends it once.
+ * a name and mobile number. Visitors can close it; it then stays away for the
+ * rest of that visit (session storage) and returns on a later visit until sent.
  */
 const DELAY_MS = 12_000;
 const DONE_KEY = "tpp_callback_done";
+const DISMISSED_KEY = "tpp_callback_dismissed";
 // Pages that already are a contact form, or where a popup would get in the way.
 const SKIP = [/^\/quote/, /^\/contact/, /^\/enquiry/, /^\/login/, /^\/register/, /^\/account/, /^\/cart/, /^\/checkout/, /^\/privacy-policy/, /^\/terms/];
 
@@ -35,11 +36,14 @@ export default function LeadPopup() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
+  // Only a press that starts on the backdrop closes it, so a text selection dragged outside does not.
+  const pressOnBackdrop = useRef(false);
 
   // A new timer on every page; it only opens if the visitor stays on that page.
   useEffect(() => {
     if (SKIP.some((re) => re.test(pathname))) return;
     if (storage("local")?.getItem(DONE_KEY)) return;
+    if (storage("session")?.getItem(DISMISSED_KEY)) return;
     const timer = window.setTimeout(() => {
       setError("");
       setOpen(true);
@@ -50,16 +54,26 @@ export default function LeadPopup() {
     };
   }, [pathname]);
 
-  // Focus the form and stop the page behind it from scrolling while it is open.
+  // Focus the form, close on Escape, and stop the page behind it from scrolling while it is open.
   useEffect(() => {
     if (!open) return;
     nameRef.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dismiss();
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  function dismiss() {
+    storage("session")?.setItem(DISMISSED_KEY, "1");
+    setOpen(false);
+  }
 
   if (!open) return null;
 
@@ -89,13 +103,29 @@ export default function LeadPopup() {
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4">
+    <div
+      className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4"
+      onMouseDown={(e) => {
+        pressOnBackdrop.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (pressOnBackdrop.current && e.target === e.currentTarget) dismiss();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="callback-title"
         className="relative w-full sm:max-w-sm bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl border border-line p-5 pb-6"
       >
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Close"
+          className="absolute top-1.5 right-1.5 p-3 rounded-lg text-fg-2 hover:text-fg hover:bg-raise focus-visible:ring-2 focus-visible:ring-brand transition-colors"
+        >
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
         {sent ? (
           <div className="text-center py-6 space-y-2" role="status">
             <CheckCircle className="w-10 h-10 mx-auto text-ok" />
@@ -105,7 +135,7 @@ export default function LeadPopup() {
         ) : (
           <form onSubmit={onSubmit} noValidate className="space-y-3">
             <div>
-              <h2 id="callback-title" className="text-lg font-extrabold text-fg leading-snug">
+              <h2 id="callback-title" className="pr-8 text-lg font-extrabold text-fg leading-snug">
                 Get wholesale prices on WhatsApp
               </h2>
               <p className="text-sm text-fg-2 mt-1">
