@@ -59,10 +59,10 @@ export default function CategoryMenu({
             ? `group flex flex-col items-center gap-1.5 w-[6.25rem] shrink-0 rounded-lg py-1.5 px-1 text-center text-[13px] font-semibold text-fg outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "bg-raise" : "hover:bg-raise"}`
             : `${LINK_UNDERLINE} group flex items-center gap-1.5 h-10 ${
                 open
-                  ? "bg-raise text-fg font-bold after:scale-x-0!"
+                  ? "bg-on-brand/10 text-on-brand font-bold after:scale-x-0!"
                   : active
-                    ? "text-fg font-bold after:scale-x-100"
-                    : "text-fg-2 hover:text-fg"
+                    ? "text-on-brand font-bold after:scale-x-100"
+                    : "text-on-brand/80 hover:text-on-brand"
               }`
         }
       >
@@ -75,10 +75,10 @@ export default function CategoryMenu({
           </>
         ) : (
           <>
-            <Layers className="w-4 h-4 text-fg-2" aria-hidden />
+            <Layers className="w-4 h-4" aria-hidden />
             <span>All Categories</span>
             <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180 text-fg" : "text-fg-3"}`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : "opacity-70"}`}
               aria-hidden
             />
           </>

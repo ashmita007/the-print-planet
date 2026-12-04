@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Layers } from "lucide-react";
+import { Layers, Phone } from "lucide-react";
 import { getApiUrl } from "@/lib/api";
 import { formatCategoryLabel, getProductImageUrl, sizedImage } from "@/lib/formatters";
 import type { Product } from "@/lib/types";
 import CategoryMenu from "./CategoryMenu";
 import { MENU_ITEM } from "./HeaderDropdown";
-import { type CategoryGroup } from "./shared";
+import { ANNOUNCEMENT, type CategoryGroup } from "./shared";
 import { useHoverIntent } from "./useDropdown";
 
 const TOP_COUNT = 8;
@@ -20,6 +20,20 @@ const THUMB_WIDTH = 160;
 const thumbCache = new Map<string, string>();
 
 const DESKTOP = "(min-width: 1024px)";
+
+// Short names for the slim text bar, keyed by the lower-case catalogue name. The full name stays in
+// the link title and in the dropdowns; a category missing here simply shows its full name.
+const SHORT_LABELS: Record<string, string> = {
+  "id card accessories": "ID Accessories",
+  "commercial printing solutions": "Printing",
+  "id card printers and consumables": "Card Printers",
+  "pvc and smart cards": "PVC & Smart Cards",
+  "lens cleaning solutions": "Lens Care",
+  "id card holders": "Card Holders",
+  "lanyards": "Lanyards",
+};
+
+const shortLabel = (label: string) => SHORT_LABELS[label.toLowerCase()] ?? label;
 
 function useCategoryThumbs(slugs: string[], enabled: boolean) {
   const [thumbs, setThumbs] = useState<Record<string, string>>(() => Object.fromEntries(thumbCache));
@@ -108,7 +122,7 @@ function CategoryNavItem({
         className={
           variant === "tile"
             ? `flex flex-col items-center gap-1.5 w-full rounded-lg py-1.5 px-1 text-[13px] font-semibold text-fg outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "bg-raise" : "hover:bg-raise"}`
-            : `flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "text-fg bg-raise" : "text-fg-2 hover:text-fg hover:bg-raise"}`
+            : `flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-on-brand ${open ? "text-on-brand bg-on-brand/10" : "text-on-brand/80 hover:text-on-brand hover:bg-on-brand/10"}`
         }
       >
         {variant === "tile" && (
@@ -120,7 +134,7 @@ function CategoryNavItem({
             )}
           </span>
         )}
-        <span className={variant === "tile" ? "line-clamp-3 text-center leading-tight" : "truncate max-w-[15rem]"}>{label}</span>
+        <span className={variant === "tile" ? "line-clamp-3 text-center leading-tight" : "truncate max-w-[15rem]"}>{variant === "tile" ? label : shortLabel(label)}</span>
       </Link>
 
       {hasSubs && open && (
@@ -177,7 +191,7 @@ function MoreCategories({ groups }: { groups: CategoryGroup[] }) {
           if (open && hover.clickFollowsHover()) return;
           setOpen(!open);
         }}
-        className={`flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-fg ${open ? "text-fg bg-raise" : "text-fg-2 hover:text-fg hover:bg-raise"}`}
+        className={`flex items-center h-11 px-2.5 text-sm font-semibold whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-on-brand ${open ? "text-on-brand bg-on-brand/10" : "text-on-brand/80 hover:text-on-brand hover:bg-on-brand/10"}`}
       >
         More
       </button>
@@ -205,18 +219,21 @@ function MoreCategories({ groups }: { groups: CategoryGroup[] }) {
 
 /**
  * Desktop category row. Home gets photo tiles (scrolls away); every other page gets a slim text bar
- * that stays under the sticky header. Both start with "All Categories", which opens the mega menu.
+ * on a yellow band that stays under the sticky header. Both start with "All Categories", which opens the mega menu.
  */
 export default function CategoryStrip({
   groups,
   total,
   onMenuOpen,
   tiles,
+  phone,
 }: {
   groups: CategoryGroup[];
   total: number;
   onMenuOpen: () => void;
   tiles: boolean;
+  /** Shown at the right end of the text bar, which replaced the old announcement strip. */
+  phone?: string;
 }) {
   const tops = groups.slice(0, TOP_COUNT);
   const thumbs = useCategoryThumbs(tops.map((g) => g.main.slug), tiles);
@@ -234,11 +251,20 @@ export default function CategoryStrip({
         ) : (
           <div className="flex items-center gap-1 h-11">
             <CategoryMenu groups={groups} total={total} onOpen={onMenuOpen} />
-            <span className="w-px h-5 bg-line mx-1.5" aria-hidden />
+            <span className="w-px h-5 bg-on-brand/20 mx-1.5" aria-hidden />
             {tops.map((g, i) => (
               <CategoryNavItem key={g.main.id} group={g} variant="text" alignRight={i >= 3} className={BAR_VISIBILITY[i] ?? "hidden"} />
             ))}
             <MoreCategories groups={tops} />
+            <div className="ml-auto hidden xl:flex items-center gap-4 pl-4 text-xs font-semibold text-on-brand/80 whitespace-nowrap">
+              <span className="hidden 2xl:inline">{ANNOUNCEMENT}</span>
+              {phone && (
+                <a href={`tel:${phone.replace(/\s+/g, "")}`} className="flex items-center gap-1.5 tabular-nums text-on-brand hover:underline underline-offset-4">
+                  <Phone className="w-3.5 h-3.5" aria-hidden />
+                  {phone}
+                </a>
+              )}
+            </div>
           </div>
         )}
       </div>

@@ -15,6 +15,7 @@ export default function MoreMenu({ phone }: { phone: string }) {
       ariaLabel="More: corporate, tariff, contact"
       icon={<MoreVertical className="w-5 h-5" aria-hidden />}
       label="More"
+      hideLabel
       chevron={false}
     >
       {(close) => (

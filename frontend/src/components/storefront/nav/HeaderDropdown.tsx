@@ -14,6 +14,7 @@ export default function HeaderDropdown({
   icon,
   align = "right",
   chevron = true,
+  hideLabel = false,
   children,
 }: {
   id: string;
@@ -22,6 +23,8 @@ export default function HeaderDropdown({
   icon: React.ReactNode;
   align?: "left" | "right";
   chevron?: boolean;
+  /** Icon-only button; the label is kept for screen readers. */
+  hideLabel?: boolean;
   /** Panel body; call `close` from link handlers. */
   children: (close: () => void) => React.ReactNode;
 }) {
@@ -52,7 +55,7 @@ export default function HeaderDropdown({
         className={`flex items-center gap-2 h-10 px-2.5 rounded-md text-sm font-semibold text-fg hover:bg-raise transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-fg ${open ? "bg-raise" : ""}`}
       >
         {icon}
-        <span className="whitespace-nowrap">{label}</span>
+        <span className={hideLabel ? "sr-only" : "whitespace-nowrap"}>{label}</span>
         {chevron && (
           <ChevronDown
             className={`w-3.5 h-3.5 text-fg-3 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}

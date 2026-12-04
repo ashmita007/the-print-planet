@@ -8,7 +8,6 @@ import { FileText, Menu, Phone, ShoppingCart } from "lucide-react";
 import type { Category, SiteSettings } from "@/lib/types";
 import { useCart } from "@/lib/cart";
 import { catalogueTotal } from "@/lib/catalogueTotal";
-import TopBar from "./TopBar";
 import CategoryStrip from "./CategoryStrip";
 import SearchBox from "./SearchBox";
 import AccountMenu from "./AccountMenu";
@@ -39,9 +38,10 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
 
   useEffect(() => setMounted(true), []);
 
-  // One flag flips past the first pixel; the shadow fades with a plain CSS transition.
+  // One flag drives the shadow and the shorter header; both ease with plain CSS transitions.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    // Hysteresis: the header shrinks by 8px, so one threshold could flip back and forth near the top.
+    const onScroll = () => setScrolled((was) => (was ? window.scrollY > 4 : window.scrollY > 24));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -65,15 +65,17 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
 
   return (
     <>
-      <TopBar phone={phone} />
-
       <header
         className={`w-full sticky top-0 z-40 bg-card border-b border-line transition-shadow duration-200 motion-reduce:transition-none ${
           scrolled ? "shadow-md" : "shadow-none"
         }`}
       >
         <div className={CONTAINER}>
-          <div className="flex flex-wrap items-center lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5 xl:gap-x-8 lg:h-16">
+          <div
+            className={`flex flex-wrap items-center lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5 xl:gap-x-8 lg:transition-[height] lg:duration-200 motion-reduce:transition-none ${
+              scrolled ? "lg:h-14" : "lg:h-16"
+            }`}
+          >
             <div className="flex items-center h-14 lg:h-auto -ml-2.5 lg:ml-0">
               <button
                 type="button"
@@ -90,7 +92,7 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
                   alt="The Print Planet — Premium Custom Printing & Merchandise"
                   width={240}
                   height={70}
-                  className="h-9 lg:h-10 w-auto object-contain"
+                  className={`h-9 w-auto object-contain transition-[height] duration-200 motion-reduce:transition-none ${scrolled ? "lg:h-8" : "lg:h-10"}`}
                   priority
                   unoptimized
                 />
@@ -147,8 +149,8 @@ export default function Navbar({ categories = [], settings, productTotal = 0 }: 
 
         {/* Slim text bar under the sticky row on every page except Home. */}
         {!home && (
-          <div className="hidden lg:block border-t border-line bg-raise">
-            <CategoryStrip groups={groups} total={total} onMenuOpen={refresh} tiles={false} />
+          <div className="hidden lg:block bg-brand text-on-brand">
+            <CategoryStrip groups={groups} total={total} onMenuOpen={refresh} tiles={false} phone={phone} />
           </div>
         )}
       </header>
