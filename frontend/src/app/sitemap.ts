@@ -2,6 +2,7 @@ import { isMaterialCode } from '@/lib/productCopy';
 import { MetadataRoute } from 'next';
 import { getCategories, getProducts } from '@/lib/api';
 import { GUIDES } from '@/lib/guides';
+import { LOCAL_PAGES } from '@/lib/localPages';
 
 // Built per request: the database is not reachable during the Docker build, so a
 // prerendered sitemap would contain only the static pages.
@@ -98,6 +99,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.95,
     },
+    ...LOCAL_PAGES.map((p) => ({
+      url: `${SITE_URL}/${p.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
     {
       url: `${SITE_URL}/privacy-policy`,
       changeFrequency: 'yearly',

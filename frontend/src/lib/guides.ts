@@ -128,6 +128,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: "/categories/pvc-id-card-consumable", label: "PVC sheets and overlay film" },
       { href: "/guides/how-lanyards-are-printed", label: "Guide: how lanyards are printed" },
+      { href: "/id-card-printer-supplier-bangalore", label: "ID card printers and ribbons in Bangalore" },
     ],
     whatsappText: "Hi The Print Planet, I want to start an ID card business. Please suggest a machine setup with prices.",
   },
@@ -226,6 +227,7 @@ export const GUIDES: Guide[] = [
       { href: "/categories/id-card-holder", label: "ID card holders and covers" },
       { href: "/categories/id-card-accessories", label: "Hooks, clips and badge accessories" },
       { href: "/categories/pvc-and-smart-cards", label: "RFID cards" },
+      { href: "/id-card-holder-supplier-bangalore", label: "ID card holder supplier in Bangalore" },
     ],
     whatsappText: "Hi The Print Planet, I need ID card holders / covers in bulk. Please share types and prices.",
   },
@@ -333,6 +335,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: "/categories/pvc-id-card-consumable", label: "PVC card dragon sheets and overlays" },
       { href: "/pvc-card-manufacturer-bangalore", label: "Bangalore PVC card manufacturing" },
+      { href: "/id-card-printer-supplier-bangalore", label: "ID card printers and ribbons in Bangalore" },
     ],
     whatsappText: "Hi The Print Planet, I need wholesale pricing for Inkjet Dragon Sheets and PVC materials.",
   },
@@ -382,6 +385,7 @@ export const GUIDES: Guide[] = [
       { href: "/categories/pvc-and-smart-cards", label: "Mifare 1K and 125kHz RFID cards" },
       { href: "/categories/pvc-id-card-consumable", label: "CR-80 PVC core sheets and overlays" },
       { href: "/pricing", label: "Wholesale RFID card price slabs" },
+      { href: "/rfid-card-supplier-bangalore", label: "RFID card supplier in Bangalore" },
     ],
     whatsappText: "Hi The Print Planet, I need a quotation for Mifare 1K / 125kHz proximity cards in bulk.",
   },

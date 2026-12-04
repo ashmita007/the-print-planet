@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Category, SiteSettings } from "@/lib/types";
+import { LOCAL_PAGES } from "@/lib/localPages";
 
 // Light-ink logo for the black footer (same file as the header uses).
 const CDN_LOGO_URL = process.env.NEXT_PUBLIC_LOGO_DARK_URL || "/logo-dark.webp";
@@ -24,6 +25,7 @@ const COMPANY_LINKS = [
   { href: "/pvc-card-manufacturer-bangalore", label: "PVC Cards Bangalore" },
   { href: "/lanyard-manufacturer-bangalore", label: "Lanyards Bangalore" },
   { href: "/pvc-cards-wholesale-india", label: "PVC Cards Wholesale India" },
+  ...LOCAL_PAGES.map((p) => ({ href: `/${p.slug}`, label: p.crumb })),
   { href: "/pricing", label: "Wholesale Tariff" },
   { href: "/corporate", label: "Bulk orders" },
   { href: "/guides", label: "Buyer guides" },
