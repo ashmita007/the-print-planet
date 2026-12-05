@@ -99,6 +99,23 @@ class SeedReferenceDataTests(TestCase):
             self.assertFalse(Category.objects.filter(slug__in=migration.EMPTIED_CATEGORY_SLUGS).exists())
             self.assertFalse(Product.objects.filter(slug__in=migration.REMOVED_PRODUCT_SLUGS).exists())
 
+    def test_seed_keeps_owner_category_name_and_order(self):
+        from django.core.management import call_command
+
+        from pathlib import Path
+        from unittest import mock
+
+        Category.objects.update_or_create(
+            slug='pvc-id-card-consumable', defaults={'name': 'PVC ID CARD CONSUMABLES', 'display_order': 600}
+        )
+        seed_json = Path(__file__).resolve().parents[4] / 'data' / 'reference-products.json'
+        with mock.patch(
+            'apps.catalog.management.commands.seed_reference_data.reference_json_path', return_value=seed_json
+        ):
+            call_command('seed_reference_data', '--categories-only', stdout=open(os.devnull, 'w'))
+        cat = Category.objects.get(slug='pvc-id-card-consumable')
+        self.assertEqual((cat.name, cat.display_order), ('PVC ID CARD CONSUMABLES', 600))
+
 
 class RemoveOldHoldersAndCardsMigrationTests(TestCase):
     def test_removes_old_models_and_keeps_sheet_items(self):

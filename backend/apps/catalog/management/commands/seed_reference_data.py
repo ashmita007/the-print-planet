@@ -7,6 +7,19 @@ from apps.catalog.models import Category, Product, ProductImage
 from apps.settings_app.models import SiteSettings, HomePageSection
 
 
+def reference_json_path():
+    """reference-products.json: next to the repo locally, under /app/data in the Docker image."""
+    here = Path(__file__).resolve()
+    for p in (
+        here.parents[4] / 'data' / 'reference-products.json',
+        here.parents[3] / 'data' / 'reference-products.json',
+        Path('/app/data/reference-products.json'),
+    ):
+        if p.exists():
+            return p
+    return None
+
+
 class Command(BaseCommand):
     help = 'Seeds database with verified reference products, categories, site settings, and homepage sections.'
 
@@ -19,17 +32,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.stdout.write(self.style.NOTICE("Starting database initialization (Safe Permanent Mode)..."))
 
-        # Find reference-products.json
-        candidate_paths = [
-            Path(__file__).resolve().parent.parent.parent.parent.parent / 'data' / 'reference-products.json',
-            Path(__file__).resolve().parent.parent.parent.parent / 'data' / 'reference-products.json',
-            Path('/app/data/reference-products.json'),
-        ]
-        json_path = None
-        for p in candidate_paths:
-            if p.exists():
-                json_path = p
-                break
+        json_path = reference_json_path()
 
         catalog_data = {}
         if json_path:
@@ -41,7 +44,8 @@ class Command(BaseCommand):
 
         category_map = {}
         for cat in categories_data:
-            cat_obj, created = Category.objects.update_or_create(
+            # Create only: this runs on every boot, and must never undo the owner's names or order.
+            cat_obj, created = Category.objects.get_or_create(
                 slug=cat['slug'],
                 defaults={
                     'name': cat['name'],
