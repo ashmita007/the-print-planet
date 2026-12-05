@@ -8,6 +8,7 @@ import PageHero from "@/components/storefront/PageHero";
 import MobileFilterSortBar from "@/components/product/MobileFilterSortBar";
 import Pagination from "@/components/Pagination";
 import { getCategories, getProducts } from "@/lib/api";
+import { compareCategories } from "@/lib/categoryOrder";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
@@ -62,7 +63,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     validCategories.filter((c) => !c.parent).length > 0
       ? validCategories.filter((c) => !c.parent)
       : validCategories
-  ).sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+  ).sort(compareCategories);
 
   const activeCategory = (categories || []).find((c) => c.slug === params.category);
   const totalPages = Math.ceil(productsData.count / 24);
@@ -155,7 +156,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 const isMainSelected = params.category === mainCat.slug;
                 const childSubs = validCategories
                   .filter((c) => c.parent === mainCat.id)
-                  .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+                  .sort(compareCategories);
                 const hasSelectedChild = childSubs.some((s) => s.slug === params.category);
 
                 return (

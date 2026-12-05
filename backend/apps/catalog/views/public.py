@@ -112,7 +112,8 @@ class ProductListView(generics.ListAPIView):
         # Ordering
         ordering = self.request.query_params.get('ordering', 'featured')
         if ordering in ['featured', '-is_featured']:
-            qs = qs.order_by('-is_featured', 'display_order', '-id')
+            # Category order first, so products list in the owner's category order everywhere.
+            qs = qs.order_by('category__display_order', '-is_featured', 'display_order', '-id')
         elif ordering in ['price', 'price-asc']:
             qs = qs.order_by('price', 'id')
         elif ordering in ['-price', 'price-desc']:

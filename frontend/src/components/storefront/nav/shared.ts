@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getApiUrl } from "@/lib/api";
 import type { Category, ClientProfile } from "@/lib/types";
+import { compareCategories } from "@/lib/categoryOrder";
 
 // Light-ink version of the logo for the black storefront header and footer.
 export const CDN_LOGO_URL = process.env.NEXT_PUBLIC_LOGO_DARK_URL || "/logo-dark.webp";
@@ -32,14 +33,12 @@ export interface CategoryGroup {
   subs: Category[];
 }
 
-const byCount = (a: Category, b: Category) => (b.products_count ?? 0) - (a.products_count ?? 0);
-
-/** Top-level categories with their children, busiest first; empty categories are left out. */
+/** Top-level categories with their children, in the owner's order; empty categories are left out. */
 export function groupCategories(list: Category[]): CategoryGroup[] {
   const valid = list.filter((c) => (c.products_count ?? 0) > 0);
   const tops = valid.filter((c) => !c.parent);
-  const mains = (tops.length > 0 ? tops : valid).slice().sort(byCount);
-  return mains.map((main) => ({ main, subs: valid.filter((c) => c.parent === main.id).sort(byCount) }));
+  const mains = (tops.length > 0 ? tops : valid).slice().sort(compareCategories);
+  return mains.map((main) => ({ main, subs: valid.filter((c) => c.parent === main.id).sort(compareCategories) }));
 }
 
 const REFETCH_MIN_MS = 5 * 60 * 1000;

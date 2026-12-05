@@ -198,3 +198,39 @@ class GroupIdCardAccessoriesMigrationTests(TestCase):
         self.assertIsNone(holders.parent_id)
         self.assertFalse(Category.objects.filter(slug='accessories').exists())
         self.assertEqual(Product.objects.get(pk=clip.pk).category_id, parent.pk)
+
+
+owner_order = import_module('apps.catalog.migrations.0013_owner_category_order_and_card_consumables')
+
+
+class OwnerCategoryOrderMigrationTests(TestCase):
+    def setUp(self):
+        Product.objects.all().delete()
+        Category.objects.all().delete()
+        self.cards = Category.objects.create(name='Cards', slug='pvc-and-smart-cards', display_order=9)
+        self.printers = Category.objects.create(name='Printers', slug='id-card-printers-and-consumables', display_order=1)
+        self.consumables = Category.objects.create(name='PVC ID CARD CONSUMABLE', slug='pvc-id-card-consumable', display_order=0)
+        self.sheets = Category.objects.create(name='Sheets', slug='pvc-sheets', parent=self.consumables)
+        self.ribbons = Product.objects.create(name='Ribbons', slug='card-printer-ribbons-and-consumables', sku='R1', category=self.printers)
+        self.printer = Product.objects.create(name='Printer', slug='direct-to-card-printers', sku='P1', category=self.printers)
+        # Already moved by the owner elsewhere: must stay where it is.
+        self.overlays = Product.objects.create(name='Overlays', slug='holographic-overlays', sku='H1', category=self.cards)
+
+    def test_orders_categories_and_moves_only_consumables(self):
+        owner_order.forwards(apps, None)
+        owner_order.forwards(apps, None)  # rerun changes nothing
+
+        order = list(Category.objects.filter(parent=None).order_by('display_order').values_list('slug', flat=True))
+        self.assertEqual(order, ['pvc-and-smart-cards', 'id-card-printers-and-consumables', 'pvc-id-card-consumable'])
+        self.sheets.refresh_from_db()
+        self.assertEqual(self.sheets.display_order, 601)  # right after its parent (600)
+        self.assertEqual(Category.objects.get(pk=self.consumables.pk).name, 'PVC ID CARD CONSUMABLES')
+        self.assertEqual(Product.objects.get(pk=self.ribbons.pk).category_id, self.consumables.pk)
+        self.assertEqual(Product.objects.get(pk=self.printer.pk).category_id, self.printers.pk)
+        self.assertEqual(Product.objects.get(pk=self.overlays.pk).category_id, self.cards.pk)
+
+    def test_skips_missing_categories_and_products(self):
+        self.consumables.delete()  # cascades to its subcategory
+        owner_order.forwards(apps, None)
+        self.assertEqual(Product.objects.get(pk=self.ribbons.pk).category_id, self.printers.pk)
+        self.assertEqual(Category.objects.get(pk=self.cards.pk).display_order, 100)

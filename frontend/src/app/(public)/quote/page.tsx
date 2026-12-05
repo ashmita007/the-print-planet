@@ -18,12 +18,18 @@ import { trackLead } from "@/components/LeadTracker";
 import { useCart } from "@/lib/cart";
 import { DESIGN_PROOF_KEY } from "@/components/home/makerUi";
 
-/** Turns the card maker's stored data URL back into a file the form can attach. */
+const PROOF_NAMES: Record<string, string> = {
+  "application/pdf": "id-card-design.pdf",
+  "image/png": "id-card-design.png",
+  "image/jpeg": "id-card-design.jpg",
+};
+
+/** Turns the card maker's stored data URL (a PDF, or an image from an older tab) back into a file the form can attach. */
 function proofFile(dataUrl: string | null): File | null {
-  const match = dataUrl?.match(/^data:(image\/(?:jpeg|png));base64,(.+)$/);
+  const match = dataUrl?.match(/^data:(application\/pdf|image\/(?:jpeg|png));base64,(.+)$/);
   if (!match) return null;
   const bytes = Uint8Array.from(atob(match[2]), (c) => c.charCodeAt(0));
-  return new File([bytes], match[1] === "image/png" ? "id-card-design.png" : "id-card-design.jpg", { type: match[1] });
+  return new File([bytes], PROOF_NAMES[match[1]], { type: match[1] });
 }
 
 function QuoteFormContent() {
@@ -55,7 +61,7 @@ function QuoteFormContent() {
     if (/^\d{1,6}$/.test(prefilledQty) && Number(prefilledQty) > 0) setQuantity(prefilledQty);
   }, [prefilledQty]);
 
-  // The ID card maker leaves its proof image in sessionStorage; attach it so the owner sees the design.
+  // The ID card maker leaves its proof PDF in sessionStorage; attach it so the owner can print the design.
   useEffect(() => {
     if (!fromDesigner) return;
     try {

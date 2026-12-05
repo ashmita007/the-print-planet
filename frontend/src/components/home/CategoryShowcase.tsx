@@ -4,30 +4,46 @@ import { ArrowRight } from "lucide-react";
 import { getProducts } from "@/lib/api";
 import { formatProductName, getProductImageUrl } from "@/lib/formatters";
 
+// The owner's seven product families, in the order they want them shown everywhere.
 const FAMILIES = [
-  {
-    slug: "pvc-id-card-consumable",
-    title: "PVC card sheets",
-    blurb: "Coated overlays and PVC core sheets for laminated ID cards that do not peel or fade.",
-  },
-  {
-    slug: "lanyards",
-    title: "Lanyards",
-    blurb: "Printed and plain lanyards for staff, schools and events.",
-  },
-  {
-    slug: "id-card-holder",
-    title: "ID card holders",
-    blurb: "Vertical, horizontal, single, dual and multi-card holders in rigid and soft PVC.",
-  },
   {
     slug: "pvc-and-smart-cards",
     title: "PVC and smart cards",
     blurb: "CR-80 PVC cards and RFID, NFC and proximity cards for ID, access and membership.",
   },
+  {
+    slug: "lens-packaging-products",
+    title: "Lens packaging",
+    blurb: "M-fold lens envelopes, plain, printed or with glassine, plus optical bags and pouches.",
+  },
+  {
+    slug: "lens-cleaning-solutions",
+    title: "Lens cleaning",
+    blurb: "Lens wipes, cleaning sprays, anti-fog solutions, microfiber cloths and cleaning kits.",
+  },
+  {
+    slug: "id-card-accessories",
+    title: "ID card accessories",
+    blurb: "Lanyards, ID card holders, clips, hooks, reels and straps for staff, schools and events.",
+  },
+  {
+    slug: "id-card-printers-and-consumables",
+    title: "ID card printers",
+    blurb: "Direct-to-card and retransfer card printers, encoders, software and support.",
+  },
+  {
+    slug: "pvc-id-card-consumable",
+    title: "PVC ID card consumables",
+    blurb: "Overlays, PVC core sheets, printer ribbons, blank cards, cleaning kits and pouches.",
+  },
+  {
+    slug: "commercial-printing-solutions",
+    title: "Commercial printing",
+    blurb: "Offset and digital printing with lamination, foiling, die-cutting and binding.",
+  },
 ];
 
-/** Four product families as a static grid: real photo, count, three products and a shop link. */
+/** The product families as a static grid: real photo, count, three products and a shop link. */
 export default async function CategoryShowcase() {
   const families = await Promise.all(
     FAMILIES.map(async (family) => {

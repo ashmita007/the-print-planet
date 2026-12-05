@@ -3,10 +3,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ImagePlus, Loader2, RotateCw, User, X } from "lucide-react";
+import { ArrowRight, Download, ImagePlus, Loader2, RotateCw, User, X } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { DESIGN_PROOF_KEY, MAKER_CHIP_BASE, MAKER_INPUT, makerChip } from "@/components/home/makerUi";
 import { renderProof } from "@/components/home/idCardProof";
+import { jpegToPdf } from "@/lib/jpegPdf";
 
 const LANYARDS = [
   { id: "yellow", label: "Yellow", strap: "#FFD31A", ink: "#0A0A09" },
@@ -211,6 +212,7 @@ export default function IdCardMaker() {
   const [opts, setOpts] = useState<Options>(DEFAULT_OPTIONS);
   const [tab, setTab] = useState<TabId>("card");
   const [sending, setSending] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const router = useRouter();
   const photo = useLocalImage();
   const logo = useLocalImage();
@@ -271,7 +273,48 @@ export default function IdCardMaker() {
     });
   }
 
-  /** Draws the proof sheet, hands it to the quote form through sessionStorage, then opens the form. */
+  /** The proof sheet as a one-page PDF, ready to print. */
+  async function proofPdf(): Promise<Blob> {
+    const jpeg = await renderProof({
+      name: shownName,
+      role: shownRole,
+      org: shownOrg,
+      blood,
+      orientation,
+      templateId,
+      strap: lanyard.strap,
+      strapInk: lanyard.ink,
+      photoUrl: photo.url,
+      logoUrl: logo.url,
+      cardNo,
+      cells,
+      backLine: cardType.back,
+      printBack: opts.sides === "both",
+      cardsOrdered: wants("cards"),
+      strapText: wants("lanyards") ? (printedStrap ? shownOrg : "") : null,
+      specs,
+    });
+    return new Blob([jpegToPdf(new Uint8Array(await jpeg.arrayBuffer()))], { type: "application/pdf" });
+  }
+
+  async function downloadPdf() {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      const url = URL.createObjectURL(await proofPdf());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "id-card-design.pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch {
+      // No canvas available: the quote button still sends the written-out design.
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  /** Draws the proof sheet as a PDF, hands it to the quote form through sessionStorage, then opens the form. */
   async function getPrinted(e: React.MouseEvent<HTMLAnchorElement>) {
     // New-tab and other modified clicks follow the plain link (written-out design, no image).
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -280,25 +323,7 @@ export default function IdCardMaker() {
     setSending(true);
     let href = quoteHref;
     try {
-      const blob = await renderProof({
-        name: shownName,
-        role: shownRole,
-        org: shownOrg,
-        blood,
-        orientation,
-        templateId,
-        strap: lanyard.strap,
-        strapInk: lanyard.ink,
-        photoUrl: photo.url,
-        logoUrl: logo.url,
-        cardNo,
-        cells,
-        backLine: cardType.back,
-        printBack: opts.sides === "both",
-        cardsOrdered: wants("cards"),
-        strapText: wants("lanyards") ? (printedStrap ? shownOrg : "") : null,
-        specs,
-      });
+      const blob = await proofPdf();
       const dataUrl = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result));
@@ -760,13 +785,16 @@ export default function IdCardMaker() {
               {sending ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : null}
               Get this printed <ArrowRight className="w-4 h-4" aria-hidden />
             </a>
+            <button type="button" onClick={downloadPdf} aria-busy={downloading} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-md border border-line-2 text-fg hover:border-fg text-sm font-semibold active:scale-[0.97]">
+              {downloading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : <Download className="w-4 h-4" aria-hidden />} Download PDF
+            </button>
             {opts.sides === "both" && (
               <button type="button" onClick={() => setFlipped((f) => !f)} className="inline-flex items-center gap-2 min-h-12 px-5 rounded-md border border-line-2 text-fg hover:border-fg text-sm font-semibold active:scale-[0.97]">
                 <RotateCw className="w-4 h-4" aria-hidden /> {flipped ? "Show front" : "Flip card"}
               </button>
             )}
           </div>
-          <p className="mt-3 text-xs text-fg-3">Your design goes to the quote form as an image, so we see exactly what you made.</p>
+          <p className="mt-3 text-xs text-fg-3">Your design goes to the quote form as a PDF, so we print exactly what you made.</p>
         </div>
 
         <div

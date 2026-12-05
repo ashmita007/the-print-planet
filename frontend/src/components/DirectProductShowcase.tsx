@@ -19,6 +19,7 @@ import { getProducts } from "@/lib/api";
 import ProductCard from "@/components/product/ProductCard";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import SortModal, { SortOptionValue } from "@/components/product/SortModal";
+import { compareCategories } from "@/lib/categoryOrder";
 
 interface DirectProductShowcaseProps {
   products?: Product[];
@@ -46,7 +47,7 @@ export default function DirectProductShowcase({
     validCategories.filter((c) => !c.parent).length > 0
       ? validCategories.filter((c) => !c.parent)
       : validCategories
-  ).sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+  ).sort(compareCategories);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   // The main category whose pill is active: the selected one, or the parent of a selected subcategory.
   const selectedEntry = validCategories.find((c) => c.slug === selectedCategory);
@@ -56,7 +57,7 @@ export default function DirectProductShowcase({
   const activeSubs = activeMain
     ? validCategories
         .filter((c) => c.parent === activeMain.id)
-        .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0))
+        .sort(compareCategories)
     : [];
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearch, setDebouncedSearch] = useState<string>("");

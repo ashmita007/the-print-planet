@@ -36,6 +36,13 @@ class PublicProductTests(TestCase):
         self.assertEqual(self._names(self.api.get('/api/v1/products/', {'color': 'zzblue'})), ['Zz Satin Lanyard'])
         self.assertEqual(self._names(self.api.get('/api/v1/products/', {'featured': 'true', 'search': 'zz'})), ['Zz Blank Card'])
 
+    def test_default_order_follows_category_display_order(self):
+        # Lanyards come first by category order even though the card is featured.
+        Category.objects.filter(pk=self.lanyards.pk).update(display_order=1)
+        Category.objects.filter(pk=self.cards.pk).update(display_order=2)
+        res = self.api.get('/api/v1/products/', {'search': 'zz'})
+        self.assertEqual([p['name'] for p in res.data['results']], ['Zz Satin Lanyard', 'Zz Blank Card'])
+
     def test_search_without_match_is_empty(self):
         res = self.api.get('/api/v1/products/', {'search': 'nothing-like-this'})
         self.assertEqual(res.status_code, 200)

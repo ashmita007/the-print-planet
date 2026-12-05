@@ -12,6 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import { Category } from "@/lib/types";
+import { compareCategories } from "@/lib/categoryOrder";
 
 interface ProductsFilterModalProps {
   isOpen: boolean;
@@ -45,7 +46,7 @@ export default function ProductsFilterModal({
     validCategories.filter((c) => !c.parent).length > 0
       ? validCategories.filter((c) => !c.parent)
       : validCategories
-  ).sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+  ).sort(compareCategories);
 
   useEffect(() => {
     setMounted(true);
@@ -162,7 +163,7 @@ export default function ProductsFilterModal({
               {mainCategories.map((mainCat) => {
                 const childSubs = validCategories
                   .filter((c) => c.parent === mainCat.id)
-                  .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+                  .sort(compareCategories);
                 if (childSubs.length === 0) {
                   return (
                     <option key={mainCat.id} value={mainCat.slug}>

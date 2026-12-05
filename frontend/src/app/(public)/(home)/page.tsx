@@ -18,10 +18,10 @@ import MotionScope from "@/components/animations/MotionScope";
 const PRODUCT_WORDS = ["PVC cards", "Satin lanyards", "ID card holders", "RFID cards", "Badge reels"];
 import {
   getCategories,
-  getFeaturedProducts,
   getProducts,
   getSiteSettings,
 } from "@/lib/api";
+import { pickHeroProducts } from "@/lib/heroPicks";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
@@ -104,51 +104,23 @@ const FAQS: FaqItem[] = [
 ];
 
 export default async function HomePage() {
-  const [categories, productsData, featuredProducts, settings] = await Promise.all([
+  const [categories, productsData, heroPool, settings] = await Promise.all([
     getCategories(),
     getProducts({ page: 1, page_size: 24, ordering: "featured" }),
-    getFeaturedProducts(),
+    getProducts({ page: 1, page_size: 200 }),
     getSiteSettings(),
   ]);
 
   const productsList = productsData?.results || [];
-  // Curate a diverse selection of flagship products across all distinct categories
-  const diverseFlagships: typeof productsList = [];
-  const seenCatIds = new Set<number>();
-
-  // 1. First add any featured products
-  for (const p of featuredProducts || []) {
-    if (p.category && !seenCatIds.has(p.category.id)) {
-      seenCatIds.add(p.category.id);
-      diverseFlagships.push(p);
-    }
-  }
-
-  // 2. Pick top products across all remaining categories to guarantee full category diversity
-  for (const p of productsList) {
-    if (p.category && !seenCatIds.has(p.category.id)) {
-      seenCatIds.add(p.category.id);
-      diverseFlagships.push(p);
-    }
-  }
-
-  // 3. Fill up to 24 diverse products from productsList
-  for (const p of productsList) {
-    if (diverseFlagships.length >= 24) break;
-    if (!diverseFlagships.some((d) => d.id === p.id)) {
-      diverseFlagships.push(p);
-    }
-  }
-
-  const safeFeatured = diverseFlagships.length > 0 ? diverseFlagships : productsList.slice(0, 18);
+  // A fresh random mix across all categories each time the page regenerates (every 2 minutes).
+  const heroProducts = pickHeroProducts(heroPool?.results || productsList, 14);
 
   return (
     <MotionScope>
       <div className="pb-16">
         {/* 1. Hero Section */}
         <ProductHeroShowcase
-          flagshipProducts={safeFeatured}
-          allProducts={productsList}
+          flagshipProducts={heroProducts}
           totalProductsCount={productsData?.count || productsList.length}
           settings={settings}
         />

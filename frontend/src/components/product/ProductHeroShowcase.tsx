@@ -15,17 +15,9 @@ import { heroCopy, heroHeadlineClass } from "@/lib/hero";
 interface ProductHeroShowcaseProps {
   flagshipProducts: Product[];
   totalProductsCount: number;
-  allProducts?: Product[];
   settings?: SiteSettings;
 }
 
-const HERO_CATEGORIES = [
-  { id: "all", label: "Flagships" },
-  { id: "lanyards", label: "Lanyards", keywords: ["lanyard", "satin", "roll", "ribbon"] },
-  { id: "holders", label: "Card holders", keywords: ["holder", "pvc", "acrylic", "clear"] },
-  { id: "rfid", label: "RFID cards", keywords: ["rfid", "smart", "inlay", "prelam", "mifare"] },
-  { id: "hooks", label: "Hooks & clips", keywords: ["hook", "clip", "fitting", "clamp"] },
-];
 
 
 const DEFAULT_FLAGSHIP: Product = {
@@ -75,13 +67,9 @@ const DEFAULT_FLAGSHIP: Product = {
 export default function ProductHeroShowcase({
   flagshipProducts,
   totalProductsCount,
-  allProducts = [],
   settings,
 }: ProductHeroShowcaseProps) {
   const { addItem } = useCart();
-  const pool = allProducts.length > 0 ? allProducts : flagshipProducts;
-
-  const [selectedHeroCategory, setSelectedHeroCategory] = useState<string>("all");
   const [activeIndex, setActiveIndex] = useState(0);
   const [heroAdded, setHeroAdded] = useState(false);
 
@@ -101,26 +89,8 @@ export default function ProductHeroShowcase({
   // All hero text comes from Owner Settings, with short defaults if a field is empty.
   const copy = heroCopy(settings);
 
-  // Filter pool by active hero category
-  const activeProducts = useMemo(() => {
-    if (selectedHeroCategory === "all") {
-      return flagshipProducts.slice(0, 14);
-    }
-
-    const catDef = HERO_CATEGORIES.find((c) => c.id === selectedHeroCategory);
-    if (!catDef || !catDef.keywords) return flagshipProducts.slice(0, 14);
-
-    const matches = pool.filter((p) => {
-      const text = `${p.name} ${p.category?.name || ""} ${p.category?.slug || ""}`.toLowerCase();
-      return catDef.keywords.some((k) => text.includes(k));
-    });
-
-    return matches.length > 0 ? matches.slice(0, 14) : flagshipProducts.slice(0, 14);
-  }, [selectedHeroCategory, flagshipProducts, pool]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [selectedHeroCategory]);
+  // The page hands over a random mix across all categories.
+  const activeProducts = useMemo(() => flagshipProducts.slice(0, 14), [flagshipProducts]);
 
   const activeProduct = activeProducts[activeIndex] || activeProducts[0] || DEFAULT_FLAGSHIP;
 
@@ -222,7 +192,7 @@ export default function ProductHeroShowcase({
       };
     },
     // revertOnUpdate kills the previous timer when paused, hovered or moved to another slide.
-    { dependencies: [running, activeIndex, slideCount, selectedHeroCategory], scope: heroRef, revertOnUpdate: true }
+    { dependencies: [running, activeIndex, slideCount], scope: heroRef, revertOnUpdate: true }
   );
 
   // Keep the active thumbnail visible by scrolling the strip only, never the page.
@@ -296,24 +266,6 @@ export default function ProductHeroShowcase({
 
           {activeProduct && (
             <div data-enter-media className="lg:col-span-6 w-full min-w-0">
-              <div className="flex gap-5 overflow-x-auto scrollbar-none border-b border-white/15 mb-6">
-                {HERO_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-pressed={selectedHeroCategory === cat.id}
-                    onClick={() => setSelectedHeroCategory(cat.id)}
-                    className={`pb-2.5 -mb-px text-[13px] font-semibold whitespace-nowrap border-b-2 transition-colors ${
-                      selectedHeroCategory === cat.id
-                        ? "text-fg border-brand"
-                        : "text-fg-3 hover:text-white border-transparent"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-
               <div
                 data-hero-sheet
                 className="relative mx-3"

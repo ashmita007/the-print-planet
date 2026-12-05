@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/storefront/PageHero";
 import { getCategories } from "@/lib/api";
 import { formatCategoryName } from "@/lib/formatters";
+import { compareCategories } from "@/lib/categoryOrder";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
@@ -35,7 +36,7 @@ export default async function CategoriesIndexPage() {
     validCategories.filter((c) => !c.parent).length > 0
       ? validCategories.filter((c) => !c.parent)
       : validCategories
-  ).sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+  ).sort(compareCategories);
 
   const categoriesJsonLd = {
     "@context": "https://schema.org",
@@ -90,7 +91,7 @@ export default async function CategoriesIndexPage() {
           {mainCategories.map((cat) => {
             const subcategories = validCategories
               .filter((sub) => sub.parent === cat.id)
-              .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+              .sort(compareCategories);
             return (
               <li key={cat.id} className="bg-card p-5 sm:p-6">
                 <Link href={`/categories/${cat.slug}`} className="group flex items-center justify-between gap-4">

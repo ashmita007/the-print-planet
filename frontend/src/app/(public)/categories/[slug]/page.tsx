@@ -13,6 +13,7 @@ import { GUIDES } from "@/lib/guides";
 import { getProducts, getCategories } from "@/lib/api";
 import { loadCategory } from "@/lib/api/cachedReads";
 import { fixCategorySpelling, formatCategoryHeading, formatCategoryName, formatProductName } from "@/lib/formatters";
+import { compareCategories } from "@/lib/categoryOrder";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -195,16 +196,16 @@ export default async function CategoryDetailPage({ params, searchParams }: Categ
   const validCategories = allCategories.filter((c) => (c.products_count ?? 0) > 0);
   const childSubcategories = validCategories
     .filter((c) => c.parent === category.id)
-    .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+    .sort(compareCategories);
   const mainCategories = (
     validCategories.filter((c) => !c.parent).length > 0
       ? validCategories.filter((c) => !c.parent)
       : validCategories
-  ).sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+  ).sort(compareCategories);
   const siblingSubcategories = parentCategory
     ? validCategories
         .filter((c) => c.parent === parentCategory.id)
-        .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0))
+        .sort(compareCategories)
     : [];
 
   return (

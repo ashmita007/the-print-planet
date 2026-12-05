@@ -6,6 +6,7 @@ import ProductCard from "@/components/product/ProductCard";
 import PageHero from "@/components/storefront/PageHero";
 import MobileFilterSortBar from "@/components/product/MobileFilterSortBar";
 import { globalSearch, getCategories } from "@/lib/api";
+import { compareCategories } from "@/lib/categoryOrder";
 
 interface SearchPageProps {
   searchParams: Promise<{
@@ -27,7 +28,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   const matchingCategories = results.categories
     .filter((c) => (c.products_count ?? 0) > 0)
-    .sort((a, b) => (b.products_count ?? 0) - (a.products_count ?? 0));
+    .sort(compareCategories);
 
   return (
     <div>
