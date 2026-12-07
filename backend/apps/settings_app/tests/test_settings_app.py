@@ -36,3 +36,27 @@ class SettingsApiTests(TestCase):
         self.assertIn('metrics', response.data)
         self.assertIn('total_products', response.data['metrics'])
         self.assertIn('total_categories', response.data['metrics'])
+
+
+class PublishCommercePoliciesMigrationTests(TestCase):
+    def setUp(self):
+        from importlib import import_module
+        from django.apps import apps as django_apps
+        self.migration = import_module('apps.settings_app.migrations.0007_publish_commerce_policies')
+        self.apps = django_apps
+
+    def test_fills_blank_policies_and_keeps_owner_text(self):
+        settings = SiteSettings.objects.first() or SiteSettings.objects.create()
+        SiteSettings.objects.filter(pk=settings.pk).update(
+            shipping_policy_text='', return_policy_text='Owner returns text', refund_policy_text='  ',
+        )
+        self.migration.forwards(self.apps, None)
+        settings.refresh_from_db()
+        self.assertIn('flat ₹100', settings.shipping_policy_text)
+        self.assertEqual(settings.return_policy_text, 'Owner returns text')
+        self.assertIn('do not offer refunds', settings.refund_policy_text)
+
+    def test_no_settings_row_is_a_no_op(self):
+        SiteSettings.objects.all().delete()
+        self.migration.forwards(self.apps, None)
+        self.assertFalse(SiteSettings.objects.exists())
