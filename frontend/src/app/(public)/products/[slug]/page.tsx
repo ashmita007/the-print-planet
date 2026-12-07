@@ -2,6 +2,8 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/storefront/Breadcrumbs";
+import Link from "next/link";
+import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/product/ProductCard";
 import ProductDetailClient from "@/components/product/ProductDetailClient";
 import { formatCategoryHeading, formatCategoryName, formatProductName } from "@/lib/formatters";
@@ -196,6 +198,30 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </section>
       )}
+
+      {(() => {
+        const guides = GUIDES.filter((g) => g.related.some((r) => r.href === `/products/${product.slug}`));
+        if (!guides.length) return null;
+        return (
+          <section aria-labelledby="product-guides" className="pt-8 sm:pt-10 border-t border-line space-y-3">
+            <h2 id="product-guides" className="text-base sm:text-xl font-bold text-fg">
+              Buyer guide
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/guides/${g.slug}`}
+                    className="block h-full bg-card border border-line rounded-xl p-4 text-sm font-semibold text-fg hover:border-fg"
+                  >
+                    {g.h1}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
 
       {/* Related Products Section */}
       {product.related_products && product.related_products.length > 0 && (

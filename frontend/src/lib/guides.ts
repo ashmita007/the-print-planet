@@ -602,6 +602,79 @@ export const GUIDES: Guide[] = [
     ],
     whatsappText: "Hi The Print Planet, I need wholesale pricing for inkjet dragon sheets and ID card printing consumables.",
   },
+  {
+    slug: "m-fold-lens-envelopes-guide",
+    title: "M-Fold Lens Envelopes: Plain, Glassine or Printed?",
+    description:
+      "A buyer guide for opticians and lens labs: what M-fold lens envelopes are, plain vs glassine vs printed, and how to order them in bulk from Bengaluru.",
+    h1: "M-fold lens envelopes: which type does your optical store need?",
+    lead: "Every pair of spectacle lenses travels from the lab to the fitting table to the counter. An M-fold lens envelope keeps it flat, clean and labelled on the way. Here is how the three types differ and how to choose.",
+    updated: "2026-12-08",
+    readMinutes: 4,
+    sections: [
+      {
+        heading: "What is an M-fold lens envelope?",
+        paragraphs: [
+          "An M-fold lens envelope is a folded paper sleeve made to hold a pair of spectacle lenses. The lenses sit flat inside, one job stays apart from the next, and the outside gives you a clean surface to write the patient name, lens power and order number.",
+          "Optical labs use them to store and dispatch finished lenses, and optical stores use them to hand lenses over at the counter.",
+        ],
+      },
+      {
+        heading: "Plain, glassine or printed: the three types",
+        paragraphs: ["All three protect the lens the same basic way. The difference is the lining and the branding."],
+        bullets: [
+          "Plain M-fold envelopes: plain white paper, easy to write on, the economical choice for daily high-volume use in labs and stores.",
+          "M-fold envelopes with glassine: lined with glassine, a smooth, translucent paper, for extra protection of coated lenses against scuffs and dust.",
+          "Customized (printed) M-fold envelopes: printed with your shop or lab name, logo, address and phone number, so every pair of lenses goes out branded.",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          "Labs that move hundreds of jobs a day usually pick plain envelopes for internal storage and dispatch. Stores that sell anti-reflective, blue-cut or other coated lenses often add glassine envelopes for those jobs. Chains, labs and distributors that want customers to remember them choose printed envelopes for counter handover.",
+          "Many optical businesses keep two types in stock: plain for the lab and printed for customers.",
+        ],
+      },
+      {
+        heading: "What we can print on a customized envelope",
+        paragraphs: ["Send your logo and we share a free digital proof before printing."],
+        bullets: [
+          "Shop or lab name and logo",
+          "Address, phone, WhatsApp number and website",
+          "Writable space for patient name, lens power and order number",
+          "Your brand colours",
+        ],
+      },
+      {
+        heading: "How to order in bulk",
+        paragraphs: [
+          "Message us on WhatsApp at +91 97418 08034 with the type and quantity you need, plus your logo for printed envelopes. We reply with a quote, every order is billed on a GST invoice, and we ship from Bengaluru to anywhere in India.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between plain and glassine M-fold lens envelopes?",
+        answer: "Plain envelopes are white paper for everyday storage and dispatch. Glassine envelopes are lined with smooth, translucent glassine paper for extra protection of coated lenses.",
+      },
+      {
+        question: "Can you print my optical shop name on lens envelopes?",
+        answer: "Yes. Customized M-fold envelopes carry your shop name, logo, address and phone number, with a free digital proof before printing.",
+      },
+      {
+        question: "Do you deliver lens envelopes outside Bengaluru?",
+        answer: "Yes. Orders ship from Bengaluru to anywhere in India and are billed on a GST invoice.",
+      },
+    ],
+    related: [
+      { href: "/products/lens-envelopes-m-fold-plain", label: "Lens Envelopes (M Fold) - Plain" },
+      { href: "/products/lens-envelopes-m-fold-with-glassine", label: "Lens Envelopes (M Fold) with Glassine" },
+      { href: "/products/lens-envelopes-m-fold-customized", label: "Lens Envelopes (M Fold) - Customized" },
+      { href: "/categories/lens-packaging-products", label: "All lens packaging products" },
+      { href: "/optical-lens-packaging-supplier-bangalore", label: "Optical lens packaging supplier in Bangalore" },
+    ],
+    whatsappText: "Hi The Print Planet, I need a quote for M-fold lens envelopes. Type and quantity:",
+  },
 ];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

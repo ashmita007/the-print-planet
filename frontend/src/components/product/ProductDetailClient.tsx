@@ -52,6 +52,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const [copiedSku, setCopiedSku] = useState(false);
 
   // Customization & Ordering options
+  // No stored MOQ means the owner has not set one: order from 1, but never advertise "1 unit MOQ".
+  const hasMoq = Boolean(product.minimum_order_quantity);
   const moq = product.minimum_order_quantity || 1;
   const [quantity, setQuantity] = useState<number>(moq);
   const [selectedMaterial, setSelectedMaterial] = useState<string>(product.material || "");
@@ -299,13 +301,22 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   Minimum Order
                 </span>
                 <span className="text-sm sm:text-base font-bold text-fg block">
-                  {unitCount(moq)} MOQ
+                  {hasMoq ? `${unitCount(moq)} MOQ` : "Ask for MOQ"}
                 </span>
                 <span className="text-[10px] text-ok font-semibold block">
                   Volume discounts apply
                 </span>
               </div>
             </div>
+            <a
+              href={`https://wa.me/919741808034?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 h-11 w-full bg-ok-strong hover:bg-ok-hover text-white rounded-md font-bold text-sm transition motion-reduce:transition-none flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Get today&apos;s price on WhatsApp</span>
+            </a>
           </div>
 
           {/* Customization Options Box */}
@@ -398,7 +409,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             <div className="pt-2 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold text-fg-2 block">Order Quantity</span>
-                <span className="text-[10px] text-fg-3 block">MOQ: {unitCount(moq)}</span>
+                {hasMoq && <span className="text-[10px] text-fg-3 block">MOQ: {unitCount(moq)}</span>}
               </div>
 
               <QuantityStepper
