@@ -317,3 +317,22 @@ class MFoldCopyMigrationTests(TestCase):
         self.custom.refresh_from_db()
         self.assertIn('Key features', self.plain.description)
         self.assertEqual(self.custom.description, 'Owner wrote this.')
+
+
+market_prices = import_module('apps.catalog.migrations.0017_market_starting_prices')
+
+
+class MarketPricesMigrationTests(TestCase):
+    def test_fills_missing_prices_only(self):
+        cat, _ = Category.objects.get_or_create(slug='accessories', defaults={'name': 'Accessories'})
+        Product.objects.filter(slug__in=['badge-clips', 'metal-hooks']).delete()
+        clips = Product.objects.create(name='Badge Clips', slug='badge-clips', sku='SKU-BC', category=cat)
+        hooks = Product.objects.create(name='Metal Hooks', slug='metal-hooks', sku='SKU-MH', category=cat, price=9)
+
+        market_prices.forwards(apps, None)
+
+        clips.refresh_from_db()
+        hooks.refresh_from_db()
+        self.assertEqual(clips.price, 2)
+        self.assertEqual(clips.price_display, 'From ₹2 / piece + GST')
+        self.assertEqual(hooks.price, 9)
