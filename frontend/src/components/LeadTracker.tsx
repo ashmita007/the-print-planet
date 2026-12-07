@@ -9,10 +9,11 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    posthog?: { capture: (event: string, properties?: Record<string, unknown>) => void };
   }
 }
 
-/** Sends one lead event to GA4 (`generate_lead`), Clarity and the Meta Pixel (`Lead` for forms, `Contact` otherwise). Safe when none is loaded. */
+/** Sends one lead event to GA4 (`generate_lead`), Clarity, the Meta Pixel (`Lead` for forms, `Contact` otherwise) and PostHog (`lead`). Safe when none is loaded. */
 export function trackLead(method: LeadMethod, detail: Record<string, string | number | undefined> = {}) {
   if (typeof window === "undefined") return;
   const params = {
@@ -27,6 +28,7 @@ export function trackLead(method: LeadMethod, detail: Record<string, string | nu
     window.gtag?.("event", `lead_${method}`, params);
     window.clarity?.("event", `lead_${method}`);
     window.fbq?.("track", method === "form" ? "Lead" : "Contact", { content_name: params.page_path, lead_method: method });
+    window.posthog?.capture("lead", params);
   } catch {
     /* analytics must never break the page */
   }
