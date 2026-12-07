@@ -624,14 +624,14 @@ export const GUIDES: Guide[] = [
         paragraphs: ["All three protect the lens the same basic way. The difference is the lining and the branding."],
         bullets: [
           "Plain M-fold envelopes: plain white paper, easy to write on, the economical choice for daily high-volume use in labs and stores.",
-          "M-fold envelopes with glassine: lined with glassine, a smooth, translucent paper, for extra protection of coated lenses against scuffs and dust.",
+          "M-fold envelopes with glassine: a smooth glassine inner layer adds protection for the lens surface.",
           "Customized (printed) M-fold envelopes: printed with your shop or lab name, logo, address and phone number, so every pair of lenses goes out branded.",
         ],
       },
       {
         heading: "Which one should you choose?",
         paragraphs: [
-          "Labs that move hundreds of jobs a day usually pick plain envelopes for internal storage and dispatch. Stores that sell anti-reflective, blue-cut or other coated lenses often add glassine envelopes for those jobs. Chains, labs and distributors that want customers to remember them choose printed envelopes for counter handover.",
+          "Labs that move hundreds of jobs a day usually pick plain envelopes for internal storage and dispatch. Stores that want a smoother inner layer for premium lenses choose glassine envelopes for those jobs. Chains, labs and distributors that want customers to remember them choose printed envelopes for counter handover.",
           "Many optical businesses keep two types in stock: plain for the lab and printed for customers.",
         ],
       },
@@ -655,7 +655,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         question: "What is the difference between plain and glassine M-fold lens envelopes?",
-        answer: "Plain envelopes are white paper for everyday storage and dispatch. Glassine envelopes are lined with smooth, translucent glassine paper for extra protection of coated lenses.",
+        answer: "Plain envelopes have a plain white surface for everyday storage and dispatch. Glassine envelopes add a smooth glassine inner layer for extra protection of the lens surface.",
       },
       {
         question: "Can you print my optical shop name on lens envelopes?",

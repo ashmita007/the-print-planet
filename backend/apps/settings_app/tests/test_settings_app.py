@@ -60,3 +60,21 @@ class PublishCommercePoliciesMigrationTests(TestCase):
         SiteSettings.objects.all().delete()
         self.migration.forwards(self.apps, None)
         self.assertFalse(SiteSettings.objects.exists())
+
+
+class TrimPoliciesMigrationTests(TestCase):
+    def test_replaces_only_unchanged_0007_text(self):
+        from importlib import import_module
+        from django.apps import apps as django_apps
+        previous = import_module('apps.settings_app.migrations.0007_publish_commerce_policies')
+        trim = import_module('apps.settings_app.migrations.0008_trim_policies_to_approved_terms')
+        settings = SiteSettings.objects.first() or SiteSettings.objects.create()
+        SiteSettings.objects.filter(pk=settings.pk).update(
+            shipping_policy_text=previous.SHIPPING, return_policy_text='Owner text', refund_policy_text=previous.REFUNDS,
+        )
+        trim.forwards(django_apps, None)
+        settings.refresh_from_db()
+        self.assertEqual(settings.shipping_policy_text, trim.SHIPPING)
+        self.assertNotIn('1 to 2 working days', settings.shipping_policy_text)
+        self.assertEqual(settings.return_policy_text, 'Owner text')
+        self.assertEqual(settings.refund_policy_text, trim.REFUNDS)

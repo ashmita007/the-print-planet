@@ -4,23 +4,28 @@ import type { Product } from "@/lib/types";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 
+// XML 1.0 forbids most control characters; one stray byte in a description would invalidate the feed.
+const stripControl = (value: string) => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+
+const plainText = (value: string) => stripControl(value.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+
 const escapeXml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  stripControl(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`);
 
 /**
  * Google Merchant Center product feed (RSS 2.0, g: namespace) for free listings in India.
- * Only products with a price and a photo qualify: Merchant Center rejects items without either.
+ * Only products with a visible price and a photo qualify: Merchant Center rejects items without either.
  */
 export function buildMerchantFeed(products: Product[]): string {
   const items = products
-    .filter((p) => Number(p.price) > 0 && p.primary_image?.secure_url && p.is_active !== false)
+    .filter((p) => Number(p.price) > 0 && p.price_visibility !== false && p.primary_image?.secure_url && p.is_active !== false)
     .map((p) => {
       const fields: [string, string][] = [
         ["g:id", p.sku || String(p.id)],
         ["g:title", formatProductName(p.name).slice(0, 150)],
-        ["g:description", productSummary(p).slice(0, 5000)],
+        ["g:description", plainText(productSummary(p)).slice(0, 5000)],
         ["g:link", `${SITE_URL}/products/${p.slug}`],
         ["g:image_link", absolute(p.primary_image!.secure_url)],
         ["g:availability", "in_stock"],
