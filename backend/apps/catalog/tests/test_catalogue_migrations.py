@@ -291,3 +291,29 @@ class WenlinConsumablesMigrationTests(TestCase):
         pad = Product.objects.get(slug='woolen-laminating-pad')
         self.assertEqual((pad.name, pad.price), ('Owner Name', 250))
         self.assertEqual(Product.objects.filter(slug='woolen-laminating-pad').count(), 1)
+
+
+m_fold_copy = import_module('apps.catalog.migrations.0016_m_fold_envelope_copy')
+
+
+class MFoldCopyMigrationTests(TestCase):
+    def setUp(self):
+        lens, _ = Category.objects.get_or_create(slug='lens-packaging-products', defaults={'name': 'Lens'})
+        Product.objects.filter(slug__in=m_fold_copy.COPY).delete()
+        _, imported = sheet._copy('Lens Envelopes (M Fold) - Plain', m_fold_copy.USE, False)
+        self.plain = Product.objects.create(
+            name='Lens Envelopes (M Fold) - Plain', slug='lens-envelopes-m-fold-plain', sku='SKU-MF-P',
+            category=lens, description=imported,
+        )
+        self.custom = Product.objects.create(
+            name='Lens Envelopes (M Fold) - Customized', slug='lens-envelopes-m-fold-customized',
+            sku='SKU-MF-C', category=lens, description='Owner wrote this.',
+        )
+
+    def test_replaces_only_untouched_import_copy(self):
+        m_fold_copy.forwards(apps, None)
+
+        self.plain.refresh_from_db()
+        self.custom.refresh_from_db()
+        self.assertIn('Key features', self.plain.description)
+        self.assertEqual(self.custom.description, 'Owner wrote this.')

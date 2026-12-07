@@ -180,8 +180,9 @@ export function formatProductName(name?: string | null): string {
       return `${prefix}${numPart}${formattedUnit}${suffix}`;
     }
 
-    // 4. Standalone unit match (e.g. "GSM", "Mic", "Inch")
-    if (UNIT_MAP[lowerCore]) {
+    // 4. Standalone unit match (e.g. "GSM", "Mic", "Inch"). One-letter units (m, g, V, W) only
+    // after a number, so the "M" in "Lens Envelopes (M Fold)" stays a letter.
+    if (UNIT_MAP[lowerCore] && (lowerCore.length > 1 || /\d$/.test(words[index - 1] ?? ""))) {
       return `${prefix}${UNIT_MAP[lowerCore]}${suffix}`;
     }
 
