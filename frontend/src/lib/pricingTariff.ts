@@ -4,7 +4,7 @@ import type { Product } from "@/lib/types";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theprintplanet.co.in";
 const PAGE_SIZE = 500; // backend max_page_size
 
-async function getAllActiveProducts(): Promise<Product[]> {
+export async function getAllActiveProducts(): Promise<Product[]> {
   const all: Product[] = [];
   for (let page = 1; page <= 20; page++) {
     const res = await getProducts({ page, page_size: PAGE_SIZE, ordering: "display_order" });
@@ -15,11 +15,11 @@ async function getAllActiveProducts(): Promise<Product[]> {
 }
 
 /** Table cells must not contain pipes or line breaks. */
-function cell(value: unknown): string {
+export function cell(value: unknown): string {
   return String(value ?? "").replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 }
 
-function priceText(p: Product): string {
+export function priceText(p: Product): string {
   if (p.price_visibility === false) return "On request";
   if (p.price_display && p.price_display.trim()) return cell(p.price_display);
   const n = p.price == null || p.price === "" ? NaN : Number(p.price);
