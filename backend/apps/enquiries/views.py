@@ -1,3 +1,4 @@
+import csv
 import logging
 import os
 from rest_framework import generics, viewsets, permissions, status
@@ -5,17 +6,23 @@ from rest_framework.response import Response
 from rest_framework.decorators import action
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from django.db import DatabaseError
-from django.db.models import Q
-from django.db.models import Count
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.db.models import Count, Q
+from django.utils import timezone
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from apps.core.pagination import StandardResultsSetPagination
 from . import outreach
-from .models import Enquiry, OutreachLead
-from .serializers import EnquiryCreateSerializer, EnquiryDetailSerializer, OutreachLeadSerializer
-from .services import trigger_enquiry_notifications
+from .models import Enquiry, OutreachLead, OutreachSettings
+from .serializers import (
+    EnquiryCreateSerializer, EnquiryDetailSerializer, OutreachLeadDetailSerializer, OutreachLeadSerializer,
+    OutreachSettingsSerializer,
+)
+from .services import _send_email_via_https, trigger_enquiry_notifications
 
 
 logger = logging.getLogger(__name__)
@@ -99,31 +106,147 @@ class OwnerEnquiryViewSet(viewsets.ModelViewSet):
         return qs
 
 
+def _csv_safe(column, value):
+    """Prefix values Excel would run as formulas (CSV injection); phone numbers may start with +."""
+    text = '' if value is None else str(value)
+    if text and text[0] in '=+-@\t\r' and not (column == 'phone' and text[0] == '+'):
+        return "'" + text
+    return text
+
+
 class OwnerOutreachViewSet(viewsets.ModelViewSet):
-    """Owner view of first-contact outreach: import leads, send paced intro emails, track replies."""
+    """Owner view of first-contact outreach: import leads, run the email sequence, track replies."""
     queryset = OutreachLead.objects.all()
     serializer_class = OutreachLeadSerializer
     permission_classes = [permissions.IsAuthenticated, permissions.IsAdminUser]
     pagination_class = StandardResultsSetPagination
     http_method_names = ['get', 'patch', 'post', 'delete']
+    ORDERING = {
+        'reviews': ('-review_count', 'id'), 'name': ('name', 'id'), 'recent': ('-last_sent_at', 'id'),
+        'followup': ('next_followup', 'id'), 'updated': ('-updated_at', 'id'),
+    }
+
+    def get_serializer_class(self):
+        return OutreachLeadDetailSerializer if self.action == 'retrieve' else OutreachLeadSerializer
+
+    def filter_leads(self, qs):
+        params = self.request.query_params
+        if params.get('status'):
+            qs = qs.filter(status__in=params['status'].split(','))
+        if params.get('segment'):
+            qs = qs.filter(segment=params['segment'])
+        if params.get('due') == '1':
+            qs = qs.filter(next_followup__lte=timezone.localdate()).exclude(
+                status__in=('won', 'not_interested', 'unsubscribed'))
+        q = (params.get('search') or '').strip()
+        if q:
+            qs = qs.filter(Q(name__icontains=q) | Q(email__icontains=q) | Q(phone__icontains=q) |
+                           Q(address__icontains=q) | Q(notes__icontains=q))
+        return qs.order_by(*self.ORDERING.get(params.get('ordering', ''), self.ORDERING['reviews']))
 
     def get_queryset(self):
         qs = super().get_queryset()
-        status_param = self.request.query_params.get('status')
-        if status_param:
-            qs = qs.filter(status=status_param)
-        q = self.request.query_params.get('search')
-        if q:
-            qs = qs.filter(Q(name__icontains=q) | Q(email__icontains=q) | Q(phone__icontains=q) | Q(address__icontains=q))
-        return qs
+        if self.action == 'retrieve':
+            return qs.prefetch_related('emails')
+        return self.filter_leads(qs) if self.action in ('list', 'export') else qs
 
     def create(self, request, *args, **kwargs):
         return Response({'detail': 'Add leads with the CSV import.'}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
     @action(detail=False, methods=['get'])
     def stats(self, request):
-        counts = dict(OutreachLead.objects.values_list('status').annotate(n=Count('id')))
-        return Response({'total': sum(counts.values()), 'by_status': counts})
+        cfg = OutreachSettings.get_solo()
+        counts = dict(OutreachLead.objects.values_list('status').annotate(n=Count('id')).order_by())
+        contacted = sum(counts.get(k, 0) for k in ('sent', 'replied', 'interested', 'quoted', 'won', 'not_interested', 'unsubscribed'))
+        responded = sum(counts.get(k, 0) for k in ('replied', 'interested', 'quoted', 'won', 'not_interested'))
+        return Response({
+            'total': sum(counts.values()),
+            'by_status': counts,
+            'sent_today': outreach.sent_today(),
+            'remaining_today': outreach.remaining_today(cfg),
+            'daily_limit': cfg.daily_limit,
+            'enabled': cfg.enabled,
+            'followups_due': outreach.due_followups(cfg).count(),
+            'calls_due': OutreachLead.objects.filter(next_followup__lte=timezone.localdate()).exclude(
+                status__in=('won', 'not_interested', 'unsubscribed')).count(),
+            'reply_rate': round(100 * responded / contacted, 1) if contacted else 0,
+        })
+
+    @action(detail=False, methods=['get', 'patch'], url_path='settings')
+    def outreach_settings(self, request):
+        cfg = OutreachSettings.get_solo()
+        if request.method == 'PATCH':
+            serializer = OutreachSettingsSerializer(cfg, data=request.data, partial=True)
+            serializer.is_valid(raise_exception=True)
+            serializer.save()
+            return Response(serializer.data)
+        return Response(OutreachSettingsSerializer(cfg).data)
+
+    @action(detail=False, methods=['post'])
+    def preview(self, request):
+        """Render a draft (unsaved) template for the biggest lead, so the owner sees exactly what goes out."""
+        step = 2 if str(request.data.get('step')) == '2' else 1
+        serializer = OutreachSettingsSerializer(OutreachSettings.get_solo(), data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        draft = OutreachSettings.get_solo()  # in-memory copy; never saved here
+        for field, value in serializer.validated_data.items():
+            setattr(draft, field, value)
+        lead = OutreachLead.objects.order_by('-review_count').first()
+        name = lead.name if lead else 'Sample School'
+        subject, text, _ = outreach.build_email(name, step, f'{outreach.SITE}/api/v1/outreach/unsubscribe/<token>/', draft)
+        return Response({'to': lead.email if lead else '', 'subject': subject, 'text': text})
+
+    @action(detail=False, methods=['post'], url_path='test-send')
+    def test_send(self, request):
+        step = 2 if str(request.data.get('step')) == '2' else 1
+        to = (request.data.get('to') or getattr(settings, 'OWNER_NOTIFICATION_EMAIL', '') or request.user.email or '').strip()
+        try:
+            validate_email(to)
+        except ValidationError:
+            return Response({'detail': 'Enter a valid email address for the test.'}, status=status.HTTP_400_BAD_REQUEST)
+        lead = OutreachLead.objects.order_by('-review_count').first()
+        url = f'{outreach.SITE}/api/v1/outreach/unsubscribe/00000000-0000-0000-0000-000000000000/'
+        subject, text, html_body = outreach.build_email(lead.name if lead else 'Sample School', step, url)
+        try:
+            ok = _send_email_via_https(to, f'[TEST] {subject}', text, html_body,
+                                       headers={'List-Unsubscribe': f'<{url}>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'})
+        except Exception:
+            logger.exception('Outreach test email crashed')
+            ok = False
+        if not ok:
+            return Response({'detail': 'The email provider refused the test. Check Settings > Email.'}, status=status.HTTP_502_BAD_GATEWAY)
+        return Response({'sent_to': to})
+
+    @action(detail=False, methods=['post'])
+    def bulk(self, request):
+        ids = request.data.get('ids')
+        if not isinstance(ids, list) or not ids or not all(isinstance(i, int) for i in ids) or len(ids) > 500:
+            return Response({'detail': 'Send 1 to 500 lead ids.'}, status=status.HTTP_400_BAD_REQUEST)
+        qs = OutreachLead.objects.filter(pk__in=ids).exclude(status='sending')
+        op = request.data.get('action')
+        if op == 'delete':
+            return Response({'deleted': qs.delete()[0]})
+        if op == 'status':
+            new_status = request.data.get('status')
+            allowed = {k for k, _ in OutreachLead.STATUS_CHOICES} - {'sending'}
+            if new_status not in allowed:
+                return Response({'detail': 'Unknown status.'}, status=status.HTTP_400_BAD_REQUEST)
+            extra = {'emails_sent': 0, 'last_error': ''} if new_status == 'new' else {}  # "new" re-queues the intro
+            return Response({'updated': qs.update(status=new_status, updated_at=timezone.now(), **extra)})
+        return Response({'detail': 'action must be "status" or "delete".'}, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(detail=False, methods=['get'])
+    def export(self, request):
+        response = HttpResponse(content_type='text/csv; charset=utf-8')
+        response['Content-Disposition'] = 'attachment; filename="outreach.csv"'
+        response.write('\ufeff')  # Excel opens UTF-8 correctly with a BOM
+        writer = csv.writer(response)
+        cols = ['name', 'email', 'phone', 'status', 'emails_sent', 'last_sent_at', 'next_followup',
+                'review_count', 'rating', 'address', 'website', 'notes']
+        writer.writerow(cols)
+        for lead in self.get_queryset().iterator():
+            writer.writerow([_csv_safe(c, getattr(lead, c)) for c in cols])
+        return response
 
     @action(detail=False, methods=['post'], url_path='import', parser_classes=[MultiPartParser, FormParser])
     def import_leads(self, request):
@@ -137,16 +260,15 @@ class OwnerOutreachViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['post'], url_path='send-batch')
     def send_batch(self, request):
+        raw = request.data.get('count')
         try:
-            count = int(request.data.get('count', outreach.MAX_BATCH))
+            count = None if raw in (None, '') else int(raw)
         except (TypeError, ValueError):
             return Response({'detail': 'count must be a number.'}, status=status.HTTP_400_BAD_REQUEST)
-        segment = (request.data.get('segment') or 'school').strip()[:50] or 'school'
-        # Fixed public URL: behind the Next.js proxy the request host is the internal backend address.
-        base = f'{outreach.SITE}/api/v1/outreach/unsubscribe/'
-        queued = outreach.start_batch(count, base, segment=segment)
-        if queued is None:
-            return Response({'detail': 'A batch is already sending. Wait for it to finish.'}, status=status.HTTP_409_CONFLICT)
+        try:
+            queued = outreach.start_batch(count)
+        except outreach.BatchError as exc:
+            return Response({'detail': str(exc)}, status=status.HTTP_409_CONFLICT)
         return Response({'queued': queued, 'seconds_between_sends': outreach.SEND_GAP_SECONDS})
 
 

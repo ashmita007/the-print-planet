@@ -2,7 +2,7 @@ import logging
 import os
 import re
 from rest_framework import serializers
-from .models import Enquiry, OutreachLead
+from .models import Enquiry, OutreachEmail, OutreachLead, OutreachSettings
 from .validators import looks_fake_mobile, normalize_indian_mobile
 from apps.catalog.serializers import ProductListSerializer
 
@@ -115,6 +115,12 @@ class EnquiryDetailSerializer(serializers.ModelSerializer):
         ]
 
 
+class OutreachEmailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OutreachEmail
+        fields = ['id', 'step', 'subject', 'ok', 'error', 'sent_at']
+
+
 class OutreachLeadSerializer(serializers.ModelSerializer):
     class Meta:
         model = OutreachLead
@@ -125,3 +131,51 @@ class OutreachLeadSerializer(serializers.ModelSerializer):
         ]
         # Only the owner's follow-up fields are editable; contact data comes from the import.
         read_only_fields = [f for f in fields if f not in ('status', 'next_followup', 'notes')]
+
+    def validate_status(self, value):
+        if value == 'sending':
+            raise serializers.ValidationError('"Sending" is set by the system only.')
+        return value
+
+    def update(self, instance, validated_data):
+        if validated_data.get('status') == 'new' and instance.status != 'new':
+            instance.emails_sent = 0  # moving back to "Not contacted" re-queues the intro email
+            instance.last_error = ''
+        return super().update(instance, validated_data)
+
+
+class OutreachLeadDetailSerializer(OutreachLeadSerializer):
+    emails = OutreachEmailSerializer(many=True, read_only=True)
+
+    class Meta(OutreachLeadSerializer.Meta):
+        fields = OutreachLeadSerializer.Meta.fields + ['emails']
+
+
+class OutreachSettingsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OutreachSettings
+        fields = ['enabled', 'daily_limit', 'followup_days', 'send_followup',
+                  'subject_1', 'body_1', 'subject_2', 'body_2', 'updated_at']
+        read_only_fields = ['updated_at']
+
+    def validate_daily_limit(self, value):
+        if not 1 <= value <= 50:
+            raise serializers.ValidationError('Keep it between 1 and 50 a day so the mailbox is not flagged as spam.')
+        return value
+
+    def validate_followup_days(self, value):
+        if not 2 <= value <= 30:
+            raise serializers.ValidationError('Use 2 to 30 days.')
+        return value
+
+    def validate(self, attrs):
+        from .outreach import render
+        for field in ('subject_1', 'body_1', 'subject_2', 'body_2'):
+            if field in attrs:
+                if not attrs[field].strip():
+                    raise serializers.ValidationError({field: 'Cannot be empty.'})
+                try:
+                    render(attrs[field], 'Test School')
+                except ValueError as exc:
+                    raise serializers.ValidationError({field: str(exc)})
+        return attrs

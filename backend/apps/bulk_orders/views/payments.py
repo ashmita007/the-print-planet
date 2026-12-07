@@ -2,6 +2,7 @@ import re
 import json
 import logging
 from decimal import Decimal
+from django.db.models import Q
 from rest_framework import generics, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -263,7 +264,18 @@ class OwnerPaymentsListView(generics.ListAPIView):
     pagination_class = StandardResultsSetPagination
 
     def get_queryset(self):
-        return QuotePayment.objects.select_related('order').order_by('-created_at')
+        qs = QuotePayment.objects.select_related('order').order_by('-created_at')
+        params = self.request.query_params
+        captured = params.get('status')
+        if captured == 'captured':
+            qs = qs.filter(captured_at__isnull=False)
+        elif captured == 'not_paid':
+            qs = qs.filter(captured_at__isnull=True)
+        q = (params.get('search') or '').strip()
+        if q:
+            qs = qs.filter(Q(order__order_number__icontains=q) | Q(order__organization_name__icontains=q) |
+                           Q(razorpay_order_id__icontains=q) | Q(razorpay_payment_id__icontains=q))
+        return qs
 
     def list(self, request, *args, **kwargs):
         page = self.paginate_queryset(self.get_queryset())

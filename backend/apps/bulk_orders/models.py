@@ -97,7 +97,7 @@ class BulkOrder(models.Model):
     paid_amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     paid_at = models.DateTimeField(null=True, blank=True)
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -170,7 +170,7 @@ class OrderRequest(models.Model):
     razorpay_refund_id = models.CharField(max_length=64, blank=True, default='')
     owner_note = models.TextField(blank=True, default='')
     decided_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ['-created_at']
@@ -209,7 +209,7 @@ class QuotePayment(models.Model):
     amount_paise = models.PositiveBigIntegerField()
     razorpay_payment_id = models.CharField(max_length=64, blank=True, default='')
     captured_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ['-created_at']

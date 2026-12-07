@@ -3,6 +3,7 @@ import logging
 from decimal import Decimal, InvalidOperation
 
 from django.shortcuts import get_object_or_404
+from django.db.models import Q
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -61,9 +62,15 @@ class OwnerRequestsListView(generics.ListAPIView):
     pagination_class = StandardResultsSetPagination
 
     def get_queryset(self):
-        qs = OrderRequest.objects.select_related('order')
+        qs = OrderRequest.objects.select_related('order').order_by('-created_at')
         wanted = self.request.query_params.get('status')
-        return qs.filter(status=wanted) if wanted else qs
+        if wanted:
+            qs = qs.filter(status=wanted)
+        q = (self.request.query_params.get('search') or '').strip()
+        if q:
+            qs = qs.filter(Q(order__order_number__icontains=q) | Q(order__organization_name__icontains=q) |
+                           Q(reason__icontains=q))
+        return qs
 
 
 class OwnerRequestDecideView(APIView):

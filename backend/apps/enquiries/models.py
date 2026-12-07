@@ -44,7 +44,7 @@ class Enquiry(models.Model):
     referrer = models.CharField(max_length=255, blank=True, default='')
     status = models.CharField(max_length=50, default='new', choices=STATUS_CHOICES, db_index=True)
     admin_notes = models.TextField(blank=True, default='')
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -82,9 +82,9 @@ class OutreachLead(models.Model):
     maps_url = models.CharField(max_length=1000, blank=True, default='')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', db_index=True)
     emails_sent = models.PositiveSmallIntegerField(default=0)
-    last_sent_at = models.DateTimeField(null=True, blank=True)
+    last_sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
     last_error = models.CharField(max_length=255, blank=True, default='')
-    next_followup = models.DateField(null=True, blank=True)
+    next_followup = models.DateField(null=True, blank=True, db_index=True)
     notes = models.TextField(blank=True, default='')
     unsubscribe_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -95,3 +95,67 @@ class OutreachLead(models.Model):
 
     def __str__(self):
         return f"{self.name} <{self.email}>"
+
+
+DEFAULT_SUBJECT_1 = 'ID cards for {name} next year'
+DEFAULT_BODY_1 = """Hello {name} team,
+
+Do you already have a supplier for student and staff ID cards for the 2027-28 academic year?
+
+We are The Print Planet, an ID card supplier in Bengaluru. We print PVC ID cards, lanyards in school colours, card holders and visitor passes, and deliver to the school.
+
+If it is useful, I can send a sample card and a price for your student count. Who is the right person to talk to about this?
+
+Regards,
+The Print Planet team
++91 97418 08034 (WhatsApp)
+theprintplanet.co.in"""
+DEFAULT_SUBJECT_2 = 'Re: ID cards for {name} next year'
+DEFAULT_BODY_2 = """Hello again,
+
+Just checking that my note about ID cards for 2027-28 reached the right person. If you share your approximate student count, I will reply with a price and send a sample card.
+
+If you already have a supplier, a one-line reply is fine and I will not follow up again.
+
+Regards,
+The Print Planet team
++91 97418 08034 (WhatsApp)"""
+
+
+class OutreachSettings(models.Model):
+    """Single row: the email sequence and sending limits the owner edits in /owner/outreach."""
+
+    enabled = models.BooleanField(default=True, help_text='Off pauses all outreach sending, including the daily cron.')
+    daily_limit = models.PositiveSmallIntegerField(default=50)
+    followup_days = models.PositiveSmallIntegerField(default=4)
+    send_followup = models.BooleanField(default=True)
+    subject_1 = models.CharField(max_length=200, default=DEFAULT_SUBJECT_1)
+    body_1 = models.TextField(default=DEFAULT_BODY_1)
+    subject_2 = models.CharField(max_length=200, default=DEFAULT_SUBJECT_2)
+    body_2 = models.TextField(default=DEFAULT_BODY_2)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = 'Outreach settings'
+
+    def __str__(self):
+        return 'Outreach settings'
+
+    @classmethod
+    def get_solo(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
+class OutreachEmail(models.Model):
+    """One send attempt to an outreach lead, so the owner sees the history and today's count."""
+
+    lead = models.ForeignKey(OutreachLead, on_delete=models.CASCADE, related_name='emails')
+    step = models.PositiveSmallIntegerField()
+    subject = models.CharField(max_length=255)
+    ok = models.BooleanField()
+    error = models.CharField(max_length=255, blank=True, default='')
+    sent_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-sent_at']

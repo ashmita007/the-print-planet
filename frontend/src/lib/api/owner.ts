@@ -541,6 +541,7 @@ export async function ownerDownloadConversationsBackup(): Promise<{ success: boo
 
 export async function ownerGetBulkOrders(params?: {
   page?: number;
+  page_size?: number;
   search?: string;
   status?: string;
   org_type?: string;
@@ -553,6 +554,7 @@ export async function ownerGetBulkOrders(params?: {
   try {
     const sp = new URLSearchParams();
     if (params?.page) sp.set('page', params.page.toString());
+    if (params?.page_size) sp.set('page_size', params.page_size.toString());
     if (params?.search) sp.set('search', params.search);
     if (params?.status && params.status !== 'all') sp.set('status', params.status);
     if (params?.org_type && params.org_type !== 'all') sp.set('org_type', params.org_type);
@@ -680,9 +682,12 @@ export async function ownerTestPaymentKeys(data: { key_id?: string; key_secret?:
   }
 }
 
-export async function ownerGetPayments(page = 1): Promise<{ results: OwnerPaymentRow[]; count: number } | null> {
+export async function ownerGetPayments(params: { page?: number; page_size?: number; search?: string; status?: string } = {}): Promise<{ results: OwnerPaymentRow[]; count: number } | null> {
   try {
-    const res = await fetch(`${getApiUrl()}/api/v1/owner/payments/?page=${page}`, {
+    const q = new URLSearchParams({ page: String(params.page || 1), page_size: String(params.page_size || 25) });
+    if (params.search?.trim()) q.set('search', params.search.trim());
+    if (params.status) q.set('status', params.status);
+    const res = await fetch(`${getApiUrl()}/api/v1/owner/payments/?${q}`, {
       headers: getAuthHeaders(),
       cache: 'no-store',
     });
@@ -697,9 +702,9 @@ export async function ownerGetPayments(page = 1): Promise<{ results: OwnerPaymen
 // Owner: customer history
 // ---------------------------------------------------------------------------
 
-export async function ownerGetCustomers(search = '', page = 1): Promise<PaginatedResponse<OwnerCustomerRow> | null> {
+export async function ownerGetCustomers(search = '', page = 1, pageSize = 25): Promise<PaginatedResponse<OwnerCustomerRow> | null> {
   try {
-    const q = new URLSearchParams({ page: String(page) });
+    const q = new URLSearchParams({ page: String(page), page_size: String(pageSize) });
     if (search.trim()) q.set('search', search.trim());
     const res = await authedFetch(`${getApiUrl()}/api/v1/owner/customers/?${q}`, { cache: 'no-store' });
     return res.ok ? await res.json() : null;
@@ -715,6 +720,15 @@ export async function ownerGetCustomer(id: number): Promise<OwnerCustomerDetail 
   } catch {
     return null;
   }
+}
+
+export interface OutreachEmail {
+  id: number;
+  step: number;
+  subject: string;
+  ok: boolean;
+  error: string;
+  sent_at: string;
 }
 
 export interface OutreachLead {
@@ -734,65 +748,123 @@ export interface OutreachLead {
   last_error: string;
   next_followup: string | null;
   notes: string;
+  created_at: string;
+  updated_at: string;
+  emails?: OutreachEmail[];
 }
 
-export async function ownerGetOutreach(params: { status?: string; search?: string; page?: number }): Promise<PaginatedResponse<OutreachLead>> {
-  const q = new URLSearchParams({ page: String(params.page || 1), page_size: '50' });
+export interface OutreachStats {
+  total: number;
+  by_status: Record<string, number>;
+  sent_today: number;
+  remaining_today: number;
+  daily_limit: number;
+  enabled: boolean;
+  followups_due: number;
+  calls_due: number;
+  reply_rate: number;
+}
+
+export interface OutreachSettings {
+  enabled: boolean;
+  daily_limit: number;
+  followup_days: number;
+  send_followup: boolean;
+  subject_1: string;
+  body_1: string;
+  subject_2: string;
+  body_2: string;
+  updated_at?: string;
+}
+
+export interface OutreachQuery {
+  status?: string;
+  search?: string;
+  ordering?: string;
+  due?: boolean;
+  page?: number;
+  page_size?: number;
+}
+
+type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string };
+
+/** First readable message from a DRF error body ({detail} or {field: [msg]}). */
+function drfError(data: unknown, fallback: string): string {
+  if (data && typeof data === 'object') {
+    const d = data as Record<string, unknown>;
+    if (typeof d.detail === 'string') return d.detail;
+    for (const [field, value] of Object.entries(d)) {
+      const msg = Array.isArray(value) ? value[0] : value;
+      if (typeof msg === 'string') return `${field.replace(/_/g, ' ')}: ${msg}`;
+    }
+  }
+  return fallback;
+}
+
+async function outreachCall<T>(path: string, init: RequestInit = {}, fallback = 'Request failed'): Promise<ApiResult<T>> {
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/${path}`, { cache: 'no-store', ...init });
+    const data = await res.json().catch(() => null);
+    return res.ok ? { ok: true, data: data as T } : { ok: false, error: drfError(data, fallback) };
+  } catch (err) {
+    return { ok: false, error: errorMessage(err) || 'Network error' };
+  }
+}
+
+const jsonInit = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+export function outreachQueryString(params: OutreachQuery): string {
+  const q = new URLSearchParams();
   if (params.status) q.set('status', params.status);
   if (params.search) q.set('search', params.search);
-  try {
-    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/?${q}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch');
-    return await res.json();
-  } catch {
-    return { count: 0, next: null, previous: null, results: [] };
-  }
+  if (params.ordering) q.set('ordering', params.ordering);
+  if (params.due) q.set('due', '1');
+  if (params.page) q.set('page', String(params.page));
+  if (params.page_size) q.set('page_size', String(params.page_size));
+  return q.toString();
 }
 
-export async function ownerGetOutreachStats(): Promise<{ total: number; by_status: Record<string, number> } | null> {
-  try {
-    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/stats/`, { cache: 'no-store' });
-    return res.ok ? await res.json() : null;
-  } catch {
-    return null;
-  }
-}
-
-export async function ownerUpdateOutreach(id: number, data: { status?: string; notes?: string; next_followup?: string | null }): Promise<boolean> {
-  try {
-    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/${id}/`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
-export async function ownerImportOutreach(file: File): Promise<{ created: number; skipped: number } | { error: string }> {
-  const body = new FormData();
-  body.append('file', file);
-  try {
-    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/import/`, { method: 'POST', body });
-    const data = await res.json();
-    return res.ok ? data : { error: data.detail || 'Import failed' };
-  } catch (err) {
-    return { error: errorMessage(err) || 'Network error' };
-  }
-}
-
-export async function ownerSendOutreachBatch(count: number): Promise<{ queued: number; seconds_between_sends: number } | { error: string }> {
-  try {
-    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/send-batch/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ count }),
-    });
-    const data = await res.json();
-    return res.ok ? data : { error: data.detail || 'Send failed' };
-  } catch (err) {
-    return { error: errorMessage(err) || 'Network error' };
-  }
-}
+export const ownerOutreach = {
+  list: (params: OutreachQuery) =>
+    outreachCall<PaginatedResponse<OutreachLead>>(`?${outreachQueryString(params)}`, {}, 'Could not load schools'),
+  get: (id: number) => outreachCall<OutreachLead>(`${id}/`, {}, 'Could not load this school'),
+  stats: () => outreachCall<OutreachStats>('stats/'),
+  update: (id: number, data: { status?: string; notes?: string; next_followup?: string | null }) =>
+    outreachCall<OutreachLead>(`${id}/`, jsonInit('PATCH', data), 'Could not save'),
+  bulk: (ids: number[], action: 'status' | 'delete', status?: string) =>
+    outreachCall<{ updated?: number; deleted?: number }>('bulk/', jsonInit('POST', { ids, action, status }), 'Bulk action failed'),
+  sendBatch: () =>
+    outreachCall<{ queued: number; seconds_between_sends: number }>('send-batch/', jsonInit('POST', {}), 'Send failed'),
+  getSettings: () => outreachCall<OutreachSettings>('settings/'),
+  saveSettings: (data: Partial<OutreachSettings>) =>
+    outreachCall<OutreachSettings>('settings/', jsonInit('PATCH', data), 'Could not save the sequence'),
+  preview: (step: 1 | 2, draft: Partial<OutreachSettings>) =>
+    outreachCall<{ to: string; subject: string; text: string }>('preview/', jsonInit('POST', { ...draft, step }), 'Preview failed'),
+  testSend: (step: 1 | 2, to: string) =>
+    outreachCall<{ sent_to: string }>('test-send/', jsonInit('POST', { step, to }), 'Test email failed'),
+  importCsv: (file: File) => {
+    const body = new FormData();
+    body.append('file', file);
+    return outreachCall<{ created: number; skipped: number }>('import/', { method: 'POST', body }, 'Import failed');
+  },
+  /** Download the filtered list as CSV (authenticated, so it goes through fetch + a blob link). */
+  exportCsv: async (params: OutreachQuery): Promise<string | null> => {
+    try {
+      const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/export/?${outreachQueryString({ ...params, page: undefined, page_size: undefined })}`);
+      if (!res.ok) return 'Export failed';
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `outreach-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      return null;
+    } catch (err) {
+      return errorMessage(err) || 'Export failed';
+    }
+  },
+};

@@ -110,13 +110,21 @@ export const ownerSaveQuote = async (id: number, subtotal: string, notes: string
 export const ownerIssueInvoice = async (id: number): Promise<Result<BulkOrder>> =>
   call<BulkOrder>(ownerOrderUrl(id, 'invoice'), { method: 'POST', headers: { ...getAuthHeaders(), ...JSON_HEADERS }, body: '{}' }, 'Could not issue the invoice.');
 
-export const ownerListRequests = async (status: 'pending' | 'approved' | 'declined' | 'all' = 'pending'): Promise<Result<OrderRequest[]>> => {
-  const res = await call<{ results: OrderRequest[] }>(
-    api(`/owner/requests/${status === 'all' ? '' : `?status=${status}`}`),
+export const ownerListRequests = async (params: {
+  status?: 'pending' | 'approved' | 'declined' | 'all';
+  search?: string;
+  page?: number;
+  page_size?: number;
+} = {}): Promise<Result<{ results: OrderRequest[]; count: number }>> => {
+  const q = new URLSearchParams({ page: String(params.page || 1), page_size: String(params.page_size || 24) });
+  if (params.status && params.status !== 'all') q.set('status', params.status);
+  if (params.search?.trim()) q.set('search', params.search.trim());
+  const res = await call<{ results: OrderRequest[]; count: number }>(
+    api(`/owner/requests/?${q}`),
     { headers: getAuthHeaders() },
     'Could not load requests.',
   );
-  return res.error ? { error: res.error } : { data: res.data?.results ?? [] };
+  return res.error ? { error: res.error } : { data: { results: res.data?.results ?? [], count: res.data?.count ?? 0 } };
 };
 
 export const ownerDecideRequest = async (

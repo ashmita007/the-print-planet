@@ -12,6 +12,7 @@ import {
   OwnerPaymentRow,
 } from "@/lib/api";
 import OwnerPageHeader from "@/components/owner/OwnerPageHeader";
+import Pagination from "@/components/owner/Pagination";
 
 const INPUT =
   "w-full bg-[#EDF1F6] border border-[#DFE6EE] rounded-lg px-3 py-2 text-sm outline-none focus:bg-white focus:border-[#121418] transition-colors";
@@ -35,6 +36,12 @@ export default function OwnerPaymentsPage() {
   const [busy, setBusy] = useState<"" | "save" | "test" | "off" | "clear">("");
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [payments, setPayments] = useState<OwnerPaymentRow[]>([]);
+  const [payCount, setPayCount] = useState(0);
+  const [payPage, setPayPage] = useState(1);
+  const [paySize, setPaySize] = useState(25);
+  const [payStatus, setPayStatus] = useState("");
+  const [paySearchInput, setPaySearchInput] = useState("");
+  const [paySearch, setPaySearch] = useState("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -43,8 +50,28 @@ export default function OwnerPaymentsPage() {
       setSummary(s);
       setKeyId(s.key_id);
     });
-    ownerGetPayments().then((p) => p && setPayments(p.results));
   }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setPaySearch(paySearchInput.trim());
+      setPayPage(1);
+    }, 350);
+    return () => clearTimeout(t);
+  }, [paySearchInput]);
+
+  useEffect(() => {
+    let live = true;
+    ownerGetPayments({ page: payPage, page_size: paySize, search: paySearch, status: payStatus }).then((p) => {
+      if (live && p) {
+        setPayments(p.results);
+        setPayCount(p.count);
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [payPage, paySize, paySearch, payStatus]);
 
   const apply = (s: PaymentGatewaySummary, text: string) => {
     setSummary(s);
@@ -215,9 +242,22 @@ export default function OwnerPaymentsPage() {
       </section>
 
       <section className="surface-card rounded-lg p-5">
-        <h2 className="text-base font-bold text-[#121418] mb-3">Recent payments</h2>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h2 className="text-base font-bold text-[#121418]">Payments <span className="text-sm font-medium text-slate-400 tabular-nums">{payCount}</span></h2>
+          <div className="flex gap-2">
+            <label htmlFor="pay-search" className="sr-only">Search payments</label>
+            <input id="pay-search" value={paySearchInput} onChange={(e) => setPaySearchInput(e.target.value)}
+              placeholder="Order, organisation or Razorpay id" className={`${INPUT} sm:w-64`} />
+            <label htmlFor="pay-status" className="sr-only">Payment status</label>
+            <select id="pay-status" value={payStatus} onChange={(e) => { setPayStatus(e.target.value); setPayPage(1); }} className={`${INPUT} w-auto cursor-pointer`}>
+              <option value="">All</option>
+              <option value="captured">Money received</option>
+              <option value="not_paid">Not paid</option>
+            </select>
+          </div>
+        </div>
         {payments.length === 0 ? (
-          <p className="text-sm text-slate-500">No online payments yet.</p>
+          <p className="text-sm text-slate-500">{paySearch || payStatus ? "No payments match." : "No online payments yet."}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -249,6 +289,12 @@ export default function OwnerPaymentsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+        {payCount > 0 && (
+          <div className="-mx-5">
+            <Pagination page={payPage} pageSize={paySize} count={payCount} noun="payments" onPage={setPayPage}
+              onPageSize={(size) => { setPaySize(size); setPayPage(1); }} />
           </div>
         )}
         <p className="text-[11px] text-slate-500 mt-3">

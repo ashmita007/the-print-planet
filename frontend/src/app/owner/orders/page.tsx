@@ -38,6 +38,7 @@ import AttachmentLink from "@/components/orders/AttachmentLink";
 import OrderDesk, { STATUS_LABEL } from "@/components/owner/OrderDesk";
 import type { BulkOrder } from "@/lib/types";
 import OwnerPageHeader from "@/components/owner/OwnerPageHeader";
+import Pagination from "@/components/owner/Pagination";
 
 const STATUS_OPTIONS = [
   { value: "all", label: "All Statuses" },
@@ -63,6 +64,7 @@ export default function OwnerOrdersPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [orgTypeFilter, setOrgTypeFilter] = useState("all");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
 
   // Active / selected order for conversation modal
   const [selectedOrder, setSelectedOrder] = useState<BulkOrder | null>(null);
@@ -77,6 +79,7 @@ export default function OwnerOrdersPage() {
     setLoading(true);
     const res = await ownerGetBulkOrders({
       page,
+      page_size: pageSize,
       search,
       status: statusFilter,
       org_type: orgTypeFilter,
@@ -84,7 +87,7 @@ export default function OwnerOrdersPage() {
     setOrders(res.results || []);
     setTotalCount(res.count || 0);
     setLoading(false);
-  }, [page, search, statusFilter, orgTypeFilter]);
+  }, [page, pageSize, search, statusFilter, orgTypeFilter]);
 
   useEffect(() => {
     fetchOrders();
@@ -372,6 +375,10 @@ export default function OwnerOrdersPage() {
               </tbody>
             </table>
           </div>
+        )}
+        {totalCount > 0 && (
+          <Pagination page={page} pageSize={pageSize} count={totalCount} noun="orders" onPage={setPage}
+            onPageSize={(size) => { setPageSize(size); setPage(1); }} />
         )}
       </div>
 

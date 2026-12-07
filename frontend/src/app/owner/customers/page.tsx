@@ -7,13 +7,14 @@ import { ownerGetCustomers } from "@/lib/api";
 import { formatDateTime, formatInr } from "@/lib/formatters";
 import type { OwnerCustomerRow } from "@/lib/types";
 import OwnerPageHeader from "@/components/owner/OwnerPageHeader";
+import Pagination from "@/components/owner/Pagination";
 
 export default function OwnerCustomersPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<OwnerCustomerRow[]>([]);
   const [count, setCount] = useState(0);
-  const [hasNext, setHasNext] = useState(false);
+  const [pageSize, setPageSize] = useState(25);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -22,12 +23,11 @@ export default function OwnerCustomersPage() {
     let cancelled = false;
     const timer = setTimeout(async () => {
       setLoading(true);
-      const res = await ownerGetCustomers(search, page);
+      const res = await ownerGetCustomers(search, page, pageSize);
       if (cancelled) return;
       if (res) {
         setRows(res.results);
         setCount(res.count);
-        setHasNext(!!res.next);
         setError("");
       } else {
         setError("Could not load customers. Please log in again.");
@@ -38,7 +38,7 @@ export default function OwnerCustomersPage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [search, page]);
+  }, [search, page, pageSize]);
 
   return (
     <div className="space-y-6 max-w-5xl">
@@ -102,17 +102,12 @@ export default function OwnerCustomersPage() {
             </table>
           </div>
         )}
+        {count > 0 && (
+          <Pagination page={page} pageSize={pageSize} count={count} noun="customers" onPage={setPage}
+            onPageSize={(size) => { setPageSize(size); setPage(1); }} />
+        )}
       </section>
 
-      {(page > 1 || hasNext) && (
-        <div className="flex items-center gap-2 text-xs">
-          <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}
-            className="rounded-lg border border-[#DFE6EE] px-3 py-1.5 font-semibold disabled:opacity-40">Previous</button>
-          <span className="text-slate-500">Page {page}</span>
-          <button type="button" disabled={!hasNext} onClick={() => setPage((p) => p + 1)}
-            className="rounded-lg border border-[#DFE6EE] px-3 py-1.5 font-semibold disabled:opacity-40">Next</button>
-        </div>
-      )}
     </div>
   );
 }

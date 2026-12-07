@@ -7,6 +7,9 @@ import { ownerDecideRequest, ownerListRequests } from "@/lib/api";
 import { formatDateTime, formatInr } from "@/lib/formatters";
 import type { OrderRequest } from "@/lib/types";
 import OwnerPageHeader from "@/components/owner/OwnerPageHeader";
+import Pagination from "@/components/owner/Pagination";
+
+const PAGE_SIZE = 24;
 
 const FILTERS = [
   { value: "pending", label: "Waiting" },
@@ -87,34 +90,62 @@ function RequestCard({ request, onDone }: { request: OrderRequest; onDone: (text
 export default function OwnerRequestsPage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["value"]>("pending");
   const [requests, setRequests] = useState<OrderRequest[]>([]);
+  const [count, setCount] = useState(0);
+  const [page, setPage] = useState(1);
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await ownerListRequests(filter);
-    if (res.error) setStatus({ ok: false, text: res.error });
-    else setRequests(res.data ?? []);
-    setLoading(false);
-  }, [filter]);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSearch(searchInput.trim());
+      setPage(1);
+    }, 350);
+    return () => clearTimeout(t);
+  }, [searchInput]);
+
+  const [reloadTick, setReloadTick] = useState(0);
+  const load = useCallback(() => setReloadTick((t) => t + 1), []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let live = true;
+    setLoading(true);
+    ownerListRequests({ status: filter, search, page, page_size: PAGE_SIZE }).then((res) => {
+      if (!live) return;
+      if (res.error) {
+        // Deciding the last request on the last page leaves that page empty: step back instead of erroring.
+        if (page > 1 && /invalid page/i.test(res.error)) return setPage((p) => p - 1);
+        setStatus({ ok: false, text: res.error });
+      } else {
+        setRequests(res.data?.results ?? []);
+        setCount(res.data?.count ?? 0);
+      }
+      setLoading(false);
+    });
+    return () => {
+      live = false;
+    };
+  }, [filter, search, page, reloadTick]);
 
   return (
     <div className="space-y-6">
-      <OwnerPageHeader eyebrow="Sales" title="Cancel and return requests">
+      <OwnerPageHeader eyebrow="Sales" title="Cancel and return requests" count={count}>
         <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">Approve to cancel or return the order. Paid orders are refunded through Razorpay.</p>
       </OwnerPageHeader>
 
-      <div className="flex gap-2" role="group" aria-label="Request status">
-        {FILTERS.map((f) => (
-          <button key={f.value} type="button" aria-pressed={filter === f.value} onClick={() => setFilter(f.value)}
-            className={`rounded-md border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${filter === f.value ? "border-[#121418] bg-[#121418] text-white" : "border-[#DFE6EE] bg-white text-[#121418] hover:bg-slate-50"}`}>
-            {f.label}
-          </button>
-        ))}
+      <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
+        <div className="flex gap-2" role="group" aria-label="Request status">
+          {FILTERS.map((f) => (
+            <button key={f.value} type="button" aria-pressed={filter === f.value} onClick={() => { setFilter(f.value); setPage(1); }}
+              className={`rounded-md border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${filter === f.value ? "border-[#121418] bg-[#121418] text-white" : "border-[#DFE6EE] bg-white text-[#121418] hover:bg-slate-50"}`}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <label htmlFor="requests-search" className="sr-only">Search requests</label>
+        <input id="requests-search" value={searchInput} onChange={(e) => setSearchInput(e.target.value)}
+          placeholder="Search order number, organisation or reason" className={`${INPUT} sm:max-w-sm`} />
       </div>
 
       <p role="status" aria-live="polite" className={`min-h-4 text-xs font-semibold ${status ? (status.ok ? "text-emerald-700" : "text-[#C0392B]") : ""}`}>{status?.text}</p>
@@ -129,6 +160,11 @@ export default function OwnerRequestsPage() {
             <RequestCard key={r.id} request={r} onDone={(text) => { setStatus({ ok: true, text }); load(); }} />
           ))}
         </ul>
+      )}
+      {count > PAGE_SIZE && (
+        <div className="surface-card rounded-lg overflow-hidden">
+          <Pagination page={page} pageSize={PAGE_SIZE} count={count} noun="requests" onPage={setPage} />
+        </div>
       )}
     </div>
   );
