@@ -2,7 +2,7 @@ import logging
 import os
 import re
 from rest_framework import serializers
-from .models import Enquiry
+from .models import Enquiry, OutreachLead
 from .validators import looks_fake_mobile, normalize_indian_mobile
 from apps.catalog.serializers import ProductListSerializer
 
@@ -113,3 +113,15 @@ class EnquiryDetailSerializer(serializers.ModelSerializer):
             'source_page', 'lead_source', 'landing_page', 'referrer',
             'status', 'admin_notes', 'created_at', 'updated_at'
         ]
+
+
+class OutreachLeadSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OutreachLead
+        fields = [
+            'id', 'name', 'segment', 'email', 'phone', 'website', 'address', 'rating', 'review_count',
+            'maps_url', 'status', 'emails_sent', 'last_sent_at', 'last_error', 'next_followup', 'notes',
+            'created_at', 'updated_at',
+        ]
+        # Only the owner's follow-up fields are editable; contact data comes from the import.
+        read_only_fields = [f for f in fields if f not in ('status', 'next_followup', 'notes')]

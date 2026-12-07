@@ -716,3 +716,83 @@ export async function ownerGetCustomer(id: number): Promise<OwnerCustomerDetail 
     return null;
   }
 }
+
+export interface OutreachLead {
+  id: number;
+  name: string;
+  segment: string;
+  email: string;
+  phone: string;
+  website: string;
+  address: string;
+  rating: string | null;
+  review_count: number;
+  maps_url: string;
+  status: string;
+  emails_sent: number;
+  last_sent_at: string | null;
+  last_error: string;
+  next_followup: string | null;
+  notes: string;
+}
+
+export async function ownerGetOutreach(params: { status?: string; search?: string; page?: number }): Promise<PaginatedResponse<OutreachLead>> {
+  const q = new URLSearchParams({ page: String(params.page || 1), page_size: '50' });
+  if (params.status) q.set('status', params.status);
+  if (params.search) q.set('search', params.search);
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/?${q}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Failed to fetch');
+    return await res.json();
+  } catch {
+    return { count: 0, next: null, previous: null, results: [] };
+  }
+}
+
+export async function ownerGetOutreachStats(): Promise<{ total: number; by_status: Record<string, number> } | null> {
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/stats/`, { cache: 'no-store' });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function ownerUpdateOutreach(id: number, data: { status?: string; notes?: string; next_followup?: string | null }): Promise<boolean> {
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/${id}/`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function ownerImportOutreach(file: File): Promise<{ created: number; skipped: number } | { error: string }> {
+  const body = new FormData();
+  body.append('file', file);
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/import/`, { method: 'POST', body });
+    const data = await res.json();
+    return res.ok ? data : { error: data.detail || 'Import failed' };
+  } catch (err) {
+    return { error: errorMessage(err) || 'Network error' };
+  }
+}
+
+export async function ownerSendOutreachBatch(count: number): Promise<{ queued: number; seconds_between_sends: number } | { error: string }> {
+  try {
+    const res = await authedFetch(`${getApiUrl()}/api/v1/owner/outreach/send-batch/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ count }),
+    });
+    const data = await res.json();
+    return res.ok ? data : { error: data.detail || 'Send failed' };
+  } catch (err) {
+    return { error: errorMessage(err) || 'Network error' };
+  }
+}

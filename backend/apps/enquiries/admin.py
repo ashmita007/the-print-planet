@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Enquiry
+from .models import Enquiry, OutreachLead
 
 
 @admin.register(Enquiry)
@@ -10,3 +10,11 @@ class EnquiryAdmin(admin.ModelAdmin):
     readonly_fields = ('created_at', 'updated_at')
 
 
+
+
+@admin.register(OutreachLead)
+class OutreachLeadAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'phone', 'segment', 'status', 'review_count', 'last_sent_at', 'next_followup')
+    list_filter = ('status', 'segment')
+    search_fields = ('name', 'email', 'phone', 'address')
+    readonly_fields = ('unsubscribe_token', 'created_at', 'updated_at')
