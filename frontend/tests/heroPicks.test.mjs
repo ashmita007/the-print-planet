@@ -26,3 +26,10 @@ test("returns everything when there are fewer products than the limit", () => {
   assert.equal(pickHeroProducts([product(1, 1)], 14).length, 1);
   assert.equal(pickHeroProducts([], 14).length, 0);
 });
+
+test("leads with featured products in their given order", () => {
+  const list = [product(1, 1), { ...product(2, 2), is_featured: true }, product(3, 3), { ...product(4, 2), is_featured: true }];
+  const picks = pickHeroProducts(list, 3, () => 0.5);
+  assert.deepEqual(picks.slice(0, 2).map((p) => p.id), [2, 4]);
+  assert.equal(picks.length, 3);
+});

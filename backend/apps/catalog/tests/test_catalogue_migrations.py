@@ -251,3 +251,43 @@ class OwnerCategoryOrderMigrationTests(TestCase):
         owner_order.forwards(apps, None)
         self.assertEqual(Product.objects.get(pk=self.ribbons.pk).category_id, self.printers.pk)
         self.assertEqual(Category.objects.get(pk=self.cards.pk).display_order, 100)
+
+
+wenlin_consumables = import_module('apps.catalog.migrations.0015_wenlin_card_consumables_and_featured_m_fold')
+
+
+class WenlinConsumablesMigrationTests(TestCase):
+    def setUp(self):
+        self.consumables, _ = Category.objects.get_or_create(
+            slug='pvc-id-card-consumable', defaults={'name': 'Consumables'},
+        )
+        lens, _ = Category.objects.get_or_create(slug='lens-packaging-products', defaults={'name': 'Lens'})
+        Product.objects.filter(slug__in=wenlin_consumables.PRODUCTS).delete()
+        Product.objects.filter(slug='lens-envelopes-m-fold-plain').delete()
+        self.plain = Product.objects.create(
+            name='M Fold Plain', slug='lens-envelopes-m-fold-plain', sku='SKU-MF-1', category=lens,
+            display_order=5,
+        )
+
+    def test_adds_quote_only_consumables_and_features_m_fold(self):
+        wenlin_consumables.forwards(apps, None)
+
+        pad = Product.objects.get(slug='silicone-laminating-pad')
+        self.assertEqual(pad.category, self.consumables)
+        self.assertIsNone(pad.price)
+        self.assertEqual(
+            Product.objects.filter(slug__in=wenlin_consumables.PRODUCTS, category=self.consumables).count(), 3,
+        )
+        self.plain.refresh_from_db()
+        self.assertTrue(self.plain.is_featured)
+        self.assertEqual(self.plain.display_order, 0)
+
+    def test_rerun_keeps_owner_edits(self):
+        wenlin_consumables.forwards(apps, None)
+        Product.objects.filter(slug='woolen-laminating-pad').update(name='Owner Name', price=250)
+
+        wenlin_consumables.forwards(apps, None)
+
+        pad = Product.objects.get(slug='woolen-laminating-pad')
+        self.assertEqual((pad.name, pad.price), ('Owner Name', 250))
+        self.assertEqual(Product.objects.filter(slug='woolen-laminating-pad').count(), 1)
