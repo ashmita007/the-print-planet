@@ -50,6 +50,7 @@ class OutreachTests(TestCase):
         big = OutreachLead.objects.get(name='Big School')
         self.assertEqual((big.status, big.emails_sent), ('sent', 1))
         self.assertIn(str(big.unsubscribe_token), send.call_args.args[2])
+        self.assertIn(str(big.unsubscribe_token), send.call_args.kwargs['headers']['List-Unsubscribe'])
         self.assertEqual(OutreachLead.objects.get(name='Small School').status, 'new')
 
     def test_failed_send_is_recorded(self):

@@ -166,11 +166,13 @@ def _send_whatsapp_callmebot(text):
         return False
 
 
-def _send_email_via_https(to_email, subject, text, html, attachment_path='', attachment_name='', attachment_bytes=None):
+def _send_email_via_https(to_email, subject, text, html, attachment_path='', attachment_name='', attachment_bytes=None,
+                          headers=None):
     """
     Dispatches email via HTTPS REST API (Port 443) to bypass Render Free Tier SMTP port blocking.
     Supports Resend, Brevo, FormSubmit, Web3Forms, or generic Webhooks.
     Includes base64 encoded attachments where supported.
+    headers: extra email headers (e.g. List-Unsubscribe), passed to Brevo and Resend.
     """
     if getattr(settings, 'TESTING', False):
         return True
@@ -244,6 +246,8 @@ def _send_email_via_https(to_email, subject, text, html, attachment_path='', att
                 'htmlContent': html,
                 'textContent': text,
             }
+            if headers:
+                brevo_body['headers'] = headers
             if b64_content and attachment_name:
                 brevo_body['attachment'] = [{
                     'name': attachment_name,
@@ -308,6 +312,8 @@ def _send_email_via_https(to_email, subject, text, html, attachment_path='', att
         }
         if owner_email:
             body['reply_to'] = owner_email
+        if headers:
+            body['headers'] = headers
         if b64_content and attachment_name:
             body['attachments'] = [{
                 'filename': attachment_name,

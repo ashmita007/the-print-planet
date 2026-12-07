@@ -119,9 +119,12 @@ def _send_one(lead_id, unsubscribe_base):
     lead = OutreachLead.objects.filter(pk=lead_id).first()
     if lead is None:  # deleted by the owner a moment ago
         return
-    subject, text, html_body = build_school_email(lead, f'{unsubscribe_base}{lead.unsubscribe_token}/')
+    unsubscribe_url = f'{unsubscribe_base}{lead.unsubscribe_token}/'
+    subject, text, html_body = build_school_email(lead, unsubscribe_url)
+    # RFC 8058 one-click unsubscribe: Gmail and Yahoo show an "Unsubscribe" button instead of "Report spam".
+    headers = {'List-Unsubscribe': f'<{unsubscribe_url}>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'}
     try:
-        ok = _send_email_via_https(lead.email, subject, text, html_body)
+        ok = _send_email_via_https(lead.email, subject, text, html_body, headers=headers)
     except Exception as exc:  # one bad address must not stop the batch
         logger.exception('Outreach send crashed for lead %s', lead.pk)
         ok, error = False, str(exc)[:255]
